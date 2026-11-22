@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Candidats à la présidentielle 2027 — Pronostic 2027</title>
+  <meta name="description" content="Les candidats à la présidentielle 2027 : parcours, programme, liens officiels et tendance dans les sondages.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316150f'/%3E%3Crect y='26' width='32' height='6' fill='%23e5402f'/%3E%3Ctext x='16' y='20' font-family='Georgia' font-style='italic' font-size='15' text-anchor='middle' fill='%23f4f1ea'%3E27%3C/text%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="./" aria-label="Pronostic 2027, accueil">Pronostic <span class="yr">2027</span></a>
+  <nav>
+    <a class="navlink" href="candidats.html">Candidats</a>
+    <a class="navlink" href="methode.html">Méthode</a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main class="doc" id="page"></main>
+<footer class="site">
+  <span>Pronostic 2027 · projet indépendant et non partisan</span>
+  <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+</footer>
+<script src="data.js?v=18"></script>
+<script src="common.js?v=18"></script>
+<script>
+(function () {
+  var U = P27U, C = U.C, esc = U.esc, page = document.getElementById("page");
+  function render() {
+    var id = new URLSearchParams(location.search).get("id");
+    if (id === "durif") { location.replace("durif.html"); return; }
+    if (id && Object.prototype.hasOwnProperty.call(C, id)) {
+      document.title = C[id].name + " — candidat à la présidentielle 2027 · Pronostic 2027";
+      page.innerHTML = '<a class="back-link" href="candidats.html">← Tous les candidats</a>' + U.ficheHTML(id) +
+        '<p style="margin-top:22px"><a class="btn btn-primary" href="./">Faire mon pronostic</a></p>';
+      return;
+    }
+    var main = U.MAIN.slice().reverse();
+    var stops = main.map(function (k, i) { return U.col(k) + " " + Math.round(i / (main.length - 1) * 100) + "%"; }).join(", ");
+    var h = '<p class="section-label">Présidentielle 2027</p><h1>Les candidats.</h1>' +
+      '<div class="timeline"><div class="tl-track"><span class="tl-line"></span>';
+    main.forEach(function (k) { h += '<a class="tl-item" href="?id=' + k + '" style="--c:' + U.col(k) + '">' + U.face(k, "md") + "<span>" + esc(C[k].short) + "</span></a>"; });
+    h += '</div><div class="tl-ends"><span>Gauche</span><span>Droite</span></div></div>';
+    h += '<div class="gallery">';
+    U.ALPHA.forEach(function (k) {
+      var c = C[k], peek = c.measures && c.measures.length ? c.measures[0] : (c.themes ? "Pas encore de mesures détaillées." : "");
+      h += '<a class="g-card" href="?id=' + k + '" style="--cc:' + U.col(k) + '">' + U.face(k, "xl", true) + "<b>" + esc(c.name) + "</b><span>" + esc(c.party) + "</span></a>";
+    });
+    h += "</div>";
+    U.OTHERS.forEach(function (k) {
+      h += '<a class="durif-card" href="durif.html">' + U.face(k, "lg") + "<div><b>Et aussi : " + esc(C[k].name) + "</b><span>Le « Christ cosmique » est candidat. Sa page est hors de ce monde →</span></div></a>";
+    });
+    page.innerHTML = h;
+  }
+  render();
+  U.initTheme(render);
+})();
+</script>
+</body>
+</html>

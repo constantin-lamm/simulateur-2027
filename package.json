@@ -1,0 +1,6 @@
+{
+  "name": "pronostic-2027",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}

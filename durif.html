@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sylvain Durif, le « Christ cosmique » — Pronostic 2027</title>
+  <meta name="description" content="Sylvain Durif, autoproclamé « Christ cosmique », est candidat à la présidentielle 2027. Une page parodique, des faits sourcés.">
+  <meta name="theme-color" content="#07051a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #f4efff; --muted: #b9b0dc; --violet: #7b4dff; --pink: #ff4dd8; --gold: #ffd36e; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #07051a; color: var(--ink); font-family: "Schibsted Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+    a { color: var(--gold); }
+    .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 55% 15%, #fff, transparent), radial-gradient(1px 1px at 75% 55%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 85%, #fff, transparent), radial-gradient(1.5px 1.5px at 20% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 65% 35%, #fff, transparent), radial-gradient(1px 1px at 42% 48%, #fff, transparent),
+        radial-gradient(circle at 80% 10%, rgba(123,77,255,.45), transparent 45%), radial-gradient(circle at 0% 100%, rgba(255,77,216,.35), transparent 45%), #07051a;
+      background-size: 300px 300px, 260px 260px, 340px 340px, 220px 220px, 280px 280px, 320px 320px, 240px 240px, 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+      animation: drift 120s linear infinite; }
+    @keyframes drift { to { background-position: 300px 600px, -260px 520px, 340px 680px, -220px 440px, 280px 560px, -320px 640px, 240px 480px, -200px 400px, 0 0, 0 0, 0 0; } }
+    main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 18px 16px 60px; }
+    .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .top a { color: var(--muted); text-decoration: none; }
+    .stage { position: relative; height: 380px; margin: 10px 0 0; }
+    .orbit { position: absolute; left: 50%; top: 50%; border: 1px dashed rgba(255,255,255,.18); border-radius: 50%; transform: translate(-50%, -50%); }
+    .o1 { width: 250px; height: 250px; animation: spin 18s linear infinite; }
+    .o2 { width: 340px; height: 340px; animation: spin 30s linear infinite reverse; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .planet { position: absolute; border-radius: 50%; }
+    .o1 .planet { width: 26px; height: 26px; top: -13px; left: 50%; margin-left: -13px; background: radial-gradient(circle at 30% 30%, #ffe9a8, #ff9a3c 60%, #8a3b00); box-shadow: 0 0 18px rgba(255,170,60,.7); }
+    .o2 .planet { width: 38px; height: 38px; bottom: 20px; right: 20px; background: radial-gradient(circle at 30% 30%, #b9f3ff, #4d7bff 55%, #1b1460); }
+    .o2 .planet::after { content: ""; position: absolute; left: -12px; right: -12px; top: 15px; height: 8px; border-radius: 50%; border: 2px solid rgba(255,211,110,.8); transform: rotate(-18deg); }
+    .halo { position: absolute; left: 50%; top: 50%; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--gold), var(--pink), var(--violet), #4dd8ff, var(--gold)); padding: 6px; animation: spin2 8s linear infinite; box-shadow: 0 0 60px rgba(123,77,255,.8), 0 0 120px rgba(255,77,216,.4); }
+    @keyframes spin2 { to { transform: rotate(360deg); } }
+    .halo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; animation: spin2 8s linear infinite reverse; filter: grayscale(1) contrast(1.1); }
+    .ship { position: absolute; width: 74px; animation: fly 9s ease-in-out infinite; }
+    .ship.s2 { width: 46px; animation-duration: 13s; animation-delay: -4s; top: 70%; }
+    @keyframes fly { 0% { left: -20%; top: 18%; transform: rotate(8deg); } 50% { left: 60%; top: 8%; transform: rotate(-6deg); } 100% { left: 120%; top: 26%; transform: rotate(10deg); } }
+    h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(44px, 12vw, 84px); line-height: .95; letter-spacing: -0.03em; margin: 8px 0 10px; text-align: center;
+      background: linear-gradient(90deg, var(--gold), var(--pink), #8fd8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { text-align: center; color: var(--muted); font-size: 17px; margin: 0 0 26px; }
+    .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 18px; margin: 14px 0; backdrop-filter: blur(6px); }
+    .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); margin: 0 0 12px; }
+    .card p, .card li { line-height: 1.55; color: var(--ink); }
+    .card ul { margin: 0; padding-left: 20px; }
+    .lunar { display: inline-block; padding: 3px 10px; border-radius: 99px; background: linear-gradient(90deg, #cfd6ff, #8a93c9); color: #110d30; font-weight: 700; font-size: 12px; letter-spacing: .04em; }
+    .stamp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stamp div { padding: 12px 6px; border-radius: 14px; background: rgba(123,77,255,.18); border: 1px solid rgba(123,77,255,.4); }
+    .stamp b { display: block; font-size: 26px; font-family: Newsreader, Georgia, serif; font-weight: 400; color: var(--gold); }
+    .stamp span { font-size: 12px; color: var(--muted); }
+    .note { font-size: 12.5px; color: var(--muted); }
+    .cta { display: block; text-align: center; margin: 24px auto 0; padding: 15px 22px; border-radius: 14px; background: linear-gradient(90deg, var(--violet), var(--pink)); color: #fff; font-weight: 700; text-decoration: none; max-width: 360px; box-shadow: 0 10px 30px -8px rgba(255,77,216,.6); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  </style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main>
+  <div class="top"><a href="candidats.html">← Retour sur Terre</a><a href="./">Pronostic 2027</a></div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="orbit o2"><span class="planet"></span></div>
+    <div class="orbit o1"><span class="planet"></span></div>
+    <div class="halo"><img src="img/durif.jpg?v=18a" alt=""></div>
+    <svg class="ship" viewBox="0 0 80 40"><ellipse cx="40" cy="26" rx="38" ry="9" fill="#9aa3d6"/><ellipse cx="40" cy="22" rx="18" ry="12" fill="#bfe9ff" opacity=".85"/><circle cx="16" cy="28" r="2.5" fill="#ffd36e"/><circle cx="40" cy="31" r="2.5" fill="#ff4dd8"/><circle cx="64" cy="28" r="2.5" fill="#ffd36e"/></svg>
+    <svg class="ship s2" viewBox="0 0 80 40"><ellipse cx="40" cy="26" rx="38" ry="9" fill="#c3a8ff"/><ellipse cx="40" cy="22" rx="18" ry="12" fill="#ffe0f7" opacity=".85"/><circle cx="20" cy="28" r="2.5" fill="#4dd8ff"/><circle cx="60" cy="28" r="2.5" fill="#4dd8ff"/></svg>
+  </div>
+
+  <h1>Sylvain Durif</h1>
+  <p class="sub"><b style="font-family:Newsreader,serif;font-style:italic;font-size:28px;color:#ffd36e">le Christ cosmique</b><br>candidat à la présidentielle 2027. Oui, vraiment.</p>
+
+  <div class="stamp">
+    <div><b>2017</b><span>première candidature</span></div>
+    <div><b>0</b><span>parrainage validé à ce jour</span></div>
+    <div><b>∞</b><span>années-lumière d’avance</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Qui est-il ?</h2>
+    <p>Vidéaste connu sur Internet, Sylvain Durif s’est proclamé « Christ cosmique » et « Grand Monarque ». Il est candidat depuis fin août 2026. Il s’était déjà présenté en 2017, sans réunir les 500 parrainages d’élus. Il a écarté toute alliance avec Francis Lalanne.</p>
+  </section>
+
+  <section class="card">
+    <h2>Programme <span class="lunar">lunaire</span></h2>
+    <p>Aucun programme détaillé n’a été publié à ce jour. D’après ce qu’il en dit, son message est spirituel et écologique : l’harmonie entre l’humain et la nature.</p>
+    <ul>
+      <li>Une campagne menée en vidéo, depuis le cosmos (ou presque).</li>
+      <li>Des alliances terrestres : non merci.</li>
+      <li>Le chiffrage : en attente de transmission interstellaire.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Dans le simulateur</h2>
+    <p>Il n’est jamais testé par les instituts de sondage, donc il part de 0 %. Rien ne vous empêche de lui donner 100 % au premier tour.</p>
+    <a class="cta" href="./">Faire un pronostic cosmique</a>
+  </section>
+
+  <p class="note">Page humoristique. Les faits cités viennent de Sud Radio, du Tribunal du Net et d’ÉlyséeScope (novembre 2026) ; les vaisseaux spatiaux, non. <span id="credit"></span></p>
+</main>
+<script src="data.js?v=18"></script>
+<script>
+  try { var c = globalThis.P27.candidates.filter(function (x) { return x.id === "durif"; })[0];
+    if (c && c.photo && c.photo.page) document.getElementById("credit").innerHTML = 'Photo : ' + c.photo.credit + ' · ' + c.photo.license + ' · <a href="' + c.photo.page + '">Wikimedia Commons</a>.'; } catch (e) {}
+</script>
+</body>
+</html>

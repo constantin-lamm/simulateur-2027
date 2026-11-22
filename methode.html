@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Méthode et sources — Pronostic 2027</title>
+  <meta name="description" content="D’où viennent les chiffres de départ du simulateur Pronostic 2027 : sondages, reports de voix, règles de calcul et neutralité.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316150f'/%3E%3Crect y='26' width='32' height='6' fill='%23e5402f'/%3E%3Ctext x='16' y='20' font-family='Georgia' font-style='italic' font-size='15' text-anchor='middle' fill='%23f4f1ea'%3E27%3C/text%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="./" aria-label="Pronostic 2027, accueil">Pronostic <span class="yr">2027</span></a>
+  <nav>
+    <a class="navlink" href="candidats.html">Candidats</a>
+    <a class="navlink" href="methode.html">Méthode</a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<article class="doc">
+  <p class="section-label">Méthode et sources</p>
+  <h1>D’où viennent les chiffres.</h1>
+  <p>Pronostic 2027 est un simulateur&nbsp;: en mode pronostic, c’est vous qui décidez. Les valeurs de départ, et les estimations du mode express, sont calculées à partir de sondages publiés. Mise à jour&nbsp;: <span id="updated"></span>.</p>
+  <div class="callout"><b>Ce n’est pas un sondage.</b> Vos réglages ne mesurent pas les intentions de vote des Français, et la moyenne des participants ne porte que sur les personnes qui ont utilisé le site, qui ne sont pas représentatives.</div>
+
+  <h2>1. Les sondages utilisés</h2>
+  <div class="table-scroll"><table id="pollTable"><thead><tr><th>Institut</th><th>Pour</th><th>Terrain</th><th>Effectif</th><th>Usage</th></tr></thead><tbody></tbody></table></div>
+  <p id="pollNote"></p>
+
+  <h2>2. Les scores de départ du premier tour</h2>
+  <p>Moyenne de la dernière hypothèse publiée en novembre 2026 par cinq instituts qui testent à la fois Gabriel Attal, David Lisnard, Édouard Philippe, Bruno Retailleau et Teddy Riner (YouGov, Ifop-Fiducial, Elabe, OpinionWay, Toluna-Harris Interactive). Chaque hypothèse est ramenée à 100 avant la moyenne&nbsp;; un candidat testé par une partie des instituts seulement reçoit sa moyenne là où il est testé. François Ruffin, qui a retiré sa candidature le 21 novembre 2026, est retiré du calcul. Les candidats jamais testés partent de 0.</p>
+  <div class="table-scroll"><table id="baseTable"><thead><tr><th>Candidat</th><th class="num">Départ</th></tr></thead><tbody></tbody></table></div>
+  <p>Quand un candidat est absent de votre scénario, ses intentions de vote sont redistribuées, puis vous ajustez&nbsp;:</p>
+  <ul>
+    <li>pour Attal, Philippe, Lisnard et Retailleau, selon les reports de premier tour mesurés par Ifop-Fiducial (13-16 novembre 2026, p. 13&nbsp;; petits sous-échantillons, marges larges), le reste au prorata pondéré par la proximité politique&nbsp;;</li>
+    <li>pour les autres, 70&nbsp;% vers les candidats de la même famille, 30&nbsp;% au prorata pondéré par la proximité politique (tout au prorata s’il ne reste personne de la famille)&nbsp;;</li>
+    <li>pour les battus d’une primaire, jusqu’à 50&nbsp;% vers le vainqueur, moins si leurs électorats sont éloignés&nbsp;; le reste suit les règles précédentes.</li>
+  </ul>
+  <div class="table-scroll"><table id="famTable"><thead><tr><th>Famille utilisée par le simulateur</th><th>Candidats</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>3. Les reports de voix au second tour</h2>
+  <p>Modèle simple, calé sur les seuls reports chiffrés publiés pour 2027 (Toluna-Harris Interactive, 3-5 et 18-19 novembre 2026) et, pour l’électorat d’Éric Zemmour, sur les sondages du jour du vote de 2022. Pour un électorat face aux finalistes A et B&nbsp;: part vers A = a(A) ÷ (a(A) + a(B) + 1)&nbsp;; abstention, blancs et nuls = 1 ÷ (a(A) + a(B) + 1). Exemple&nbsp;: l’électorat Mélenchon face au centre et au RN donne 32&nbsp;% au centre, 10&nbsp;% au RN, 58&nbsp;% d’abstention (Toluna-Harris&nbsp;: 33 / 7 / 60). Aucun second tour n’a été testé avec Lisnard, Riner, Villepin, Zemmour, Roussel ou Tondelier&nbsp;: le simulateur extrapole.</p>
+  <div class="table-scroll"><table id="affTable"></table></div>
+
+  <h2>4. Les calculs</h2>
+  <ul>
+    <li>Scores en pourcentage des suffrages exprimés, arrondis au demi-point par la méthode des plus forts restes (total exact de 100).</li>
+    <li>Les deux premiers sont qualifiés. En cas d’égalité affichée, le score non arrondi départage, puis l’ordre d’affichage.</li>
+    <li>Participation de départ&nbsp;: 68&nbsp;%, estimation Ifop pour Franc-Tireur (2-4 novembre 2026).</li>
+    <li>Nombre de voix&nbsp;: inscrits du premier tour de 2022 (48,7 millions) × participation × part des exprimés parmi les votants en 2022 (97,8&nbsp;%). Ce sont des ordres de grandeur.</li>
+  </ul>
+
+  <h2>5. Neutralité</h2>
+  <ul>
+    <li>Les candidats sont présentés de la droite à la gauche, comme dans les tableaux des instituts, puis classés selon les scores.</li>
+    <li>Les couleurs reprennent celles associées aux mouvements dans la presse&nbsp;; pour David Lisnard, Teddy Riner et Dominique de Villepin, qui n’ont pas de couleur établie, le site a choisi des teintes inspirées de leur communication. Les portraits sont en noir et blanc pour tous.</li>
+    <li>Aucun réglage par défaut ne présume l’existence d’une primaire&nbsp;: c’est à vous de répondre.</li>
+  </ul>
+
+  <h2>6. Sources</h2>
+  <ul id="sources" class="src"></ul>
+</article>
+<footer class="site">
+  <span>Pronostic 2027 · projet indépendant et non partisan</span>
+  <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+</footer>
+<script src="data.js?v=18"></script>
+<script src="common.js?v=18"></script>
+<script>
+(function () {
+  var U = P27U, D = U.D, C = U.C, esc = U.esc;
+  var f2 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+  function link(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t || u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60)) + "</a>"; }
+  document.getElementById("updated").textContent = new Date(D.updated + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  var pt = document.querySelector("#pollTable tbody");
+  D.polls.forEach(function (p) { pt.insertAdjacentHTML("beforeend", "<tr><td>" + link(p.url, p.org) + "</td><td>" + esc(p.for) + "</td><td>" + esc(p.field) + "</td><td>" + esc(p.n) + "</td><td>" + esc(p.use) + "</td></tr>"); });
+  document.getElementById("pollNote").textContent = D.pollsNote;
+  var bt = document.querySelector("#baseTable tbody");
+  D.candidates.filter(function (c) { return c.baseline > 0; }).sort(function (a, b) { return b.baseline - a.baseline; }).forEach(function (c) {
+    bt.insertAdjacentHTML("beforeend", "<tr><td>" + esc(c.name) + '</td><td class="num">' + U.pct1(c.baseline) + " %</td></tr>");
+  });
+  var ft = document.querySelector("#famTable tbody");
+  Object.keys(D.families).forEach(function (f) {
+    var names = U.ORDER.filter(function (id) { return C[id].family === f; }).map(function (id) { return C[id].short; });
+    ft.insertAdjacentHTML("beforeend", "<tr><td>" + esc(D.families[f]) + "</td><td>" + esc(names.join(", ")) + "</td></tr>");
+  });
+  var fams = Object.keys(D.families);
+  var h = "<thead><tr><th>Électorat ↓ / finaliste →</th>" + fams.map(function (f) { return '<th class="num">' + esc(D.families[f].split(",")[0]) + "</th>"; }).join("") + "</tr></thead><tbody>";
+  fams.forEach(function (r) { h += "<tr><td>" + esc(D.families[r]) + "</td>" + fams.map(function (f) { return '<td class="num">' + f2.format(D.affinity[r][f]) + "</td>"; }).join("") + "</tr>"; });
+  document.getElementById("affTable").innerHTML = h + "</tbody>";
+  var ul = document.getElementById("sources");
+  D.sources.forEach(function (s) { ul.insertAdjacentHTML("beforeend", "<li>" + esc(s.label) + " — " + link(s.url) + "</li>"); });
+  U.initTheme();
+})();
+</script>
+</body>
+</html>
