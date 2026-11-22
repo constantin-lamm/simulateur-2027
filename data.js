@@ -3,7 +3,7 @@
    ========================================================================== */
 globalThis.P27 = {
   updated: "2026-11-21",
-  assetVersion: "20261122a",
+  assetVersion: "20261122c",
   // Dates officialisées en Conseil des ministres le 1er juillet 2026 (décret attendu au plus tard le 7 février 2027)
   countdown: [
     { label: "Premier tour · 18 avril", date: "2027-04-18" },
@@ -19,6 +19,16 @@ globalThis.P27 = {
   inscrits: 48747876,
   exprimesRatio: 0.978,
   turnoutDefault: 0.737,
+  /* Blancs et nuls, en % des votants : 1er tour 2022 (0,79 / 35,92 millions), 2nd tour 2022 (3,02 / 35,10 millions). */
+  blank1Default: 2.2,
+  blank2Default: 8.6,
+  /* Électeurs des finalistes au second tour : vote = part qui vote pour l'un des deux, own = part pour son candidat parmi eux.
+     Le Pen et Mélenchon : Toluna-Harris Interactive, 18-19 novembre 2026 (97 / 2 / 1 et 93 / 2 / 5).
+     Autres : moyenne de ces deux mesures et d'Ipsos-Sopra Steria 2022 (Macron 98 / 1 / 1, Le Pen 91 / 3 / 6), soit 95 / 2 / 3. */
+  r2Loyal: { lepen: { vote: 99, own: 98 }, melenchon: { vote: 95, own: 98 }, _: { vote: 97, own: 98 } },
+  /* Abstentionnistes et blancs du 1er tour : part qui vote calée sur 2022 (exprimés officiels du second tour moins ce qu'apportent
+     les électeurs du 1er tour selon les reports Ipsos : environ 3,8 millions sur 13,6). Répartition : comme les autres électeurs du second tour. */
+  r2AbstVote: 28,
   turnout2022: 73.7,
   turnoutHelp: "73,7 % au premier tour de 2022. Le record date de 1965 : 84,8 %.",
 
@@ -52,7 +62,7 @@ globalThis.P27 = {
 
   // Mentions de la loi n° 77-808 (art. 2) pour les sondages utilisés
   polls: [
-    { org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "18-19 novembre 2026", n: "2 088 inscrits", use: "scores de départ", url: "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf" },
+    { org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "18-19 novembre 2026", n: "2 088 inscrits", use: "scores de départ, reports des finalistes", url: "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf" },
     { org: "YouGov", for: "Le HuffPost", field: "12-17 novembre 2026", n: "952 inscrits", use: "scores de départ", url: "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf" },
     { org: "Ifop-Fiducial", for: "TF1-LCI, Le Figaro et Sud Radio", field: "13-16 novembre 2026", n: "1 690 inscrits", use: "scores de départ, reports de premier tour", url: "https://www.ifopgroup.com/wp-content/uploads/2026/11/122919-petit-dejeuner-electoral-intentions-de-vote-et-determinants-du-vote.pdf" },
     { org: "Elabe", for: "BFMTV et La Tribune Dimanche", field: "12-13 novembre 2026", n: "1 391 inscrits", use: "scores de départ", url: "https://www.commission-des-sondages.fr/notices/" },
@@ -62,6 +72,8 @@ globalThis.P27 = {
   pollsNote: "Tout sondage est affecté d’une marge d’erreur, d’environ 1 à 3 points pour ces effectifs. Les intentions de vote ne prédisent pas le résultat. Les notices sont consultables sur le site de la Commission des sondages.",
 
   sources: [
+    { label: "Ipsos-Sopra Steria — reports de voix et blancs au second tour de 2022", url: "https://www.ipsos.com/fr-fr/presidentielle-2022/node/890046" },
+    { label: "Résultats officiels de la présidentielle 2022 (inscrits, votants, blancs et nuls)", url: "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2022" },
     { label: "Wikipédia — sondages sur l’élection présidentielle française de 2027", url: "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" },
     { label: "Commission des sondages — notices", url: "https://www.commission-des-sondages.fr/notices/" },
     { label: "Mesures phares : articles de presse cités sur chaque fiche (Public Sénat, LCP, Europe 1, MoneyVox…)", url: "https://www.publicsenat.fr/" },

@@ -29,12 +29,12 @@
       prim: { on: null, parts: ["lisnard", "retailleau", "attal"], winner: null },
       running: running, turnout: D.turnoutDefault,
       r1: {}, r1x: {}, set: {}, order: [], def: {}, key: "", locks: {}, active: null, hl: null,
-      tr: {}, showSmall: false, showOthers: false, chartOpen: true
+      tr: {}, b1: D.blank1Default, b2: D.blank2Default, showSmall: false, showOthers: false, chartOpen: true
     };
   }
   var S = fresh();
   var step = 0;
-  function steps() { return S.mode === "express" ? ["candidats"] : ["primaire", "candidats", "participation", "tour1", "tour2"]; }
+  function steps() { return S.mode === "express" ? ["candidats"] : ["primaire", "candidats", "participation", "tour1", "tour2", "finalistes"]; }
   function primParts() { return S.prim.on ? U.ORDER.filter(function (id) { return S.prim.parts.indexOf(id) !== -1; }) : []; }
   function runningIds() {
     var parts = primParts();
@@ -137,7 +137,13 @@
 
   /* Reports : mémorisés par duel (paire triée), donc conservés si les finalistes échangent leur rang */
   function pairKey(a, b) { return [a, b].sort().join("|"); }
+  var ABST = "_abst";
   function defT(from, a, b) {
+    if (from === ABST) return { vote: D.r2AbstVote, toA: splitR1(a, b) };
+    if (from === a || from === b) {
+      var L = D.r2Loyal[from] || D.r2Loyal._;
+      return { vote: L.vote, toA: from === a ? L.own : 100 - L.own };
+    }
     var aa = aff(from, a), ab = aff(from, b);
     return { vote: Math.round((aa + ab) / (aa + ab + 1) * 100), toA: Math.round(aa / (aa + ab) * 100) };
   }
@@ -153,27 +159,43 @@
     S.tr[k][from] = { vote: vote, first: a === first ? toA : 100 - toA };
   }
 
-  function secondRound() {
-    var f = finalists(), a = f[0], b = f[1], va = S.r1[a], vb = S.r1[b], rows = [];
+  /* Électeurs du 1er tour (finalistes compris), en points de suffrages exprimés du 1er tour */
+  function votesFrom(a, b) {
+    var va = 0, vb = 0, rows = [];
     runningIds().forEach(function (id) {
-      if (id === a || id === b || !S.r1[id]) return;
+      if (!S.r1[id]) return;
       var t = getT(id, a, b);
       var ga = S.r1[id] * t.vote / 100 * t.toA / 100, gb = S.r1[id] * t.vote / 100 * (100 - t.toA) / 100;
       va += ga; vb += gb;
-      rows.push({ id: id, share: S.r1[id], vote: t.vote, toA: t.toA, ga: ga, gb: gb });
+      rows.push({ id: id, fin: id === a || id === b ? 1 : 0, share: S.r1[id], vote: t.vote, toA: t.toA, ga: ga, gb: gb });
     });
-    rows.sort(function (x, y) { return y.share - x.share; });
+    return { va: va, vb: vb, rows: rows };
+  }
+  /* Par défaut, les abstentionnistes qui reviennent votent comme les autres électeurs du second tour */
+  function splitR1(a, b) { var v = votesFrom(a, b), t = v.va + v.vb; return t > 0 ? Math.round(v.va / t * 100) : 50; }
+  function exRatio() { return 1 - S.b1 / 100; }
+  /* Abstentionnistes, blancs et nuls du 1er tour : part des inscrits, puis en points d'exprimés du 1er tour */
+  function poolShare() { return 1 - S.turnout * exRatio(); }
+  function poolUnits() { return poolShare() / (S.turnout * exRatio()) * 100; }
+  function secondRound() {
+    var f = finalists(), a = f[0], b = f[1], v = votesFrom(a, b), va = v.va, vb = v.vb, rows = v.rows;
+    rows.sort(function (x, y) { return (y.fin - x.fin) || y.share - x.share; });
+    var ta = getT(ABST, a, b), au = poolUnits();
+    var aa = au * ta.vote / 100 * ta.toA / 100, ab = au * ta.vote / 100 * (100 - ta.toA) / 100;
+    va += aa; vb += ab;
+    rows.push({ id: ABST, abst: true, fin: 0, share: poolShare() * 100, vote: ta.vote, toA: ta.toA, ga: aa, gb: ab });
     var tot = va + vb, pa = tot > 0 ? va / tot * 100 : 50;
-    var ex = D.inscrits * S.turnout * D.exprimesRatio;
+    var ex = D.inscrits * S.turnout * exRatio(), ex2 = S.turnout * exRatio() * tot / 100;
     return { a: a, b: b, pa: pa, pb: 100 - pa, va: va, vb: vb, votesA: ex * va / 100, votesB: ex * vb / 100,
-      abst2: 1 - S.turnout * D.exprimesRatio * tot / 100, rows: rows };
+      turnout2: Math.min(1, ex2 / (1 - S.b2 / 100)), rows: rows };
   }
 
   /* ------------------------------------------------------- Lien partagé */
   function encodeState() {
     var f = finalists(), o = { v: 2, m: S.mode, p: S.prim.on ? [primParts(), S.prim.winner] : 0, t: Math.round(S.turnout * 1000), r: {}, x: {} };
     runningIds().forEach(function (id) { o.r[id] = S.r1[id]; });
-    runningIds().forEach(function (id) { if (f.indexOf(id) === -1) { var t = getT(id, f[0], f[1]); o.x[id] = [t.vote, t.toA]; } });
+    runningIds().forEach(function (id) { var t = getT(id, f[0], f[1]); o.x[id] = [t.vote, t.toA]; });
+    var ta = getT(ABST, f[0], f[1]); o.ab = [ta.vote, ta.toA]; o.b = [Math.round(S.b1 * 10), Math.round(S.b2 * 10)];
     return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   function has(id) { return Object.prototype.hasOwnProperty.call(C, id); }
@@ -201,8 +223,16 @@
       ids.forEach(function (id) { S.r1[id] = r[id]; S.set[id] = true; S.r1x[id] = r[id]; });
       var f = finalists();
       Object.keys(o.x || {}).forEach(function (id) {
-        if (has(id) && Array.isArray(o.x[id]) && f.indexOf(id) === -1) setT(id, f[0], f[1], clamp(Number(o.x[id][0]) || 0, 0, 100), clamp(Number(o.x[id][1]) || 0, 0, 100));
+        if (has(id) && Array.isArray(o.x[id])) setT(id, f[0], f[1], clamp(Number(o.x[id][0]) || 0, 0, 100), clamp(Number(o.x[id][1]) || 0, 0, 100));
       });
+      if (Array.isArray(o.ab)) setT(ABST, f[0], f[1], clamp(Number(o.ab[0]) || 0, 0, 100), clamp(Number(o.ab[1]) || 0, 0, 100));
+      else {
+        /* Anciens liens (sans o.ab) : ancien modèle, finalistes fidèles à 100 %, abstentionnistes absents */
+        setT(ABST, f[0], f[1], 0, 50);
+        if (!o.x || !o.x[f[0]]) setT(f[0], f[0], f[1], 100, 100);
+        if (!o.x || !o.x[f[1]]) setT(f[1], f[0], f[1], 100, 0);
+      }
+      if (Array.isArray(o.b)) { S.b1 = clamp(Number(o.b[0]) / 10 || 0, 0, 10); S.b2 = clamp(Number(o.b[1]) / 10 || 0, 0, 20); }
       return S;
     } catch (e) { return null; }
   }
@@ -296,7 +326,7 @@
     btn.setAttribute("aria-disabled", ok ? "false" : "true");
     var label = "Continuer";
     if (S.mode === "express") label = "Lancer la simulation";
-    else if (s === "tour2") label = "Voir le résultat";
+    else if (s === "finalistes") label = "Voir le résultat";
     else if (s === "tour1" && !ok) { var n = pendingIds().length; label = "Encore " + n + " à régler"; }
     btn.textContent = label;
     var p = ((step + 1) / steps().length) * 100;
@@ -316,6 +346,7 @@
     if (s === "participation") renderParticipation();
     if (s === "tour1") renderTour1();
     if (s === "tour2") renderTour2();
+    if (s === "finalistes") renderFinalistes();
     updateDock();
     var h = $(".step-title", host);
     if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* */ } }
@@ -488,8 +519,15 @@
         '<input type="range" id="r-' + id + '" min="0" max="60" step="0.5"></div>';
     });
     h += '</div><div class="chart-card" id="chartBox"><p class="chart-title" id="chartTitle">Tendance des sondages</p><div id="chartHost"></div></div><div class="tour1-actions"><button type="button" class="btn btn-ghost btn-small" id="fillBtn">Compléter avec les sondages</button>' +
-      '<button type="button" class="linklike" id="resetR1">Tout recommencer</button></div><p class="hint" id="tieNote" hidden></p>';
+      '<button type="button" class="linklike" id="resetR1">Tout recommencer</button></div><p class="hint" id="tieNote" hidden></p>' +
+      '<div class="transfer transfer-abst blank-card" id="blankWrap" hidden><div class="ctrl"><label for="b1"><span>Votes blancs et nuls au 1er tour <span class="muted">· 2022&nbsp;: 2,2&nbsp;%</span></span><output class="num" id="b1o"></output></label>' +
+      '<input type="range" id="b1" min="0" max="10" step="0.1" value="' + S.b1 + '"><div class="ends"><span>0 %</span><span>10 %</span></div></div></div>';
     host.innerHTML = h;
+    (function () {
+      var r = $("#b1");
+      function up() { S.b1 = Number(r.value); $("#b1o").textContent = pct1(S.b1) + " % des votants"; paint(r, 0, 10, "var(--ink-2)"); }
+      r.addEventListener("input", up); r.addEventListener("change", save); up();
+    })();
 
     $$("#rows .row").forEach(function (row) {
       var id = row.getAttribute("data-id"), r = $("input[type=range]", row);
@@ -565,6 +603,7 @@
     });
   }
   function syncTour1(full) {
+    var bw = $("#blankWrap"); if (bw) bw.hidden = !allSet();
     var ids = runningIds(), done = allSet(), max = r1Max(), rk = ranking().filter(function (id) { return S.set[id]; });
     $$("#rows .row").forEach(function (row) {
       var id = row.getAttribute("data-id"), r = $("input[type=range]", row), set = !!S.set[id];
@@ -647,7 +686,7 @@
     var f = finalists(), a = f[0], b = f[1];
     var others = runningIds().filter(function (id) { return id !== a && id !== b && S.r1[id] > 0; }).sort(function (x, y) { return S.r1[y] - S.r1[x]; });
     var big = others.filter(function (id) { return S.r1[id] >= 3; }), small = others.filter(function (id) { return S.r1[id] < 3; });
-    var h = '<p class="step-kicker">Étape 5 · Le second tour</p>' +
+    var h = '<p class="step-kicker">Étape 5 · Les reports</p>' +
       '<h2 class="step-title">Où vont les voix des éliminés&nbsp;?</h2>' +
       '<p class="step-help">Le résultat reste secret jusqu’au dépouillement.</p>' +
       '<div class="duel">' + side(a) + '<span class="vs">contre</span>' + side(b) + "</div>";
@@ -658,13 +697,7 @@
     }
     if (!others.length) h += '<p class="hint">' + ICON.info + "<span>Aucun autre électorat à répartir.</span></p>";
     host.innerHTML = h;
-    $$(".transfer").forEach(function (el) {
-      var id = el.getAttribute("data-id"), rv = $("[data-k=vote]", el), ra = $("[data-k=toA]", el);
-      function up() { setT(id, a, b, Number(rv.value), Number(ra.value)); syncTransfer(el, id, a, b); }
-      rv.addEventListener("input", up); ra.addEventListener("input", up);
-      rv.addEventListener("change", save); ra.addEventListener("change", save);
-      syncTransfer(el, id, a, b);
-    });
+    bindTransfers(a, b);
     var mb = $("#moreBtn");
     if (mb) mb.addEventListener("click", function () { S.showSmall = !S.showSmall; $("#smallWrap").hidden = !S.showSmall; mb.setAttribute("aria-expanded", S.showSmall); });
   }
@@ -674,10 +707,41 @@
     return (0.299 * r + 0.587 * g + 0.114 * bl) > 150;
   }
   function side(id) { return '<div class="side">' + U.face(id, "xl", true) + "<b>" + esc(C[id].name) + "</b></div>"; }
+  function bindTransfers(a, b, after) {
+    $$(".transfer[data-id]").forEach(function (el) {
+      var id = el.getAttribute("data-id"), rv = $("[data-k=vote]", el), ra = $("[data-k=toA]", el);
+      function up() { setT(id, a, b, Number(rv.value), Number(ra.value)); syncTransfer(el, id, a, b); if (after) after(); }
+      rv.addEventListener("input", up); ra.addEventListener("input", up);
+      rv.addEventListener("change", save); ra.addEventListener("change", save);
+      syncTransfer(el, id, a, b);
+    });
+  }
+
+  /* --------------------------------------------- Étape 6 : mobilisation */
+  function renderFinalistes() {
+    ensureR1();
+    var f = finalists(), a = f[0], b = f[1];
+    var h = '<p class="step-kicker">Étape 6 · La mobilisation</p>' +
+      '<h2 class="step-title">Qui se déplace au second tour&nbsp;?</h2>' +
+      '<div class="duel">' + side(a) + '<span class="vs">contre</span>' + side(b) + "</div>" +
+      transferHTML(a, a, b) + transferHTML(b, a, b) + transferHTML(ABST, a, b) +
+      '<div class="transfer transfer-abst"><div class="ctrl"><label for="b2"><span>Votes blancs et nuls au second tour <span class="muted">· 2022&nbsp;: 8,6&nbsp;%</span></span><output class="num" id="b2o"></output></label>' +
+      '<input type="range" id="b2" min="0" max="20" step="0.1" value="' + S.b2 + '"><div class="ends"><span>0 %</span><span>20 %</span></div></div>' +
+      '<p class="turnout2">Participation au second tour&nbsp;: <b class="num" id="t2o"></b> <span class="muted">(1er tour&nbsp;: ' + pct1(S.turnout * 100) + " %)</span></p></div>";
+    host.innerHTML = h;
+    function t2() { $("#t2o").textContent = pct1(secondRound().turnout2 * 100) + " %"; }
+    bindTransfers(a, b, t2);
+    var r = $("#b2");
+    function up() { S.b2 = Number(r.value); $("#b2o").textContent = pct1(S.b2) + " % des votants"; paint(r, 0, 20, "var(--ink-2)"); t2(); }
+    r.addEventListener("input", up); r.addEventListener("change", save); up();
+  }
   function transferHTML(id, a, b) {
-    var t = getT(id, a, b);
-    return '<div class="transfer" data-id="' + id + '">' +
-      '<div class="transfer-head">' + U.face(id, "sm") + "<div><b>Électeurs " + esc(C[id].de) + "</b><span>" + esc(C[id].party) + '</span></div><span class="share num">' + pct1(S.r1[id]) + " %</span></div>" +
+    var t = getT(id, a, b), ab = id === ABST;
+    var head = ab
+      ? '<span class="abst-ico" aria-hidden="true">' + ICON.info + "</span><div><b>Abstentionnistes, blancs et nuls du 1er tour</b><span>" + mill(D.inscrits * poolShare()) + ' d’inscrits</span></div><span class="share num">' + pct1(poolShare() * 100) + " %</span>"
+      : U.face(id, "sm") + "<div><b>Électeurs " + esc(C[id].de) + "</b><span>" + esc(C[id].party) + '</span></div><span class="share num">' + pct1(S.r1[id]) + " %</span>";
+    return '<div class="transfer' + (ab ? " transfer-abst" : "") + '" data-id="' + id + '">' +
+      '<div class="transfer-head">' + head + "</div>" +
       '<div class="split" aria-hidden="true"><i data-s="a" style="background:' + U.col(a) + '"></i><i data-s="n" class="abst"></i><i data-s="b" style="background:' + U.col(b) + '"></i>' +
       '<span class="sl" data-l="a"></span><span class="sl" data-l="n"></span><span class="sl" data-l="b"></span></div>' +
       '<div class="ctrl"><label for="tv-' + id + '"><span>Vont voter au second tour</span><output class="num" data-o="vote"></output></label>' +
@@ -738,7 +802,7 @@
       '<div class="final-sides">' + finalSide(r.a, r.pa, "l", win === r.a && !tie) + finalSide(r.b, r.pb, "r", win === r.b && !tie) + "</div>" +
       '<div class="final-bar"><i style="width:' + r.pa + "%;background:" + U.col(r.a) + '"></i><i style="width:' + r.pb + "%;background:" + U.col(r.b) + '"></i></div>' +
       '<div class="final-meta"><span>Écart : <b class="num">' + f1.format(gm) + " million" + (gm >= 2 ? "s" : "") + "</b> de voix</span>" +
-      '<span>Abstention, blancs et nuls : <b class="num">' + f0.format(r.abst2 * 100) + " %</b> des inscrits</span></div></div>";
+      '<span>Participation : <b class="num">' + pct1(r.turnout2 * 100) + " %</b> (1er tour : " + pct1(S.turnout * 100) + " %)</span></div></div>";
     h += '<div class="share-row">';
     if (sharedView) h += '<button class="btn btn-primary" type="button" id="ownBtn">Faire mon pronostic</button><button class="btn btn-ghost" type="button" id="forkBtn">Partir de ce scénario</button>';
     else h += '<button class="btn btn-primary" type="button" id="cardBtn">Partager ma carte</button><button class="btn btn-ghost" type="button" id="linkBtn">Copier mon lien</button>';
@@ -761,11 +825,12 @@
     if (r.rows.length) {
       h += '<section class="block reveal"><h3>Reports de voix</h3><div class="table-scroll"><table class="tr-table"><thead><tr><th>Électorat</th><th class="num">Votent</th><th class="num">' + esc(C[r.a].short) + '</th><th class="num">' + esc(C[r.b].short) + "</th></tr></thead><tbody>";
       r.rows.forEach(function (x) {
-        h += "<tr><td>" + U.face(x.id, "xs") + esc(C[x.id].short) + ' <span class="muted num">' + pct1(x.share) + ' %</span></td><td class="num">' + x.vote + ' %</td><td class="num">' + x.toA + ' %</td><td class="num">' + (100 - x.toA) + " %</td></tr>";
+        var lbl = x.abst ? 'Abstention, blancs et nuls <span class="muted num">' + pct1(x.share) + " % des inscrits</span>" : U.face(x.id, "xs") + esc(C[x.id].short) + ' <span class="muted num">' + pct1(x.share) + " %</span>";
+        h += "<tr><td>" + lbl + '</td><td class="num">' + x.vote + ' %</td><td class="num">' + x.toA + ' %</td><td class="num">' + (100 - x.toA) + " %</td></tr>";
       });
       h += "</tbody></table></div>";
       var best = null, bv = 0;
-      r.rows.forEach(function (x) { var v = win === r.a ? x.ga - x.gb : x.gb - x.ga; if (v > bv) { bv = v; best = x; } });
+      r.rows.forEach(function (x) { if (x.fin || x.abst) return; var v = win === r.a ? x.ga - x.gb : x.gb - x.ga; if (v > bv) { bv = v; best = x; } });
       if (best && !tie) {
         var margin = Math.abs(r.va - r.vb);
         h += '<p class="hint">' + ICON.info + "<span>" + (bv >= margin
@@ -778,6 +843,7 @@
     h += '<section class="block reveal"><h3>Votre scénario</h3><dl class="facts">';
     h += "<div><dt>Primaire</dt><dd>" + (S.mode === "express" ? "—" : S.prim.on ? esc(C[S.prim.winner].short) + '<small class="muted">parmi ' + primParts().map(function (id) { return esc(C[id].short); }).join(", ") + "</span>" : "Aucune") + "</dd></div>";
     h += '<div><dt>Participation au 1er tour</dt><dd class="num">' + pct1(S.turnout * 100) + " %</dd></div>";
+    h += '<div><dt>Participation au 2nd tour</dt><dd class="num">' + pct1(r.turnout2 * 100) + " %</dd></div>";
     h += '<div><dt>Candidats</dt><dd class="num">' + runningIds().length + "</dd></div>";
     h += '<div><dt>Voix ' + esc(C[win].de) + '</dt><dd class="num">' + f1.format((win === r.a ? r.votesA : r.votesB) / 1e6) + " M</dd></div>";
     h += "</dl></section>";
@@ -1036,7 +1102,7 @@
       toast("Ce lien de pronostic n’est plus valide.");
     }
     var h = (location.hash || "").slice(1);
-    if (h && (h === "resultat" || ["primaire", "candidats", "participation", "tour1", "tour2"].indexOf(h) !== -1) && restore()) go(h, { replace: true });
+    if (h && (h === "resultat" || ["primaire", "candidats", "participation", "tour1", "tour2", "finalistes"].indexOf(h) !== -1) && restore()) go(h, { replace: true });
     else try { history.replaceState({ v: "accueil", app: 0 }, ""); } catch (e) { /* */ }
   })();
 })();

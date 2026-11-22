@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -47,12 +47,21 @@
   <p>Modèle simple, calé sur les seuls reports chiffrés publiés pour 2027 (Toluna-Harris Interactive, 3-5 et 18-19 novembre 2026) et, pour l’électorat d’Éric Zemmour, sur les sondages du jour du vote de 2022. Pour un électorat face aux finalistes A et B&nbsp;: part vers A = a(A) ÷ (a(A) + a(B) + 1)&nbsp;; abstention, blancs et nuls = 1 ÷ (a(A) + a(B) + 1). Exemple&nbsp;: l’électorat Mélenchon face au centre et au RN donne 32&nbsp;% au centre, 10&nbsp;% au RN, 58&nbsp;% d’abstention (Toluna-Harris&nbsp;: 33 / 7 / 60). Aucun second tour n’a été testé avec Lisnard, Riner, Villepin, Zemmour, Roussel ou Tondelier&nbsp;: le simulateur extrapole.</p>
   <div class="table-scroll"><table id="affTable"></table></div>
 
+  <p>L’étape 6 règle ceux qui ne sont pas des électeurs d’éliminés&nbsp;:</p>
+  <ul>
+    <li><b>Les électeurs des deux finalistes</b>&nbsp;: ils peuvent revoter pour leur candidat, passer chez l’adversaire, ou s’abstenir et voter blanc. Pour Marine Le Pen et Jean-Luc Mélenchon, valeurs mesurées par Toluna-Harris Interactive (18-19 novembre 2026)&nbsp;: 97&nbsp;% revotent Le Pen, 2&nbsp;% passent chez Mélenchon, 1&nbsp;% s’abstient&nbsp;; 93&nbsp;% revotent Mélenchon, 2&nbsp;% passent chez Le Pen, 5&nbsp;% s’abstiennent. Pour les autres candidats, aucun second tour publié ne les mesure&nbsp;: le simulateur prend la moyenne de ces deux mesures et de celles d’Ipsos-Sopra Steria en 2022 (Macron 98 / 1 / 1, Le Pen 91 / 3 / 6), soit 95&nbsp;% fidèles, 2&nbsp;% vers l’adversaire, 3&nbsp;% d’abstention.</li>
+    <li><b>Les abstentionnistes, blancs et nuls du premier tour</b>&nbsp;: par défaut, 28&nbsp;% votent au second tour. La part est calée sur 2022&nbsp;: les reports Ipsos des électeurs du premier tour n’expliquent pas tous les suffrages exprimés du second tour (32,1 millions)&nbsp;; il en manque environ 3,8 millions, soit 28&nbsp;% des 13,6 millions d’abstentionnistes, blancs et nuls. Aucun sondage ne mesure leur choix&nbsp;: par défaut, ils se répartissent comme les autres électeurs du second tour de votre scénario.</li>
+    <li><b>Les votes blancs et nuls</b>&nbsp;: 2,2&nbsp;% des votants au premier tour (étape 4) et 8,6&nbsp;% au second (étape 6), les niveaux de 2022. Ils ne changent pas le vainqueur, mais le nombre de voix et la participation.</li>
+  </ul>
+
   <h2>4. Les calculs</h2>
   <ul>
     <li>Scores en pourcentage des suffrages exprimés, arrondis au demi-point par la méthode des plus forts restes (total exact de 100).</li>
     <li>Les deux premiers sont qualifiés. En cas d’égalité affichée, le score non arrondi départage, puis l’ordre d’affichage.</li>
     <li>Participation de départ&nbsp;: 68&nbsp;%, estimation Ifop pour Franc-Tireur (2-4 novembre 2026).</li>
-    <li>Nombre de voix&nbsp;: inscrits du premier tour de 2022 (48,7 millions) × participation × part des exprimés parmi les votants en 2022 (97,8&nbsp;%). Ce sont des ordres de grandeur.</li>
+    <li>Participation au second tour&nbsp;: suffrages exprimés au second tour ÷ (1 − part des blancs et nuls), rapportés aux inscrits.</li>
+    <li>Les liens partagés avant l’ajout des abstentionnistes (novembre 2026) gardent leur ancien calcul&nbsp;: finalistes fidèles à 100&nbsp;%, abstentionnistes du premier tour absents.</li>
+    <li>Nombre de voix&nbsp;: inscrits du premier tour de 2022 (48,7 millions) × participation × (1 − part des blancs et nuls au premier tour). Ce sont des ordres de grandeur.</li>
   </ul>
 
   <h2>5. Neutralité</h2>
@@ -69,8 +78,8 @@
   <span>Pronostic 2027 · projet indépendant et non partisan</span>
   <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
 </footer>
-<script src="data.js?v=18"></script>
-<script src="common.js?v=18"></script>
+<script src="data.js?v=20"></script>
+<script src="common.js?v=20"></script>
 <script>
 (function () {
   var U = P27U, D = U.D, C = U.C, esc = U.esc;
