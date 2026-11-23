@@ -1101,3 +1101,27 @@ footer.site { border-top: 2px solid var(--red); }
 .hero-face::before { width: 190px; height: 190px; top: -66px; }
 .gauge { height: 26px; }
 .gauge .ga, .gauge .gb { transition: none; }
+
+/* ------------------------------------------------ Bandeau sur téléphone */
+html, body { overflow-x: clip; }
+.topbar nav { min-width: 0; }
+.wordmark { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 520px) {
+  .topbar { padding: 12px 12px; gap: 6px; }
+  .wordmark { font-size: 15px; gap: 4px; }
+  .wordmark .yr { font-size: 17px; }
+  .topbar nav { gap: 0; }
+  .navlink { font-size: 13px; padding: 6px 6px; }
+  .topbar .icon-btn { width: 36px; height: 36px; flex-shrink: 0; margin-left: 2px; }
+}
+@media (max-width: 400px) {
+  .topbar { padding: 12px 10px; }
+  .navlink { font-size: 12.5px; padding: 6px 4px; }
+  .topbar .icon-btn { width: 34px; height: 34px; }
+}
+@media (max-width: 360px) {
+  .navlink { font-size: 12px; padding: 6px 4px; }
+  .topbar .navlink[href^="methode"] { display: none; }
+  .wordmark { font-size: 14px; }
+  .wordmark .yr { font-size: 15px; }
+}
