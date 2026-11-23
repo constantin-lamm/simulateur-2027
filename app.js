@@ -547,12 +547,39 @@
       r.addEventListener("change", function () { afterSet(); });
       var ni = $(".numin", row);
       ni.addEventListener("focus", activate);
-      ni.addEventListener("change", function () {
+      /* Aperçu pendant la frappe : le graphique et le curseur suivent, sans réordonner */
+      ni.addEventListener("input", function () {
         var v = parseFloat(String(ni.value).replace(",", "."));
-        if (!isFinite(v)) { syncTour1(false); return; }
+        if (!isFinite(v)) { S.preview = null; drawChartSoon(); return; }
+        v = clamp(Math.round(v * 2) / 2, 0, allSet() ? 100 : remaining(id));
+        S.preview = { id: id, v: v }; S.hl = id;
+        r.value = v; paint(r, 0, Number(r.max), U.col(id));
+        drawChartSoon();
+      });
+      var commit = function () {
+        var v = parseFloat(String(ni.value).replace(",", "."));
+        S.preview = null;
+        if (!isFinite(v)) { syncTour1(false); return false; }
+        var cur = S.set[id] ? S.r1[id] : null;
+        if (cur != null && Math.round(v * 2) / 2 === cur) return true;
+        var next = nextRowAfter(id);
         if (allSet() && S.r1x[id] != null) setShare(id, v);
         else { S.r1[id] = clamp(Math.round(v * 2) / 2, 0, remaining(id)); S.set[id] = true; }
-        S.hl = id; afterSet();
+        S.hl = next && !allSet() ? next : id; afterSet(next);
+        return true;
+      };
+      ni.addEventListener("change", commit);
+      ni.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var next = nextRowAfter(id);
+        commit();
+        var target = next && $('#rows [data-id="' + next + '"] .numin');
+        if (target && !target.disabled) {
+          try { target.focus({ preventScroll: true }); } catch (er) { target.focus(); }
+          var rc = target.getBoundingClientRect();
+          if (rc.bottom > window.innerHeight - 110 || rc.top < 150) target.closest(".row").scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        } else ni.blur();
       });
       $(".lock", row).addEventListener("click", function () {
         if (!allSet()) return;
@@ -571,14 +598,26 @@
     $("#resetR1").addEventListener("click", function () { S.key = ""; renderTour1(); updateDock(); save(); });
     syncTour1(true);
   }
-  function afterSet() {
+  /* Le candidat suivant dans l'ordre affiché (en phase de saisie : le prochain non réglé en dessous) */
+  function nextRowAfter(id) {
+    var order = S.order.slice(), i = order.indexOf(id), pend = pendingIds();
+    for (var k = 1; k <= order.length; k++) {
+      var c = order[(i + k) % order.length];
+      if (c === id) continue;
+      if (!allSet()) { if (pend.indexOf(c) !== -1) return c; }
+      else if (i + k < order.length) return c;
+    }
+    return null;
+  }
+  function afterSet(next) {
     S.editing = null;
     if (!allSet()) {
       var p = pendingIds(), rem = remaining();
       if (p.length === 1) { S.r1[p[0]] = rem; S.set[p[0]] = true; }
       else if (rem <= 0) p.forEach(function (id) { S.r1[id] = 0; S.set[id] = true; });
       if (allSet()) enterPhaseB();
-      S.active = pendingIds()[0] || null;
+      var pend = pendingIds();
+      S.active = next && pend.indexOf(next) !== -1 ? next : pend[0] || null;
     }
     reorder(); syncTour1(true); updateDock(); save();
     var a = $(".row.active");
@@ -675,7 +714,8 @@
     var hostEl = $("#chartHost"); if (!hostEl) return;
     var ids = runningIds().filter(function (id) { return U.lastTrend(id) != null; });
     var proj = {}; ids.forEach(function (id) { if (S.set[id]) proj[id] = S.r1[id]; });
-    var focus = chartTarget();
+    if (S.preview && ids.indexOf(S.preview.id) !== -1) proj[S.preview.id] = S.preview.v;
+    var focus = S.preview ? S.preview.id : chartTarget();
     if (ids.indexOf(focus) === -1) focus = null;
     hostEl.innerHTML = U.chart(ids, { proj: proj, width: hostEl.clientWidth, hl: focus });
   }
@@ -972,7 +1012,9 @@
     });
   }
   function drawCard(r, win, wp, rk, img) {
-    var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    /* Carte longue : toute la page résultat (1er tour complet, reports, participation) */
+    var rows2 = (r.rows || []).filter(function (x) { return x.fin || x.abst || x.share >= 2; });
+    var W = 1080, H = 900 + 110 + rk.length * 62 + 130 + rows2.length * 60 + 300 + 170, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var g = cv.getContext("2d"), ink = "#16150f", muted = "#68645b", paper = "#f4f1ea";
     g.fillStyle = paper; g.fillRect(0, 0, W, H);
     g.fillStyle = "#e5402f"; g.fillRect(0, 0, W, 14);
@@ -1004,15 +1046,34 @@
     g.textAlign = "right"; g.fillText(pct1(r.pb) + " %", W - 80, y + 135);
     g.font = "500 30px 'Schibsted Grotesk', Arial"; g.fillStyle = muted; g.textAlign = "left"; g.fillText(C[r.a].name, 80, y + 182);
     g.textAlign = "right"; g.fillText(C[r.b].name, W - 80, y + 182); g.textAlign = "left";
-    y = 900; g.fillStyle = "#dcd6c9"; g.fillRect(80, y - 40, W - 160, 2);
-    g.fillStyle = muted; g.font = "600 26px 'Schibsted Grotesk', Arial"; g.fillText("PREMIER TOUR", 80, y);
+    function section(title, yy) { g.fillStyle = "#dcd6c9"; g.fillRect(80, yy - 44, W - 160, 2); g.fillStyle = muted; g.font = "600 26px 'Schibsted Grotesk', Arial"; g.fillText(title, 80, yy); }
+    y = 900; section("PREMIER TOUR", y);
     var mx = S.r1[rk[0]] || 1;
-    rk.slice(0, 5).forEach(function (id, i) {
-      var yy = y + 56 + i * 62;
-      g.fillStyle = ink; g.font = "500 30px 'Schibsted Grotesk', Arial"; g.fillText(C[id].name, 80, yy);
+    rk.forEach(function (id, i) {
+      var yy = y + 56 + i * 62, q = id === r.a || id === r.b;
+      g.fillStyle = q ? ink : muted; g.font = (q ? "600" : "500") + " 30px 'Schibsted Grotesk', Arial"; g.fillText(C[id].name, 80, yy);
       g.textAlign = "right"; g.font = "600 30px 'Schibsted Grotesk', Arial"; g.fillText(pct1(S.r1[id]) + " %", W - 80, yy); g.textAlign = "left";
       g.fillStyle = "#ece8de"; g.fillRect(80, yy + 14, W - 160, 9); g.fillStyle = C[id].color; g.fillRect(80, yy + 14, (W - 160) * S.r1[id] / mx, 9);
     });
+    y += 56 + rk.length * 62 + 80; section("REPORTS DE VOIX AU SECOND TOUR", y);
+    g.font = "600 24px 'Schibsted Grotesk', Arial"; g.fillStyle = muted; g.textAlign = "right";
+    g.fillText("votent", 700, y + 50); g.fillText(C[r.a].short, 850, y + 50); g.fillText(C[r.b].short, W - 80, y + 50); g.textAlign = "left";
+    rows2.forEach(function (x, i) {
+      var yy = y + 106 + i * 60;
+      g.fillStyle = ink; g.font = "500 28px 'Schibsted Grotesk', Arial";
+      g.fillText(x.abst ? "Abstention, blancs, nuls" : "Électeurs " + C[x.id].de, 80, yy);
+      g.textAlign = "right"; g.font = "600 28px 'Schibsted Grotesk', Arial";
+      g.fillText(x.vote + " %", 700, yy); g.fillStyle = C[r.a].color; g.fillText(x.toA + " %", 850, yy); g.fillStyle = C[r.b].color; g.fillText((100 - x.toA) + " %", W - 80, yy); g.textAlign = "left";
+    });
+    y += 106 + rows2.length * 60 + 50; section("MON SCÉNARIO", y);
+    var facts = [["Participation au 1er tour", pct1(S.turnout * 100) + " %"], ["Participation au 2nd tour", pct1(r.turnout2 * 100) + " %"],
+      ["Primaire", S.prim.on ? C[S.prim.winner].short : "Aucune"], ["Écart au second tour", (function (m) { return m < 1 ? f0.format(Math.abs(r.votesA - r.votesB) / 1000) + " 000 voix" : f1.format(m) + (m >= 2 ? " millions" : " million") + " de voix"; })(Math.round(Math.abs(r.votesA - r.votesB) / 1e5) / 10)]];
+    facts.forEach(function (f, i) {
+      var yy = y + 56 + i * 52;
+      g.fillStyle = muted; g.font = "500 28px 'Schibsted Grotesk', Arial"; g.fillText(f[0], 80, yy);
+      g.fillStyle = ink; g.textAlign = "right"; g.font = "600 28px 'Schibsted Grotesk', Arial"; g.fillText(f[1], W - 80, yy); g.textAlign = "left";
+    });
+    g.fillStyle = "#e5402f"; g.fillRect(0, H - 14, W, 14);
     g.fillStyle = muted; g.font = "500 26px 'Schibsted Grotesk', Arial";
     g.fillText("Faites le vôtre : " + location.host.replace(/^www\./, ""), 80, H - 92);
     g.fillText("Simulation, pas un sondage", 80, H - 54);
