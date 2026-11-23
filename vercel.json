@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/candidats/:slug",
-      "destination": "/candidat.html"
+      "destination": "/candidat"
     },
     {
       "source": "/second-tour/:duel",
-      "destination": "/second-tour.html"
+      "destination": "/second-tour"
     }
   ]
 }
