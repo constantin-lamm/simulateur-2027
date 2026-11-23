@@ -226,6 +226,7 @@
         if (has(id) && Array.isArray(o.x[id])) setT(id, f[0], f[1], clamp(Number(o.x[id][0]) || 0, 0, 100), clamp(Number(o.x[id][1]) || 0, 0, 100));
       });
       if (Array.isArray(o.ab)) setT(ABST, f[0], f[1], clamp(Number(o.ab[0]) || 0, 0, 100), clamp(Number(o.ab[1]) || 0, 0, 100));
+      else if (o.n) { /* liens des pages « second tour » : hypothèses par défaut du simulateur */ }
       else {
         /* Anciens liens (sans o.ab) : ancien modèle, finalistes fidèles à 100 %, abstentionnistes absents */
         setT(ABST, f[0], f[1], 0, 50);

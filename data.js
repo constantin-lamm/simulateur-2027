@@ -61,6 +61,10 @@ globalThis.P27 = {
   },
 
   // Mentions de la loi n° 77-808 (art. 2) pour les sondages utilisés
+  /* Sondages de second tour publiés (pa : score du candidat a, en % des exprimés) */
+  r2Polls: [
+    { a: "lepen", b: "melenchon", pa: 65, pb: 35, org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "18-19 novembre 2026", url: "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf" }
+  ],
   polls: [
     { org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "18-19 novembre 2026", n: "2 088 inscrits", use: "scores de départ, reports des finalistes", url: "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf" },
     { org: "YouGov", for: "Le HuffPost", field: "12-17 novembre 2026", n: "952 inscrits", use: "scores de départ", url: "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf" },

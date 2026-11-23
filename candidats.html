@@ -18,6 +18,7 @@
   <a class="wordmark" href="./" aria-label="Pronostic 2027, accueil">Pronostic <span class="yr">2027</span></a>
   <nav>
     <a class="navlink" href="candidats.html">Candidats</a>
+    <a class="navlink" href="sondages-presidentielle-2027">Sondages</a>
     <a class="navlink" href="methode.html">Méthode</a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </nav>
@@ -27,14 +28,16 @@
   <span>Pronostic 2027 · projet indépendant et non partisan</span>
   <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
 </footer>
-<script src="data.js?v=20"></script>
+<script src="data.js?v=21"></script>
 <script src="common.js?v=20"></script>
+<script src="pages.js?v=1"></script>
 <script>
 (function () {
   var U = P27U, C = U.C, esc = U.esc, page = document.getElementById("page");
   function render() {
     var id = new URLSearchParams(location.search).get("id");
     if (id === "durif") { location.replace("durif.html"); return; }
+    if (id && Object.prototype.hasOwnProperty.call(C, id) && !/^(localhost|127\.)/.test(location.hostname)) { location.replace(P27P.candURL(id)); return; }
     if (id && Object.prototype.hasOwnProperty.call(C, id)) {
       document.title = C[id].name + " — candidat à la présidentielle 2027 · Pronostic 2027";
       page.innerHTML = '<a class="back-link" href="candidats.html">← Tous les candidats</a>' + U.ficheHTML(id) +
@@ -43,14 +46,14 @@
     }
     var main = U.MAIN.slice().reverse();
     var stops = main.map(function (k, i) { return U.col(k) + " " + Math.round(i / (main.length - 1) * 100) + "%"; }).join(", ");
-    var h = '<p class="section-label">Présidentielle 2027</p><h1>Les candidats.</h1>' +
+    var h = '<p class="section-label">Présidentielle 2027</p><h1>Les candidats.</h1><p class="seo-lead"><a href="sondages-presidentielle-2027">La moyenne des sondages →</a></p>' +
       '<div class="timeline"><div class="tl-track"><span class="tl-line"></span>';
-    main.forEach(function (k) { h += '<a class="tl-item" href="?id=' + k + '" style="--c:' + U.col(k) + '">' + U.face(k, "md") + "<span>" + esc(C[k].short) + "</span></a>"; });
+    main.forEach(function (k) { h += '<a class="tl-item" href="' + P27P.candURL(k) + '" style="--c:' + U.col(k) + '">' + U.face(k, "md") + "<span>" + esc(C[k].short) + "</span></a>"; });
     h += '</div><div class="tl-ends"><span>Gauche</span><span>Droite</span></div></div>';
     h += '<div class="gallery">';
     U.ALPHA.forEach(function (k) {
       var c = C[k], peek = c.measures && c.measures.length ? c.measures[0] : (c.themes ? "Pas encore de mesures détaillées." : "");
-      h += '<a class="g-card" href="?id=' + k + '" style="--cc:' + U.col(k) + '">' + U.face(k, "xl", true) + "<b>" + esc(c.name) + "</b><span>" + esc(c.party) + "</span></a>";
+      h += '<a class="g-card" href="' + P27P.candURL(k) + '" style="--cc:' + U.col(k) + '">' + U.face(k, "xl", true) + "<b>" + esc(c.name) + "</b><span>" + esc(c.party) + "</span></a>";
     });
     h += "</div>";
     U.OTHERS.forEach(function (k) {

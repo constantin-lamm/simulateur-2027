@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://simulateur2027.fr/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://simulateur2027.fr/candidats.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://simulateur2027.fr/methode.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://simulateur2027.fr/durif.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://simulateur2027.fr/sondages-presidentielle-2027</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/eric-zemmour</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/nicolas-dupont-aignan</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/marine-le-pen</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/david-lisnard</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/bruno-retailleau</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/edouard-philippe</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/gabriel-attal</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/dominique-de-villepin</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/teddy-riner</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/raphael-glucksmann</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/jean-luc-melenchon</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/marine-tondelier</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/fabien-roussel</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/candidats/nathalie-arthaud</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/le-pen-melenchon</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/le-pen-philippe</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/le-pen-glucksmann</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/le-pen-lisnard</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/le-pen-retailleau</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/le-pen-attal</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/second-tour/melenchon-philippe</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://simulateur2027.fr/methode</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://simulateur2027.fr/durif</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
