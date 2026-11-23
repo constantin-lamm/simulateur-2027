@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -49,7 +49,7 @@
     var h = '<p class="section-label">Présidentielle 2027</p><h1>Les candidats.</h1><p class="seo-lead"><a href="sondages-presidentielle-2027">La moyenne des sondages →</a></p>' +
       '<div class="timeline"><div class="tl-track"><span class="tl-line"></span>';
     main.forEach(function (k) { h += '<a class="tl-item" href="' + P27P.candURL(k) + '" style="--c:' + U.col(k) + '">' + U.face(k, "md") + "<span>" + esc(C[k].short) + "</span></a>"; });
-    h += '</div><div class="tl-ends"><span>Gauche</span><span>Droite</span></div></div>';
+    h += '</div><div class="tl-ends"><span>Gauche</span><span>Droite</span></div></div><p class="tl-hint">← Faites glisser pour voir tout le spectre →</p>';
     h += '<div class="gallery">';
     U.ALPHA.forEach(function (k) {
       var c = C[k], peek = c.measures && c.measures.length ? c.measures[0] : (c.themes ? "Pas encore de mesures détaillées." : "");
