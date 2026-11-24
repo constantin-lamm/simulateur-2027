@@ -55,7 +55,7 @@
     return r;
   }
 
-  /* Scores de départ : moyenne des sondages, puis redistribution des absents (voir la méthode) */
+  /* Scores de départ : dernier sondage publié, puis redistribution des absents (voir la méthode) */
   function defaultR1() {
     var ids = runningIds(), base = {}, out = {};
     U.ORDER.forEach(function (id) { base[id] = C[id].baseline || 0; });
@@ -442,7 +442,7 @@
     var express = S.mode === "express";
     var h = '<p class="step-kicker">' + (express ? "Simulation express" : "Étape 2 · Les candidatures") + "</p>" +
       '<h2 class="step-title">Qui se présente au premier tour&nbsp;?</h2>' +
-      (express ? '<p class="step-help">Le simulateur estime les deux tours à partir de la moyenne des sondages. Ce n’est pas un sondage.</p>' : "") +
+      (express ? '<p class="step-help">Le simulateur estime les deux tours à partir du dernier sondage publié. Ce n’est pas un sondage.</p>' : "") +
       '<div class="cand-grid" id="grid">';
     U.ALPHA.concat(U.OTHERS).forEach(function (id) {
       var t = tileState(id), joke = C[id].joke;
@@ -854,13 +854,13 @@
     h += '<section class="block reveal"><h3>Premier tour</h3><div class="bars">';
     var maxv = S.r1[rk[0]] || 1;
     rk.forEach(function (id, i) {
-      var q = id === r.a || id === r.b, tr = U.lastTrend(id), dv = tr != null ? S.r1[id] - tr : null;
+      var q = id === r.a || id === r.b, tr = C[id].baseline > 0 ? C[id].baseline : null, dv = tr != null ? S.r1[id] - tr : null;
       h += '<div class="bar-row' + (q ? "" : " out") + '"><span class="lbl">' + U.face(id, "sm") + "<span>" + esc(C[id].name) + "</span></span>" +
         '<span class="v num">' + pct1(S.r1[id]) + " %" + (dv != null && Math.abs(dv) >= 0.5 ? ' <small class="' + (dv > 0 ? "up" : "down") + '">' + (dv > 0 ? "+" : "−") + pct1(Math.abs(dv)) + "</small>" : "") + "</span>" +
         '<span class="track"><i data-w="' + (S.r1[id] / maxv * 100) + '" style="background:' + U.col(id) + '"></i></span></div>';
       if (i === 1 && rk.length > 2) h += '<div class="cut"><span>qualifiés</span></div>';
     });
-    h += '</div><p class="note">Les petits chiffres comparent votre score à la moyenne des sondages des trois dernières semaines.</p></section>';
+    h += '</div><p class="note">Les petits chiffres comparent votre score au dernier sondage publié (' + esc(D.lastPoll.org) + ', ' + esc(D.lastPoll.field) + ').</p></section>';
     h += '<section class="block reveal"><h3>Votre premier tour face à la tendance des sondages</h3><div id="resChart"></div></section>';
 
     if (r.rows.length) {
@@ -892,7 +892,7 @@
     h += '<section class="block reveal crowd"><h3>Ce que pronostiquent les participants</h3><div id="crowdBody"><p class="muted">Chargement…</p></div>' +
       '<p class="note">' + ICON.info + "<span>Part des pronostics faits sur ce site. Ce n’est pas un sondage : les participants ne sont pas représentatifs des électeurs.</span></p></section>";
 
-    h += '<p class="legal reveal">Ce simulateur n’est pas un sondage : vos réglages ne mesurent rien. Ses valeurs de départ sont une moyenne de sondages publiés (instituts, commanditaires, dates et effectifs dans la <a href="methode.html">méthode</a>).</p>';
+    h += '<p class="legal reveal">Ce simulateur n’est pas un sondage : vos réglages ne mesurent rien. Ses valeurs de départ viennent du dernier sondage publié (institut, commanditaire, dates et effectif dans la <a href="methode.html">méthode</a>).</p>';
     h += '<div class="again reveal">' + (sharedView ? "" : '<button class="linklike" type="button" id="againBtn">Modifier mon scénario</button> · ') + '<button class="linklike" type="button" id="resetBtn">Recommencer à zéro</button></div>';
     h += "</div>";
     resultHost.innerHTML = h;

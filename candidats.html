@@ -28,9 +28,9 @@
   <span>Pronostic 2027 · projet indépendant et non partisan</span>
   <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
 </footer>
-<script src="data.js?v=21"></script>
-<script src="common.js?v=20"></script>
-<script src="pages.js?v=1"></script>
+<script src="data.js?v=23"></script>
+<script src="common.js?v=21"></script>
+<script src="pages.js?v=2"></script>
 <script>
 (function () {
   var U = P27U, C = U.C, esc = U.esc, page = document.getElementById("page");
@@ -46,7 +46,7 @@
     }
     var main = U.MAIN.slice().reverse();
     var stops = main.map(function (k, i) { return U.col(k) + " " + Math.round(i / (main.length - 1) * 100) + "%"; }).join(", ");
-    var h = '<p class="section-label">Présidentielle 2027</p><h1>Les candidats.</h1><p class="seo-lead"><a href="sondages-presidentielle-2027">La moyenne des sondages →</a></p>' +
+    var h = '<p class="section-label">Présidentielle 2027</p><h1>Les candidats.</h1><p class="seo-lead"><a href="sondages-presidentielle-2027">Le dernier sondage →</a></p>' +
       '<div class="timeline"><div class="tl-track"><span class="tl-line"></span>';
     main.forEach(function (k) { h += '<a class="tl-item" href="' + P27P.candURL(k) + '" style="--c:' + U.col(k) + '">' + U.face(k, "md") + "<span>" + esc(C[k].short) + "</span></a>"; });
     h += '</div><div class="tl-ends"><span>Gauche</span><span>Droite</span></div></div><p class="tl-hint">← Faites glisser pour voir tout le spectre →</p>';
