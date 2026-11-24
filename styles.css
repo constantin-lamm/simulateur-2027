@@ -1143,3 +1143,16 @@ html, body { overflow-x: clip; }
   .timeline + .tl-hint, .tl-hint { display: block; }
 }
 .tl-hint { display: none; font-size: 12px; color: var(--muted); margin: 0 0 22px; }
+
+/* Lien vers le jeu */
+.game-teaser { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; margin: 22px 0 0; padding: 12px 14px; max-width: 460px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; transition: transform .25s var(--spring), border-color .2s, box-shadow .2s; opacity: 0; animation: fade .8s .65s var(--ease) forwards; }
+.game-teaser:hover { transform: translateY(-2px); border-color: #7a1e2e; box-shadow: 0 14px 30px -18px rgba(122,30,46,.6); }
+.gt-faces { display: flex; padding-left: 8px; }
+.gt-faces img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; filter: grayscale(1); margin-left: -8px; box-shadow: 0 0 0 2px var(--card); }
+.gt-txt small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7a1e2e; }
+.gt-txt b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.15; }
+.gt-txt span { font-size: 13.5px; color: var(--muted); }
+.gt-go { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--paper); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gt-txt small { color: #e0788a; } }
+[data-theme="dark"] .gt-txt small { color: #e0788a; }
+@media (max-width: 520px) { .topbar .navlink[href^="methode"] { display: none; } .gt-faces img { width: 32px; height: 32px; } .gt-txt b { font-size: 19px; } }
