@@ -10,7 +10,6 @@
   <link rel="icon" type="image/png" href="/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0f1d52">
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +52,7 @@
     <li>Le site ne crée aucun compte, ne dépose aucun cookie et n’enregistre ni votre adresse IP ni aucun identifiant.</li>
     <li>Quand vous terminez un pronostic, il est ajouté à des compteurs anonymes (vainqueur pronostiqué, duel de second tour) pour calculer la moyenne des participants. Ces compteurs ne permettent pas de vous identifier.</li>
     <li>Pour afficher le site, l’hébergeur traite techniquement votre adresse IP dans ses journaux. Les polices de caractères sont actuellement chargées depuis Google Fonts, qui reçoit donc aussi votre adresse IP ; elles seront hébergées sur le site avant le lancement public.</li>
+    <li>Mesure d’audience : Vercel Web Analytics compte les pages vues de façon agrégée, sans cookie ni identifiant, et ne conserve aucune donnée permettant de vous reconnaître.</li>
     <li>Votre choix de thème et votre scénario en cours sont gardés dans votre navigateur (stockage local et de session), jamais envoyés.</li>
     <li>Le lien « Copier mon lien » contient votre scénario dans l’adresse elle-même : il n’est enregistré nulle part.</li>
     <li>Pour toute question : <a href="mailto:nation.70.appoints@icloud.com">nation.70.appoints@icloud.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</li>
@@ -67,5 +67,6 @@
 <script src="data.js?v=23"></script>
 <script src="common.js?v=21"></script>
 <script>P27U.initTheme();</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page introuvable — Pronostic 2027</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=25">
+  <style>
+    .nf { max-width: 640px; margin: 0 auto; padding: 40px 16px 56px; text-align: center; }
+    .nf-urne { position: relative; width: 168px; height: 150px; margin: 8px auto 26px; }
+    .nf-box { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; border-radius: 14px; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 14px 30px rgba(22,21,15,.08); }
+    .nf-box::before { content: ""; position: absolute; left: 34px; right: 34px; top: 16px; height: 7px; border-radius: 4px; background: var(--ink); opacity: .85; }
+    .nf-box span { position: absolute; left: 0; right: 0; bottom: 18px; font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--accent); letter-spacing: -0.01em; }
+    .nf-paper { position: absolute; left: 50%; top: 0; width: 70px; height: 84px; margin-left: -35px; background: #fff; border: 1px solid var(--line-2); border-radius: 4px; transform: rotate(-8deg); animation: nfDrop 2.6s cubic-bezier(.5,0,.3,1) infinite; z-index: -1; }
+    .nf-paper::before, .nf-paper::after { content: ""; position: absolute; left: 12px; right: 12px; height: 4px; border-radius: 2px; background: var(--line-2); }
+    .nf-paper::before { top: 16px; } .nf-paper::after { top: 28px; right: 26px; }
+    .nf-paper i { position: absolute; left: 50%; top: 44px; width: 26px; height: 26px; margin-left: -13px; color: var(--red); }
+    @keyframes nfDrop { 0%, 15% { transform: translateY(-6px) rotate(-8deg); } 55%, 100% { transform: translateY(46px) rotate(0deg); } }
+    .nf h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 9vw, 58px); line-height: 1.02; letter-spacing: -0.02em; }
+    .nf h1 em { color: var(--accent); }
+    .nf p.lead { margin: 14px auto 28px; max-width: 30em; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+    .nf-links { display: grid; gap: 10px; text-align: left; }
+    .nf-links a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+    .nf-links a:hover { border-color: var(--line-2); transform: translateY(-1px); }
+    .nf-links b { font-weight: 600; font-size: 16px; }
+    .nf-links small { grid-column: 1; color: var(--ink-2); font-size: 14px; }
+    .nf-links span { grid-row: 1 / span 2; grid-column: 2; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .nf-paper { animation: none; transform: translateY(40px); } }
+  </style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="/" aria-label="Pronostic 2027, accueil">Pronostic <span class="yr">2027</span></a>
+  <nav>
+    <a class="navlink" href="/candidats">Candidats</a>
+    <a class="navlink nav-game" href="/philosophie">Le jeu</a>
+    <a class="navlink" href="/methode">Méthode</a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<main class="nf">
+  <div class="nf-urne" aria-hidden="true">
+    <div class="nf-paper"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></i></div>
+    <div class="nf-box"><span>404</span></div>
+  </div>
+  <h1>Bulletin <em>nul.</em></h1>
+  <p class="lead">Cette page n’existe pas, ou plus. L’adresse est peut-être mal recopiée. Pas grave : le scrutin continue ici.</p>
+  <nav class="nf-links" aria-label="Pages principales">
+    <a href="/"><b>Faire mon pronostic</b><small>Le simulateur de la présidentielle 2027</small><span>→</span></a>
+    <a href="/candidats"><b>Les candidats</b><small>Sondages, parcours et idées de chacun</small><span>→</span></a>
+    <a href="/philosophie"><b>Quel penseur êtes-vous ?</b><small>Le jeu des dilemmes, de Socrate à Piketty</small><span>→</span></a>
+  </nav>
+</main>
+<footer class="site">
+  <span>Pronostic 2027 · projet indépendant et non partisan</span>
+  <span><a href="/">Simulateur</a> · <a href="/methode">Méthode</a> · <a href="/penseurs">Les penseurs</a> · <a href="/mentions-legales">Mentions légales</a></span>
+</footer>
+<script src="/data.js?v=23"></script>
+<script src="/common.js?v=21"></script>
+<script>P27U.initTheme();</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

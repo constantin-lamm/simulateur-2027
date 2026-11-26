@@ -96,7 +96,7 @@
     var key = S.mode + "|" + ids.join(",") + "|" + S.prim.winner;
     if (key === S.key) return;
     S.key = key; S.def = defaultR1(); S.locks = {}; S.set = {}; S.r1 = {}; S.r1x = {}; S.active = null; S.hl = null; S.editing = null;
-    S.order = ids.slice().sort(function (a, b) { return (S.def[b] - S.def[a]) || U.ORDER.indexOf(a) - U.ORDER.indexOf(b); });
+    S.order = ids.slice().sort(function (a, b) { return ((C[b].joke ? 1 : 0) - (C[a].joke ? 1 : 0)) || (S.def[b] - S.def[a]) || U.ORDER.indexOf(a) - U.ORDER.indexOf(b); });
     if (S.mode === "express") fillFromDefaults(ids, 100);
   }
   function fillFromDefaults(ids, target) {
@@ -651,10 +651,11 @@
       row.classList.toggle("pending", !set && !isActive);
       row.classList.toggle("active", isActive);
       row.classList.toggle("locked", !!S.locks[id]);
-      r.max = max;
+      var rmax = C[id].joke ? 100 : max; /* Bonus Durif : on peut lui donner jusqu’à 100 % */
+      r.max = rmax;
       var val = set ? S.r1[id] : Math.min(roundHalfOne(S.def[id] * remaining() / Math.max(1, sumDefPending())), remaining());
       if (document.activeElement !== r || !set) r.value = val;
-      paint(r, 0, max, set || isActive ? U.col(id) : "var(--line-2)");
+      paint(r, 0, rmax, set || isActive ? U.col(id) : "var(--line-2)");
       var ni = $(".numin", row);
       if (document.activeElement !== ni) ni.value = set ? String(S.r1[id]) : "";
       ni.placeholder = set ? "" : "—"; ni.disabled = !!S.locks[id];
