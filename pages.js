@@ -25,7 +25,7 @@
     var m = location.pathname.match(new RegExp("^/" + prefix + "/([^/?#]+)"));
     return m ? decodeURIComponent(m[1]) : null;
   }
-  function setMeta(title, desc, path) {
+  function setMeta(title, desc, path, img) {
     document.title = title;
     var d = document.querySelector('meta[name="description"]'); if (d) d.setAttribute("content", desc);
     var c = document.querySelector('link[rel="canonical"]');
@@ -35,6 +35,11 @@
       var m = document.querySelector('meta[property="' + p[0] + '"]');
       if (!m) { m = document.createElement("meta"); m.setAttribute("property", p[0]); document.head.appendChild(m); }
       m.setAttribute("content", p[1]);
+    });
+    if (img) [["property", "og:image"], ["name", "twitter:image"]].forEach(function (p) {
+      var m = document.querySelector("meta[" + p[0] + '="' + p[1] + '"]');
+      if (!m) { m = document.createElement("meta"); m.setAttribute(p[0], p[1]); document.head.appendChild(m); }
+      m.setAttribute("content", SITE + img);
     });
   }
   function trendOf(id) { var v = LPH.scores[id]; return v != null ? v : null; }
@@ -71,7 +76,7 @@
     var c = C[id], t = trendOf(id), rk = ranked(), pos = rk.indexOf(id);
     setMeta(c.name + " 2027 : sondages, programme et pronostic",
       c.name + " (" + c.party + ") dans les sondages de la présidentielle 2027" + (t != null ? " : " + pp(t) + " % au dernier sondage" : "") + ". Mesures phares, programme, courbe des sondages et simulateur de second tour.",
-      candURL(id));
+      candURL(id), "/img/og/" + candURL(id).split("/").pop() + ".jpg");
     var h = '<a class="back-link" href="/candidats.html">← Tous les candidats</a>' +
       '<p class="section-label">Présidentielle 2027</p><h1 class="seo-h1">' + esc(c.name) + " : sondages, programme et pronostic</h1>";
     if (t != null) h += '<p class="seo-lead">' + esc(c.name) + " (" + esc(c.party) + ") est crédité" + (c.feminine ? "e" : "") + " de <b>" + pp(t) + " %</b> des intentions de vote au premier tour dans le dernier sondage publié" +
@@ -154,6 +159,12 @@
     }
     return h;
   }
+  function faqHTML(qa) {
+    var ld = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa.map(function (x) { var d = document.createElement("div"); d.innerHTML = x[0]; var q = d.textContent; d.innerHTML = x[1]; return { "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": d.textContent } }; }) };
+    var old = document.getElementById("ld-faq"); if (old) old.remove();
+    var sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = "ld-faq"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
+    return '<section class="seo-sec cp-faq"><h2>Questions fréquentes</h2>' + qa.map(function (x) { return "<details><summary>" + x[0] + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section>";
+  }
   function faq(id) {
     var c = C[id], t = trendOf(id), rk = ranked(), p = rk.indexOf(id), qa = [];
     qa.push([esc(c.name) + " est-" + il(id) + " candidat" + e(id, "", "e") + " à la présidentielle 2027 ?", esc(c.status || "")]);
@@ -162,10 +173,7 @@
     if (c.measures && c.measures.length) qa.push(["Quelles sont les principales propositions " + esc(de(id)) + " ?", c.measures.map(esc).join(" ; ") + "."]);
     else if (c.themes) qa.push(["Quelles sont les principales propositions " + esc(de(id)) + " ?", esc(c.themes)]);
     if (pos(id)) { var close = others().filter(function (k) { return k !== id; }).sort(function (a, b) { return candDist(id, a) - candDist(id, b); }); qa.push(["De quels candidats " + esc(c.name) + " est-" + il(id) + " le plus proche ?", "Sur nos sept axes (impôts, dépense publique, commerce, sécurité, société, Europe, méthode), les plus proches sont " + esc(C[close[0]].name) + " et " + esc(C[close[1]].name) + "."]); }
-    var ld = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa.map(function (x) { var d = document.createElement("div"); d.innerHTML = x[0]; var q = d.textContent; d.innerHTML = x[1]; return { "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": d.textContent } }; }) };
-    var old = document.getElementById("ld-faq"); if (old) old.remove();
-    var sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = "ld-faq"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
-    return '<section class="seo-sec cp-faq"><h2>Questions fréquentes</h2>' + qa.map(function (x) { return "<details><summary>" + x[0] + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section>";
+    return faqHTML(qa);
   }
 
   /* --------------------------------------------------------- Second tour */
@@ -212,7 +220,19 @@
       if (e == null) return '<td class="num muted">—</td>';
       return '<td class="num ' + (e > 0 ? "up" : e < 0 ? "down" : "muted") + '">' + (e > 0 ? "+" + e : e < 0 ? "−" + Math.abs(e) : "=") + "</td>";
     }
-    var h = '<p class="section-label">Publié le ' + esc(LP.published) + '</p><h1 class="seo-h1">Le dernier sondage de la présidentielle 2027</h1>' +
+    var mois = (String(LP.field).match(/([a-zéèûô]+ \d{4})\s*$/i) || ["", ""])[1];
+    setMeta("Sondage présidentielle 2027 : le dernier sondage" + (mois ? " (" + mois + ")" : ""),
+      "Dernier sondage de la présidentielle 2027 (" + LP.org + ", " + LP.field + ") : " + rk.slice(0, 3).map(function (id) { return C[id].short + " " + pp(H[0].scores[id]) + " %"; }).join(", ") + ". Toutes les hypothèses, l’évolution, le second tour et la tendance depuis l’été.",
+      "/sondages-presidentielle-2027");
+    var r2a = (D.r2Polls || [])[0];
+    var top = rk.slice(0, 5).map(function (id) { return { id: id, v: H[0].scores[id] }; });
+    function nm(o) { return esc(C[o.id].name) + " (" + pp(o.v) + " %)"; }
+    var bref = "Dans le dernier sondage publié (" + esc(LP.org) + ", terrain du " + esc(LP.field).replace(/^(\d+)-(\d+)/, "$1 au $2") + "), <b>" + esc(C[top[0].id].name) + "</b> arrive en tête du premier tour avec <b>" + pp(top[0].v) + " %</b>, devant " + nm(top[1]) + ". " +
+      "Suivent " + top.slice(2).map(nm).join(", ").replace(/, ([^,]*)$/, " et $1") + "." +
+      (r2a ? " Au second tour, l’institut mesure " + esc(C[r2a.a].name) + " à " + r2a.pa + " % face à " + esc(C[r2a.b].name) + " (" + r2a.pb + " %)." : "") +
+      " Le premier tour aura lieu le 18 avril 2027, le second le 2 mai.";
+    var h = '<p class="section-label">Publié le ' + esc(LP.published) + " · mis à jour le " + esc(dateMaj) + '</p><h1 class="seo-h1">Le dernier sondage de la présidentielle 2027</h1>' +
+      '<section class="seo-sec"><h2>En bref</h2><p>' + bref + "</p></section>" +
       '<p class="seo-lead">' + esc(LP.org) + " pour " + esc(LP.for) + ", terrain : " + esc(LP.field) + ", " + esc(LP.n) + ". Intentions de vote au premier tour, en % des exprimés. C’est ce sondage qui donne les scores de départ du simulateur.</p>" +
       '<div class="table-scroll"><table class="seo-avg"><thead><tr><th>#</th><th>Candidat</th><th class="num">' + esc(H[0].label) + '</th><th class="num">Évolution</th>' +
       H.slice(1).map(function (x) { return '<th class="num">' + esc(x.label) + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -220,7 +240,7 @@
         return '<tr><td class="num">' + (i + 1) + '</td><td><a href="' + candURL(id) + '">' + U.face(id, "xs") + " " + esc(C[id].name) + '</a><br><span class="muted">' + esc(C[id].party) + '</span></td><td class="num"><b>' + pp(H[0].scores[id]) + " %</b></td>" + ev(id) +
           H.slice(1).map(function (x) { return cell(x, id); }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>" +
-      '<p class="muted">Évolution : par rapport à la vague du 3-5 novembre 2026 du même institut (— : pas testé alors). Marge d’erreur : ' + esc(LP.margin) + '. <a href="' + esc(LP.url) + '" target="_blank" rel="noopener">Rapport complet de l’institut</a>.</p>';
+      '<p class="muted">Évolution : par rapport à la vague précédente du même institut' + (LP.evoRef ? ", la " + esc(LP.evoRef) : "") + ' (— : pas testé alors). Marge d’erreur : ' + esc(LP.margin) + '. <a href="' + esc(LP.url) + '" target="_blank" rel="noopener">Rapport complet de l’institut</a>.</p>';
     var r2 = D.r2Polls || [];
     if (r2.length) h += '<section class="seo-sec"><h2>Second tour</h2><ul class="seo-links">' + r2.map(function (p) {
       return '<li><a href="' + duelURL(p.a, p.b) + '">' + esc(C[p.a].name) + " " + p.pa + " % – " + p.pb + " % " + esc(C[p.b].name) + '</a> <span class="muted">(' + esc(p.org) + ", " + esc(p.field) + ")</span></li>";
@@ -229,6 +249,13 @@
       (D.pollsNote ? '<p class="muted">' + esc(D.pollsNote) + "</p>" : "") +
       '<section class="seo-sec"><h2>Et vous, qui gagnera ?</h2><p>Les sondages mesurent un rapport de force à un moment donné, pas le résultat. Faites votre propre pronostic : premier tour, reports de voix, participation.</p><p><a class="btn btn-primary" href="/">Faire mon pronostic</a></p>' +
       '<ul class="seo-links">' + DUELS.map(function (d) { return '<li><a href="' + duelURL(d[0], d[1]) + '">Second tour ' + esc(C[d[0]].short) + " – " + esc(C[d[1]].short) + "</a></li>"; }).join("") + "</ul></section>";
+    var qa = [
+      ["Qui est en tête des sondages pour la présidentielle 2027 ?", esc(C[top[0].id].name) + " (" + esc(C[top[0].id].party) + ") est en tête du dernier sondage publié avec " + pp(top[0].v) + " % des intentions de vote au premier tour, devant " + nm(top[1]) + " et " + nm(top[2]) + "."],
+      ["Quel est le dernier sondage de la présidentielle 2027 ?", "Le dernier sondage publié est celui de " + esc(LP.org) + " pour " + esc(LP.for) + ", réalisé du " + esc(LP.field).replace(/^(\d+)-(\d+)/, "$1 au $2") + " auprès de " + esc(LP.n) + " et publié le " + esc(LP.published) + "."],
+      ["Quand a lieu l’élection présidentielle 2027 ?", "Le premier tour est prévu le 18 avril 2027 et le second tour le 2 mai 2027."],
+      ["Les sondages sont-ils fiables ?", "Un sondage mesure un rapport de force à un moment donné, avec une marge d’erreur (ici " + esc(LP.margin) + "). Il ne prédit pas le résultat, surtout plusieurs mois avant le vote."]
+    ];
+    h += faqHTML(qa);
     page.innerHTML = h;
     var ch = document.getElementById("seoChart");
     if (ch) ch.innerHTML = U.chart(rk.slice(0, 8), { proj: {}, width: ch.clientWidth || 640, hl: null });

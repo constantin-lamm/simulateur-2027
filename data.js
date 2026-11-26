@@ -65,6 +65,7 @@ globalThis.P27 = {
   lastPoll: {
     org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "18-19 novembre 2026", published: "23 novembre 2026", n: "2 088 inscrits",
     margin: "1,4 à 2,9 points",
+    evoRef: "vague du 3-5 novembre 2026",
     url: "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf",
     hyps: [
       { label: "Attal et Philippe candidats", scores: {"arthaud": 1, "melenchon": 18, "roussel": 1, "tondelier": 1, "glucksmann": 11, "attal": 4, "philippe": 9, "villepin": 1, "lisnard": 11, "retailleau": 4, "dupontaignan": 1, "lepen": 31, "zemmour": 3, "riner": 4}, evo: {"arthaud": 0, "melenchon": 0, "roussel": -1, "tondelier": -1, "glucksmann": 0, "attal": -2, "philippe": -2, "retailleau": -3, "dupontaignan": -1, "lepen": -5, "zemmour": -1} },

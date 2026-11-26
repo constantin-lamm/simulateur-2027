@@ -12,10 +12,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=26">
   <style>
     .seo-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.02em; margin: 4px 0 12px; }
     .seo-lead { font-size: 17px; color: var(--ink-2); max-width: 60ch; }
@@ -35,11 +34,11 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Marine Le Pen 2027 : sondages, programme et pronostic">
   <meta property="og:description" content="Marine Le Pen (Rassemblement National) dans les sondages de la présidentielle 2027 : 31 % au dernier sondage. Mesures phares, programme, courbe des sondages et simulateur de second tour.">
-  <meta property="og:image" content="https://simulateur2027.fr/img/og-home.jpg">
+  <meta property="og:image" content="https://simulateur2027.fr/img/og/marine-le-pen.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-home.jpg">
+  <meta name="twitter:image" content="https://simulateur2027.fr/img/og/marine-le-pen.jpg">
 <link rel="canonical" href="https://simulateur2027.fr/candidats/marine-le-pen"><meta property="og:url" content="https://simulateur2027.fr/candidats/marine-le-pen"><script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Marine Le Pen est-elle candidate à la présidentielle 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Déclarée le 7 juillet 2026. Éligibilité contestée : la Cour de cassation examine son pourvoi (audience sur les QPC le 16 décembre 2026)."}},{"@type":"Question","name":"À quel parti appartient Marine Le Pen ?","acceptedAnswer":{"@type":"Answer","text":"Marine Le Pen représente Rassemblement National. Députée du Pas-de-Calais et présidente du groupe RN à l’Assemblée nationale, elle a présidé le FN, devenu RN, de 2011 à 2021. Elle a atteint le second tour en 2017 et en 2022."}},{"@type":"Question","name":"Combien Marine Le Pen fait-elle dans les sondages ?","acceptedAnswer":{"@type":"Answer","text":"Dans le dernier sondage publié (Toluna-Harris Interactive pour M6, RTL et L’Express, 18-19 novembre 2026), Marine Le Pen obtient 31 % des intentions de vote au premier tour, à la 1re place."}},{"@type":"Question","name":"Quelles sont les principales propositions de Marine Le Pen ?","acceptedAnswer":{"@type":"Answer","text":"140 milliards d’euros d’économies nettes d’ici 2032, déficit à 3 % en 2030 ; 30 milliards d’euros de baisses d’impôts ; Priorité nationale pour le logement et les prestations sociales ; Suppression du droit du sol, naturalisation au mérite ; Blocage temporaire des prix de l’énergie."}},{"@type":"Question","name":"De quels candidats Marine Le Pen est-elle le plus proche ?","acceptedAnswer":{"@type":"Answer","text":"Sur nos sept axes (impôts, dépense publique, commerce, sécurité, société, Europe, méthode), les plus proches sont Nicolas Dupont-Aignan et Fabien Roussel."}}]}</script></head>
 <body data-page="candidat">
 <header class="topbar" id="topbar">
@@ -62,8 +61,8 @@
 <script src="philo-data.js?v=3"></script>
 <script src="eco-data.js?v=2"></script>
 <script src="candidats-plus.js?v=1"></script>
-<script src="pages.js?v=3"></script>
+<script src="pages.js?v=4"></script>
+<script defer="" src="/_vercel/insights/script.js"></script>
 
 
-<script defer src="/_vercel/insights/script.js"></script>
 </body></html>
