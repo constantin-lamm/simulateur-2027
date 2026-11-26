@@ -4,21 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Simulateur présidentielle 2027 : faites votre pronostic | Pronostic 2027</title>
-  <link rel="canonical" href="https://simulateur2027.fr/">
   <meta name="description" content="Simulateur de l’élection présidentielle 2027 : choisissez les candidats, réglez le premier tour et les reports de voix, découvrez qui gagne. Gratuit, non partisan, basé sur les sondages.">
   <meta name="theme-color" content="#f4f1ea">
-  <meta property="og:title" content="Pronostic 2027 — Qui sera élu en mai 2027 ?">
-  <meta property="og:description" content="Primaire, premier tour, reports de voix : faites votre pronostic pour la présidentielle 2027 et partagez-le.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Pronostic 2027">
-  <meta property="og:locale" content="fr_FR">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316150f'/%3E%3Crect y='26' width='32' height='6' fill='%23e5402f'/%3E%3Ctext x='16' y='20' font-family='Georgia' font-style='italic' font-size='15' text-anchor='middle' fill='%23f4f1ea'%3E27%3C/text%3E%3C/svg%3E">
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="canonical" href="https://simulateur2027.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pronostic 2027">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Pronostic 2027 — Qui sera élu en mai 2027 ?">
+  <meta property="og:description" content="Primaire, premier tour, reports de voix : faites votre pronostic pour la présidentielle 2027 et partagez-le.">
+  <meta property="og:url" content="https://simulateur2027.fr/">
+  <meta property="og:image" content="https://simulateur2027.fr/img/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-home.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Pronostic 2027","alternateName":"Simulateur présidentielle 2027","url":"https://simulateur2027.fr/","inLanguage":"fr-FR"},{"@type":"WebApplication","name":"Simulateur de la présidentielle 2027","url":"https://simulateur2027.fr/","applicationCategory":"GameApplication","operatingSystem":"Tous","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Choisissez les candidats, réglez le premier tour et les reports de voix, découvrez qui gagne la présidentielle 2027."}]}</script>
 </head>
 <body>
 
@@ -55,11 +61,6 @@
         <button class="btn btn-express" type="button" data-start="express">Simulation express</button>
       </div>
       <p class="cta-note">Gratuit, sans inscription. Pronostic : 3 minutes. Express : 20 secondes.</p>
-      <a class="game-teaser" href="philosophie">
-        <span class="gt-faces" aria-hidden="true"><img src="img/philo/socrate.jpg?v=3" alt=""><img src="img/philo/rousseau.jpg?v=2" alt=""><img src="img/philo/keynes.jpg?v=2" alt=""><img src="img/philo/marx.jpg?v=2" alt=""></span>
-        <span class="gt-txt"><small>Nouveau · le jeu</small><b>Quel penseur êtes-vous&nbsp;?</b><span>Philo et économie, de Socrate à Piketty</span></span>
-        <span class="gt-go" aria-hidden="true">→</span>
-      </a>
       <p class="silence" id="silence" hidden>Silence électoral : la loi interdit toute simulation la veille et le jour du vote. Le simulateur reprend dimanche à 20&nbsp;h.</p>
     </div>
 <div class="hero-art" aria-hidden="true">
@@ -517,6 +518,19 @@
       </ol>
     </section>
 
+    <section class="home-game reveal" aria-labelledby="h-game">
+      <p class="section-label">L’autre jeu</p>
+      <div class="hg-grid">
+        <div class="hg-txt">
+          <h2 id="h-game">Quel penseur êtes-vous&nbsp;?</h2>
+          <p>Trente-cinq dilemmes de philosophie politique et d’économie, de Socrate à Piketty&nbsp;: le Criton, le voile d’ignorance, la vitre cassée, la dette… À la fin, votre penseur, votre économiste, et le candidat de 2027 dont les idées ressemblent le plus aux vôtres.</p>
+          <ul class="hg-points"><li>Deux parties&nbsp;: philosophie, puis économie</li><li>Les vrais chiffres&nbsp;: dette, SMIC, retraites</li><li>Votre place sur sept axes, face aux candidats</li></ul>
+          <p class="hg-cta"><a class="btn btn-primary" href="philosophie">Jouer au jeu des penseurs</a> <a class="hg-more" href="penseurs">Découvrir les penseurs →</a></p>
+        </div>
+        <a class="hg-faces" href="philosophie" aria-hidden="true" tabindex="-1"><img src="img/philo/socrate.jpg?v=3" alt="" loading="lazy"><img src="img/philo/rousseau.jpg?v=3" alt="" loading="lazy"><img src="img/philo/kant.jpg?v=3" alt="" loading="lazy"><img src="img/philo/marx.jpg?v=3" alt="" loading="lazy"><img src="img/philo/tocqueville.jpg?v=3" alt="" loading="lazy"><img src="img/philo/arendt.jpg?v=3" alt="" loading="lazy"><img src="img/philo/smith.jpg?v=3" alt="" loading="lazy"><img src="img/philo/keynes.jpg?v=3" alt="" loading="lazy"><img src="img/philo/hayek.jpg?v=3" alt="" loading="lazy"><img src="img/philo/friedman.jpg?v=3" alt="" loading="lazy"><img src="img/philo/piketty.jpg?v=3" alt="" loading="lazy"><img src="img/philo/robespierre.jpg?v=3" alt="" loading="lazy"></a>
+      </div>
+    </section>
+
     <section class="trust reveal" aria-label="Nos engagements">
       <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg><span>Non partisan&nbsp;: les mêmes règles pour tous. Candidats présentés de la droite à la gauche, comme dans les tableaux de sondages&nbsp;; ensuite, classés selon les scores.</span></p>
       <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Aucun compte, aucun cookie, aucun identifiant enregistré. Détails dans les <a href="mentions-legales.html">mentions légales</a>.</span></p>
@@ -525,7 +539,7 @@
 
     <footer class="site">
       <span>Pronostic 2027 · projet indépendant et non partisan</span>
-      <span><a href="candidats.html">Candidats</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span><a href="candidats.html">Candidats</a> · <a href="philosophie">Le jeu des penseurs</a> · <a href="penseurs">Les penseurs</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
     </footer>
   </section>
 
@@ -553,6 +567,6 @@
 
 <script src="data.js?v=23"></script>
 <script src="common.js?v=21"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

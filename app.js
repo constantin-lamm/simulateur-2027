@@ -892,6 +892,8 @@
     h += '<section class="block reveal crowd"><h3>Ce que pronostiquent les participants</h3><div id="crowdBody"><p class="muted">Chargement…</p></div>' +
       '<p class="note">' + ICON.info + "<span>Part des pronostics faits sur ce site. Ce n’est pas un sondage : les participants ne sont pas représentatifs des électeurs.</span></p></section>";
 
+    h += '<a class="bridge reveal" href="/philosophie"><span class="gt-faces" aria-hidden="true"><img src="img/philo/rousseau.jpg?v=3" alt=""><img src="img/philo/marx.jpg?v=3" alt=""><img src="img/philo/hayek.jpg?v=3" alt=""></span>' +
+      '<span><small>Et vos idées&nbsp;?</small><b>Quel candidat pense comme vous&nbsp;?</b><span class="d">35 dilemmes de philo et d’éco pour le savoir, de Socrate à Piketty.</span></span><span class="gt-go" aria-hidden="true">→</span></a>';
     h += '<p class="legal reveal">Ce simulateur n’est pas un sondage : vos réglages ne mesurent rien. Ses valeurs de départ viennent du dernier sondage publié (institut, commanditaire, dates et effectif dans la <a href="methode.html">méthode</a>).</p>';
     h += '<div class="again reveal">' + (sharedView ? "" : '<button class="linklike" type="button" id="againBtn">Modifier mon scénario</button> · ') + '<button class="linklike" type="button" id="resetBtn">Recommencer à zéro</button></div>';
     h += "</div>";
@@ -919,7 +921,7 @@
     $("#resetBtn").addEventListener("click", function () { var m = S.mode; S = fresh(m); go(steps()[0]); });
     var ob = $("#ownBtn"); if (ob) ob.addEventListener("click", function () { S = fresh("manual"); try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("primaire"); });
     var fb = $("#forkBtn"); if (fb) fb.addEventListener("click", function () { S.mode = "manual"; try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("tour1"); });
-    if (!sharedView) submitPronostic(r, win);
+    if (!sharedView) { submitPronostic(r, win); try { localStorage.setItem("p27-mon-elu", JSON.stringify({ win: win, a: r.a, b: r.b, pa: Math.round(r.pa * 10) / 10 })); } catch (e) { /* */ } }
     loadCrowd();
     void lose; void lp;
   }

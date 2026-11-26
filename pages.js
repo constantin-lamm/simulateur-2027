@@ -69,7 +69,7 @@
     if (!id) { location.replace("/candidats.html"); return; }
     if (id === "durif") { location.replace("/durif.html"); return; }
     var c = C[id], t = trendOf(id), rk = ranked(), pos = rk.indexOf(id);
-    setMeta(c.name + " : sondages, programme et pronostic 2027 · Pronostic 2027",
+    setMeta(c.name + " 2027 : sondages, programme et pronostic",
       c.name + " (" + c.party + ") dans les sondages de la présidentielle 2027" + (t != null ? " : " + pp(t) + " % au dernier sondage" : "") + ". Mesures phares, programme, courbe des sondages et simulateur de second tour.",
       candURL(id));
     var h = '<a class="back-link" href="/candidats.html">← Tous les candidats</a>' +
@@ -77,6 +77,7 @@
     if (t != null) h += '<p class="seo-lead">' + esc(c.name) + " (" + esc(c.party) + ") est crédité" + (c.feminine ? "e" : "") + " de <b>" + pp(t) + " %</b> des intentions de vote au premier tour dans le dernier sondage publié" +
       (pos > -1 ? ", soit la <b>" + (pos === 0 ? "1re" : (pos + 1) + "e") + " place</b>" : "") + " (" + esc(lpSrc) + ").</p>";
     h += U.ficheHTML(id);
+    h += plus(id);
     var duels = DUELS.filter(function (d) { return d.indexOf(id) !== -1; });
     h += '<section class="seo-sec"><h2>Simuler un second tour avec ' + esc(c.name) + "</h2>";
     if (duels.length) h += '<ul class="seo-links">' + duels.map(function (d) { return '<li><a href="' + duelURL(d[0], d[1]) + '">' + esc(C[d[0]].name) + " contre " + esc(C[d[1]].name) + "</a></li>"; }).join("") + "</ul>";
@@ -84,7 +85,87 @@
     h += '<section class="seo-sec"><h2>Les autres candidats</h2><ul class="seo-links cols">' + rk.filter(function (k) { return k !== id; }).map(function (k) {
       return '<li><a href="' + candURL(k) + '">' + esc(C[k].name) + "</a> <span class=\"muted num\">" + pp(trendOf(k)) + " %</span></li>";
     }).join("") + '</ul><p><a href="/sondages-presidentielle-2027">Le dernier sondage de la présidentielle 2027 →</a></p></section>';
+    h += faq(id);
     page.innerHTML = h;
+  }
+
+  /* ------------------------------------------- Compléments des pages candidats */
+  var PX = globalThis.PHILO, PLUS = globalThis.P27_PLUS || {}, PZ = globalThis.P27_PZ || {};
+  var AXK = PX ? Object.keys(PX.axes) : [], AXN = { IMP: "Impôts", BUD: "Dépense publique", ECH: "Commerce", SEC: "Sécurité et justice", SOC: "Société", NAT: "Europe", RUP: "Méthode" };
+  function il(id) { return C[id].feminine ? "elle" : "il"; }
+  function e(id, m, f) { return C[id].feminine ? f : m; }
+  function pos(id) { return PX && PX.cands[id]; }
+  function others() { return Object.keys(C).filter(function (k) { return k !== "durif" && C[k].main && pos(k); }); }
+  function candDist(a, b) { var d = 0; AXK.forEach(function (x) { d += Math.pow(pos(a)[x] - pos(b)[x], 2); }); return Math.sqrt(d); }
+  function thinkers() {
+    if (!PX) return {};
+    var s = {}, n = {};
+    PX.questions.forEach(function (q) { q.answers.forEach(function (a) { if (!PZ[a.p]) return; Object.keys(a.ax || {}).forEach(function (x) { s[a.p] = s[a.p] || {}; n[a.p] = n[a.p] || {}; s[a.p][x] = (s[a.p][x] || 0) + a.ax[x]; n[a.p][x] = (n[a.p][x] || 0) + 1; }); }); });
+    var out = {}; Object.keys(s).forEach(function (k) { out[k] = {}; Object.keys(s[k]).forEach(function (x) { out[k][x] = s[k][x] / n[k][x]; }); });
+    return out;
+  }
+  function pollStats(id) {
+    var pts = (D.series || []).filter(function (p) { return p[2][id] != null; }).map(function (p) { return { org: p[0], d: p[1], v: p[2][id] }; });
+    if (!pts.length) return null;
+    var last = pts[pts.length - 1].d, t = function (d) { return new Date(d + "T12:00:00").getTime(); }, day = 864e5;
+    var cur = pts.filter(function (p) { return t(last) - t(p.d) <= 30 * day; }), prev = pts.filter(function (p) { var g = t(last) - t(p.d); return g > 30 * day && g <= 60 * day; });
+    var avg = function (a) { return a.length ? a.reduce(function (s, p) { return s + p.v; }, 0) / a.length : null; };
+    var mn = pts.reduce(function (a, p) { return p.v < a.v ? p : a; }), mx = pts.reduce(function (a, p) { return p.v > a.v ? p : a; });
+    return { n: pts.length, first: pts[0].d, mn: mn, mx: mx, cur: avg(cur), prev: avg(prev), ncur: cur.length };
+  }
+  function dmy(d) { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+  function plus(id) {
+    var h = "", c = C[id], P = PLUS[id];
+    if (P) {
+      h += '<section class="seo-sec"><h2>Le parcours ' + esc(de(id)) + "</h2><p>" + esc(P.ne) + ". " + esc(c.bio || "") + '</p><ol class="cp-time">' +
+        P.parcours.map(function (r) { return "<li><b>" + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></li>"; }).join("") + "</ol></section>";
+    }
+    var st = pollStats(id);
+    if (st) {
+      var trend = st.cur != null && st.prev != null ? (st.cur - st.prev >= 0.8 ? "en hausse" : st.prev - st.cur >= 0.8 ? "en baisse" : "stable") : null;
+      h += '<section class="seo-sec"><h2>' + esc(c.name) + " dans les sondages</h2><p>Depuis le " + esc(dmy(st.first)) + ", " + esc(c.name) + " a été testé" + e(id, "", "e") + " dans <b>" + st.n + " sondages</b> d’intentions de vote recensés par le site. " +
+        e(id, "Son", "Son") + " score le plus haut : <b>" + pp(st.mx.v) + " %</b> (" + esc(st.mx.org) + ", " + esc(dmy(st.mx.d)) + ") ; le plus bas : <b>" + pp(st.mn.v) + " %</b> (" + esc(st.mn.org) + ", " + esc(dmy(st.mn.d)) + ").";
+      if (st.cur != null) h += " Sur le dernier mois, " + il(id) + " obtient en moyenne <b>" + U.f1.format(st.cur) + " %</b> dans " + st.ncur + " sondage" + (st.ncur > 1 ? "s" : "") + (trend ? ", une tendance <b>" + trend + "</b> par rapport au mois précédent (" + U.f1.format(st.prev) + " %)" : "") + ".";
+      h += ' <a href="/sondages-presidentielle-2027">Voir le dernier sondage en détail →</a></p></section>';
+    }
+    if (pos(id)) {
+      var ids = others();
+      h += '<section class="seo-sec"><h2>Ses idées sur sept grands sujets</h2><p>Pour notre jeu des penseurs, chaque candidat est placé sur sept axes, d’après son programme et ses déclarations. Voici où se situe ' + esc(c.name) + ", comparé" + e(id, "", "e") + " aux autres candidats.</p>";
+      AXK.forEach(function (x) {
+        var v = pos(id)[x], L = PX.axes[x], a = Math.abs(v);
+        var sorted = ids.slice().sort(function (p, q) { return pos(p)[x] - pos(q)[x]; });
+        var side = a < 0.15 ? "au centre, entre « " + L[0] + " » et « " + L[1] + " »" : (a >= 0.6 ? "nettement" : a >= 0.3 ? "plutôt" : "légèrement") + " du côté « " + (v < 0 ? L[0] : L[1]) + " »";
+        var ext = sorted[0] === id && a >= 0.3 ? " C’est l’un des candidats les plus marqués de ce côté." : sorted[sorted.length - 1] === id && a >= 0.3 ? " C’est l’un des candidats les plus marqués de ce côté." : "";
+        var near = ids.filter(function (k) { return k !== id; }).sort(function (p, q) { return Math.abs(pos(p)[x] - v) - Math.abs(pos(q)[x] - v); })[0];
+        h += '<div class="cp-ax"><div class="cp-ax-h"><b>' + AXN[x] + "</b><span>" + esc(L[0]) + " ↔ " + esc(L[1]) + '</span></div><div class="cp-bar">' +
+          ids.map(function (k) { return '<i class="' + (k === id ? "me" : "") + '" style="left:' + (2 + (pos(k)[x] + 1) / 2 * 96) + "%" + (k === id ? ";--cc:" + U.col(k) : "") + '" title="' + esc(C[k].name) + '"></i>'; }).join("") +
+          "</div><p>" + esc(c.name) + " est " + side + "." + ext + " Le plus proche sur ce sujet : " + esc(C[near].name) + ".</p></div>";
+      });
+      var close = ids.filter(function (k) { return k !== id; }).sort(function (p, q) { return candDist(id, p) - candDist(id, q); });
+      h += "<p>Sur l’ensemble des sept sujets, les candidats les plus proches " + esc(de(id)) + " sont " + close.slice(0, 3).map(function (k) { return '<a href="' + candURL(k) + '">' + esc(C[k].name) + "</a>"; }).join(", ").replace(/, ([^,]*)$/, " et $1") +
+        ". Le plus éloigné : " + esc(C[close[close.length - 1]].name) + '.</p><p class="credit">Placement établi par la rédaction du site, le même pour tous les candidats. Ce sont des repères, pas des mesures.</p></section>';
+      var TH = thinkers(), tk = Object.keys(TH).filter(function (k) { return Object.keys(TH[k]).length >= 2; }).map(function (k) {
+        var xs = Object.keys(TH[k]), d = Math.sqrt(xs.reduce(function (s, x) { return s + Math.pow(TH[k][x] - pos(id)[x], 2); }, 0));
+        return { k: k, sim: Math.round(100 * (1 - d / (2 * Math.sqrt(xs.length)))) };
+      }).sort(function (p, q) { return q.sim - p.sim; }).slice(0, 5);
+      if (tk.length) h += '<section class="seo-sec"><h2>Les penseurs les plus proches de ses idées</h2><p>D’après les réponses que notre jeu attribue à chaque penseur, voici ceux dont la pensée ressemble le plus aux positions ' + esc(de(id)) + '.</p><div class="pz-grid">' +
+        tk.map(function (t) { return '<a class="pz-card" href="/penseurs/' + PZ[t.k] + '"><img src="img/philo/' + t.k + '.jpg?v=3" alt="" width="72" height="72" loading="lazy"><b>' + esc(PX.philos[t.k].name) + "</b><small>" + t.sim + " % de proximité</small></a>"; }).join("") +
+        '</div><p><a class="btn btn-primary" href="/philosophie">Et vous, de qui êtes-vous le plus proche ?</a></p></section>';
+    }
+    return h;
+  }
+  function faq(id) {
+    var c = C[id], t = trendOf(id), rk = ranked(), p = rk.indexOf(id), qa = [];
+    qa.push([esc(c.name) + " est-" + il(id) + " candidat" + e(id, "", "e") + " à la présidentielle 2027 ?", esc(c.status || "")]);
+    qa.push(["À quel parti appartient " + esc(c.name) + " ?", esc(c.name) + " représente " + esc(c.party) + ". " + esc(c.bio || "")]);
+    if (t != null) qa.push(["Combien " + esc(c.name) + " fait-" + il(id) + " dans les sondages ?", "Dans le dernier sondage publié (" + esc(lpSrc) + "), " + esc(c.name) + " obtient " + pp(t) + " % des intentions de vote au premier tour" + (p > -1 ? ", à la " + (p === 0 ? "1re" : (p + 1) + "e") + " place" : "") + "."]);
+    if (c.measures && c.measures.length) qa.push(["Quelles sont les principales propositions " + esc(de(id)) + " ?", c.measures.map(esc).join(" ; ") + "."]);
+    else if (c.themes) qa.push(["Quelles sont les principales propositions " + esc(de(id)) + " ?", esc(c.themes)]);
+    if (pos(id)) { var close = others().filter(function (k) { return k !== id; }).sort(function (a, b) { return candDist(id, a) - candDist(id, b); }); qa.push(["De quels candidats " + esc(c.name) + " est-" + il(id) + " le plus proche ?", "Sur nos sept axes (impôts, dépense publique, commerce, sécurité, société, Europe, méthode), les plus proches sont " + esc(C[close[0]].name) + " et " + esc(C[close[1]].name) + "."]); }
+    var ld = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa.map(function (x) { var d = document.createElement("div"); d.innerHTML = x[0]; var q = d.textContent; d.innerHTML = x[1]; return { "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": d.textContent } }; }) };
+    var old = document.getElementById("ld-faq"); if (old) old.remove();
+    var sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = "ld-faq"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
+    return '<section class="seo-sec cp-faq"><h2>Questions fréquentes</h2>' + qa.map(function (x) { return "<details><summary>" + x[0] + "</summary><p>" + x[1] + "</p></details>"; }).join("") + "</section>";
   }
 
   /* --------------------------------------------------------- Second tour */
@@ -93,7 +174,7 @@
     DUELS.forEach(function (d) { if (duelSlug(d[0], d[1]) === s) duel = d; });
     if (!duel) { location.replace("/"); return; }
     var a = duel[0], b = duel[1], A = C[a], B = C[b];
-    setMeta("Second tour " + A.short + " – " + B.short + " 2027 : sondages et simulateur · Pronostic 2027",
+    setMeta("Second tour " + A.short + " – " + B.short + " 2027 : sondages et simulateur",
       "Que donnerait un second tour " + A.name + " contre " + B.name + " en 2027 ? Sondages publiés, reports de voix des autres électorats et simulateur gratuit pour faire votre propre pronostic.",
       duelURL(a, b));
     var polls = (D.r2Polls || []).filter(function (p) { return (p.a === a && p.b === b) || (p.a === b && p.b === a); });

@@ -12,5 +12,18 @@
       "source": "/second-tour/:duel",
       "destination": "/second-tour"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.simulateur2027.fr"
+        }
+      ],
+      "destination": "https://simulateur2027.fr/:path*",
+      "permanent": true
+    }
   ]
 }
