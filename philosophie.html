@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Philo et économie : quel penseur êtes-vous ? · Pronostic 2027</title>
-  <meta name="description" content="Partie 1 : 23 dilemmes de philosophie politique, de Socrate à Jonas. Partie 2 : 12 dilemmes d’économie, d’Adam Smith à Piketty, avec les vrais chiffres. Découvrez votre penseur et les candidats de 2027 dont vous êtes le plus proche.">
+  <meta name="description" content="24 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/img/favicon-32.png">
@@ -74,6 +74,12 @@
     /* Graphiques */
     .chart-box { margin: 0 0 18px; padding: 14px 14px 10px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
     .ph-reveal .chart-box { margin: 14px 0 0; background: var(--card); }
+    .ph-reveal .ph-obj { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--card); border-left: 3px solid var(--c); color: var(--ink); }
+    .ph-more { margin-top: 12px; }
+    .ph-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); list-style: none; }
+    .ph-more summary::-webkit-details-marker { display: none; }
+    .ph-more summary::after { content: " ↓"; }
+    .ph-more[open] summary::after { content: " ↑"; }
     .chart-box h4 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
     .chart-box svg { display: block; width: 100%; height: auto; overflow: visible; }
     .chart-box .src { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
@@ -292,14 +298,14 @@
   <meta property="og:site_name" content="Pronostic 2027">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Philo et économie : quel penseur êtes-vous ?">
-  <meta property="og:description" content="Partie 1 : 23 dilemmes de philosophie politique, de Socrate à Jonas. Partie 2 : 12 dilemmes d’économie, d’Adam Smith à Piketty, avec les vrais chiffres. Découvrez votre penseur et les candidats de 2027 dont vous êtes le plus proche.">
+  <meta property="og:description" content="24 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta property="og:url" content="https://simulateur2027.fr/philosophie">
   <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Quel penseur êtes-vous ?","url":"https://simulateur2027.fr/philosophie","inLanguage":"fr-FR","isAccessibleForFree":true,"educationalLevel":"Tout public","about":["Philosophie politique","Économie"],"description":"35 dilemmes de philosophie politique et d’économie, de Socrate à Piketty, pour découvrir votre penseur et le candidat à la présidentielle 2027 qui vous ressemble le plus."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Quel penseur êtes-vous ?","url":"https://simulateur2027.fr/philosophie","inLanguage":"fr-FR","isAccessibleForFree":true,"educationalLevel":"Tout public","about":["Philosophie politique","Économie","Histoire"],"description":"24 questions de philosophie politique, d’économie et d’histoire, reliées aux débats de la présidentielle 2027, pour découvrir votre penseur et le candidat qui vous ressemble le plus."}</script>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -318,21 +324,23 @@
 </footer>
 <script src="data.js?v=23"></script>
 <script src="common.js?v=21"></script>
-<script src="philo-data.js?v=3"></script>
-<script src="eco-data.js?v=2"></script>
+<script src="philo-data.js?v=4"></script>
+<script src="eco-data.js?v=3"></script>
 <script>
 (function () {
   "use strict";
   var P = globalThis.PHILO, PH = P.philos, Q = P.questions, U = globalThis.P27U, C = U ? U.C : {}, app = document.getElementById("app");
   var LETTERS = "ABCD", AXES = ["IMP", "BUD", "ECH", "SEC", "SOC", "NAT", "RUP"];
   var PARTS = {
-    philo: { k: "Partie 1", name: "Philosophie", color: "#7a1e2e", sub: "Socrate, Hobbes, Rousseau, Kant, Arendt… Le tramway, l’état de nature, le voile d’ignorance." },
-    eco: { k: "Partie 2", name: "Économie", color: "#0e7490", sub: "Adam Smith, Keynes, Hayek, Friedman, Piketty… Avec les vrais chiffres : dette, taux, SMIC, retraites." }
+    philo: { k: "Partie 1", name: "Philosophie", color: "#7a1e2e", sub: "Sécurité ou liberté, les juges ou les élus, l’Europe, l’immigration, la fin de vie… Avec Hobbes, Rousseau, Kant, Mill." },
+    eco: { k: "Partie 2", name: "Économie", color: "#0e7490", sub: "Relancer la croissance, la dette, la taxe Zucman, les retraites… Avec Keynes, Hayek, Piketty et les vrais chiffres." },
+    histo: { k: "Partie 3", name: "Histoire", color: "#8a5a1e", sub: "Peine de mort, Maastricht, 35 heures, Irak, mariage pour tous… À vous de décider à la place des dirigeants." }
   };
+  var ORDER = ["philo", "eco", "histo"], MIN = { philo: 4, eco: 4, histo: 3 };
   Q.forEach(function (q, i) { q.i = i; q.part = q.part || "philo"; });
   var S = load();
-  function load() { try { var s = JSON.parse(sessionStorage.getItem("p27-philo") || "null"); if (s && s.picks) return s; } catch (e) {} return { picks: {}, queue: [], pos: 0 }; }
-  function save() { try { sessionStorage.setItem("p27-philo", JSON.stringify(S)); } catch (e) {} }
+  function load() { try { var s = JSON.parse(sessionStorage.getItem("p27-philo-v2") || "null"); if (s && s.picks) return s; } catch (e) {} return { picks: {}, queue: [], pos: 0 }; }
+  function save() { try { sessionStorage.setItem("p27-philo-v2", JSON.stringify(S)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function nf(v, d) { return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(v); }
   var PZ = {"socrate":"socrate","platon":"platon","aristote":"aristote","machiavel":"nicolas-machiavel","hobbes":"thomas-hobbes","locke":"john-locke","montesquieu":"montesquieu","rousseau":"jean-jacques-rousseau","robespierre":"maximilien-de-robespierre","kant":"emmanuel-kant","burke":"edmund-burke","bentham":"jeremy-bentham","mill":"john-stuart-mill","tocqueville":"alexis-de-tocqueville","renan":"ernest-renan","marx":"karl-marx","weber":"max-weber","arendt":"hannah-arendt","jonas":"hans-jonas","rawls":"john-rawls","nozick":"robert-nozick","thoreau":"henry-david-thoreau","proudhon":"pierre-joseph-proudhon","constant":"benjamin-constant","paine":"thomas-paine","babeuf":"gracchus-babeuf","pericles":"pericles","degaulle":"charles-de-gaulle","barres":"maurice-barres","habermas":"jurgen-habermas","jaures":"jean-jaures","smith":"adam-smith","ricardo":"david-ricardo","keynes":"john-maynard-keynes","hayek":"friedrich-hayek","friedman":"milton-friedman","schumpeter":"joseph-schumpeter","piketty":"thomas-piketty","bastiat":"frederic-bastiat","pigou":"arthur-cecil-pigou","beveridge":"william-beveridge","colbert":"jean-baptiste-colbert","list":"friedrich-list","card":"david-card","malinvaud":"edmond-malinvaud","kelton":"stephanie-kelton","monnet":"jean-monnet","nordhaus":"william-nordhaus","laffer":"arthur-laffer","bismarck":"otto-von-bismarck","illich":"ivan-illich"};
@@ -351,14 +359,14 @@
     var keys = []; Q.forEach(function (q) { if (PH[q.who].img && keys.indexOf(q.who) === -1) keys.push(q.who); });
     var h = '<section class="ph-intro"><span class="eyebrow"><span class="dot"></span>Le jeu · philosophie et économie</span>' +
       "<h1>Quel penseur <em>êtes-vous</em> ?</h1>" +
-      '<p class="lede">Des dilemmes, de Socrate à Piketty. Répondez avec vos tripes, découvrez qui pensait comme vous, et où vous vous situez face aux candidats de 2027.</p>' +
+      '<p class="lede">Les vrais débats de 2027 et les grandes décisions de l’histoire. Répondez, affrontez l’objection la plus forte à votre réponse, découvrez quel penseur pense comme vous et où vous vous situez face aux candidats.</p>' +
       '<div class="mosaic">' + keys.map(function (k, i) { return '<span style="--c:' + PH[k].color + ";--i:" + i + '" title="' + esc(PH[k].name) + '"><img src="img/philo/' + k + '.jpg?v=3" alt="' + esc(PH[k].name) + '"></span>'; }).join("") + "</div>" +
       '<div class="parts">';
-    ["philo", "eco"].forEach(function (pt) {
+    ORDER.forEach(function (pt) {
       var n = partQs(pt).length, d = partDone(pt);
-      h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + (pt === "philo" ? "7" : "5") + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
+      h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
     });
-    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les deux · ' + Q.length + ' questions · 12 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre philosophe, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
+    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois · ' + Q.length + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
     if (Object.keys(S.picks).length) h += '<p class="ph-meta"><a href="#" id="seeRes">Revoir mon dernier résultat</a></p>';
     h += '<p class="ph-meta">Aucune inscription. Portraits : Wikimedia Commons (buste de Platon : Marie-Lan Nguyen, CC BY 2.5), passés en noir et blanc.</p></section>';
     app.innerHTML = h;
@@ -366,7 +374,7 @@
     var sr = document.getElementById("seeRes"); if (sr) sr.onclick = function (e) { e.preventDefault(); result(); top(); };
   }
   function start(which) {
-    var parts = which === "both" ? ["philo", "eco"] : [which];
+    var parts = which === "both" ? ORDER.slice() : [which];
     if (which === "both") S.picks = {};
     parts.forEach(function (pt) { partQs(pt).forEach(function (q) { delete S.picks[q.i]; }); });
     S.order = {}; S.queue = []; parts.forEach(function (pt) { partQs(pt).forEach(function (q) { S.queue.push(q.i); }); });
@@ -445,12 +453,14 @@
     var last = S.pos === S.queue.length - 1;
     document.getElementById("rev").innerHTML = '<div class="ph-reveal"><div class="ph-verdict" style="--vc:' + mine.color + '">' + face(a.p) +
       "<div><b>Vous pensez comme " + esc(mine.name) + "</b><small>" + sub + (PZ[a.p] ? ' <a class="pz-link" href="/penseurs/' + PZ[a.p] + '" target="_blank" rel="noopener">Sa fiche →</a>' : "") + "</small></div></div>" +
-      "<p>" + esc(q.reveal.text) + "</p>" + (q.reveal.chart ? chart(q.reveal.chart, p.color) : "") +
+      (a.o ? '<p class="ph-obj"><span class="k">L’objection à votre réponse</span>' + esc(a.o) + "</p>" : "") +
+      '<details class="ph-more"><summary>' + (q.part === "histo" ? "Ce qui s’est passé" : "En savoir plus") + "</summary><p>" + esc(q.reveal.text) + "</p>" + (q.reveal.chart ? chart(q.reveal.chart, p.color) : "") +
       (q.reveal.critique ? '<p><span class="k">La critique</span>' + esc(q.reveal.critique) + "</p>" : "") +
-      (q.reveal.today ? '<p><span class="k">Aujourd’hui</span>' + esc(q.reveal.today) + "</p>" : "") +
+      (q.reveal.today ? '<p><span class="k">Aujourd’hui</span>' + esc(q.reveal.today) + "</p>" : "") + "</details>" +
       '</div><button class="btn ph-next" id="next" type="button">' + (last ? "Voir mon résultat" : "Question suivante") + ' <span class="arrow">→</span></button>';
     var r = document.getElementById("rev"); setTimeout(function () { r.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
     document.getElementById("next").onclick = function () {
+      this.onclick = null; this.disabled = true;
       S.pos++; save();
       var card = app.querySelector(".ph-card"), go = function () { if (S.pos < S.queue.length) { question(); top(); } else finale(); };
       if (card && !reduced()) { card.classList.add("leaving"); setTimeout(go, 230); } else go();
@@ -464,7 +474,8 @@
     Q.forEach(function (q) {
       var k = S.picks[q.i]; if (k == null) return;
       var a = q.answers[k], w = PH[a.p].img ? 1 : 0.9;
-      cnt[q.part][a.p] = (cnt[q.part][a.p] || 0) + w; all[a.p] = (all[a.p] || 0) + w;
+      var pk = q.part === "eco" ? "eco" : "philo";
+      cnt[pk][a.p] = (cnt[pk][a.p] || 0) + w; all[a.p] = (all[a.p] || 0) + w;
       Object.keys(a.ax || {}).forEach(function (x) { sum[x] += a.ax[x]; n[x]++; });
     });
     function rank(o) { return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }); }
@@ -472,7 +483,7 @@
     var cands = Object.keys(P.cands).filter(function (id) { return C[id] && id !== "durif"; }).map(function (id) {
       var c = P.cands[id], tot = 0, nq = 0, same = 0;
       Q.forEach(function (q) {
-        var u = S.picks[q.i]; if (u == null) return;
+        var u = S.picks[q.i]; if (u == null || q.noCand) return;
         var r = candRank(q, c); if (!r) return;
         nq++; if (r.best === u) same++;
         tot += r.sc(u);
@@ -509,7 +520,7 @@
   function compare(id) {
     var c = P.cands[id], rows = [], same = 0, near = 0, opp = 0;
     Q.forEach(function (q) {
-      var u = S.picks[q.i]; if (u == null) return;
+      var u = S.picks[q.i]; if (u == null || q.noCand) return;
       var r = candRank(q, c); if (!r) return;
       var sc = r.sc(u), rank = r.order.indexOf(u) + 1, cls, lab;
       if (rank === 1) { cls = "same"; lab = "Même réponse"; same++; }
@@ -562,7 +573,7 @@
     var h = '<article class="ph-card ph-res' + (anim ? " anim" : "") + '" style="--c:' + p.color + '"><div class="ph-head">' + (anim ? burst() : "") +
       '<div class="ph-top"><span>Votre résultat</span></div>' + face(k) +
       '<h2 class="ph-title">Vous êtes ' + esc(p.name) + '</h2><p class="tag">' + esc(p.tag) + "</p>" +
-      (also.length ? '<p class="also">avec une touche de ' + esc(also.join(" et de ")) + "</p>" : "") + (PZ[k] ? '<p class="also"><a class="pz-link" href="/penseurs/' + PZ[k] + '">Découvrir la pensée de ' + esc(p.name) + " →</a></p>" : "") + "</div>";
+      (also.length ? '<p class="also">avec une touche ' + esc(also.map(function (n) { return /^le /i.test(n) ? "du " + n.slice(3) : /^les /i.test(n) ? "des " + n.slice(4) : /^la /i.test(n) ? "de " + n : "de " + n; }).join(" et ")) + "</p>" : "") + (PZ[k] ? '<p class="also"><a class="pz-link" href="/penseurs/' + PZ[k] + '">Découvrir la pensée de ' + esc(p.name) + " →</a></p>" : "") + "</div>";
     if (mainPart === "philo" && s.eco.length) {
       var e = PH[s.eco[0]];
       h += '<div class="ph-sub" style="--c2:' + e.color + '">' + face(s.eco[0]) + "<div><small>Votre économiste</small><b>" + pzLink(s.eco[0], esc(e.name)) + "</b><span>" + esc(e.tag) + "</span></div></div>";
@@ -575,7 +586,8 @@
     }).join("") + "</div></div>";
 
     var c0 = s.cands[0], cl = s.cands[s.cands.length - 1];
-    h += '<div class="ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Pour chaque question, on regarde ce que répondrait chaque candidat d’après ses positions, et on le compare à votre réponse.</p>' +
+    if (!c0 || !c0.nq) h += '<div class="ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Les questions d’histoire ne servent pas à vous comparer aux candidats : jouez aussi la philosophie ou l’économie pour voir de qui vous êtes le plus proche.</p></div>';
+    else h += '<div class="ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Pour chaque question, on regarde ce que répondrait chaque candidat d’après ses positions, et on le compare à votre réponse.</p>' +
       '<div class="ph-rtop" style="--mc:' + U.col(c0.id) + '">' + U.face(c0.id, "lg", true) + "<div><small>Le plus proche de vous</small><b>" + esc(C[c0.id].name) + "</b><small>Même réponse à " + c0.same + " questions sur " + c0.nq + '</small></div><span class="pct num" data-count="' + c0.pct + '">' + c0.pct + " %</span></div>" +
       '<div class="ph-rank">' + s.cands.map(function (c, i) {
         return '<div class="ph-rrow' + (i === 0 ? " first sel" : "") + '" role="button" tabindex="0" data-c="' + c.id + '" style="--k:' + i + '">' + U.face(c.id, "xs") + "<span>" + esc(sname(c.id)) + '</span><span class="tr"><i data-w="' + c.pct + '" style="background:' + U.col(c.id) + ";transition-delay:" + (0.25 + i * 0.05).toFixed(2) + 's"></i></span><span class="num">' + c.pct + " %</span></div>";
@@ -587,8 +599,9 @@
       return (PZ[x] ? '<a href="/penseurs/' + PZ[x] + '"' : "<span") + ' class="ph-chip" style="--k:' + s.all.indexOf(x) + ";--vc:" + PH[x].color + '">' + face(x) + esc(PH[x].name) + ' <small>×' + Math.round(s.allCount[x]) + "</small>" + (PZ[x] ? "</a>" : "</span>");
     }).join("") + "</div></div>";
 
-    var other = !partDone("eco") ? "eco" : !partDone("philo") ? "philo" : null;
-    if (other) h += '<button class="part more" type="button" id="more" style="--c:' + PARTS[other].color + '"><span class="k">' + PARTS[other].k + " · " + partQs(other).length + ' questions</span><b>Continuer avec ' + (other === "eco" ? "l’économie" : "la philosophie") + "</b><small>Pour un résultat plus précis, sur " + (other === "eco" ? "les impôts, la dette, le libre-échange" : "l’ordre, la nation, la démocratie") + '.</small><span class="go">→</span></button>';
+    var other = ORDER.filter(function (pt) { return !partDone(pt); })[0] || null;
+    var NEXT = { philo: ["la philosophie", "la sécurité, l’Europe, l’immigration, la fin de vie"], eco: ["l’économie", "la croissance, la dette, les impôts, les retraites"], histo: ["l’histoire", "les grandes décisions, de 1981 à 2015"] };
+    if (other) h += '<button class="part more" type="button" id="more" style="--c:' + PARTS[other].color + '"><span class="k">' + PARTS[other].k + " · " + partQs(other).length + " questions · " + MIN[other] + ' min</span><b>Continuer avec ' + NEXT[other][0] + "</b><small>Pour un résultat plus précis, sur " + NEXT[other][1] + '.</small><span class="go">→</span></button>';
 
     h += '<p class="warn">Le placement des candidats sur ces sept axes est le même pour tous, établi d’après leurs programmes et leurs déclarations. Ce sont des idées, pas des mesures : le résultat est un jeu, pas une consigne de vote.</p>' +
       '<div class="ph-btns"><button class="btn btn-primary" id="share" type="button">Partager mon résultat</button><button class="btn btn-ghost" id="again" type="button">Recommencer</button></div>' + bridge(s) + "</div></article>";

@@ -77,285 +77,161 @@ globalThis.PHILO = {
   },
 
   questions: [
-    { who: "socrate", kind: "Casse-tête", title: "Le Criton",
-      ctx: "Athènes, 399 avant J.-C. Socrate a été condamné à mort à l’issue d’un procès injuste. Ses amis ont payé les gardiens : il peut s’évader cette nuit.",
-      ask: "Que devrait-il faire ?",
+    /* ===================== Partie 1 : philosophie ===================== */
+    { who: "hobbes", kind: "Dilemme", title: "Sécurité ou liberté ?",
+      ctx: "Pendant les JO de Paris 2024, des caméras dotées d’algorithmes ont repéré automatiquement les comportements suspects dans la foule.",
+      ask: "Faut-il les installer partout dans l’espace public ?",
       answers: [
-        { t: "Rester. On ne désobéit pas aux lois de sa cité, même quand elles se trompent.", p: "socrate", ax: { SEC: 0.5, RUP: -0.5 } },
-        { t: "Fuir. Une loi injuste n’oblige personne.", p: "thoreau", ax: { SEC: -0.7 } },
-        { t: "Fuir et continuer le combat à l’étranger : vivant, il sera plus utile.", p: "machiavel", ax: { RUP: 0.5 } }
+        { t: "Oui : la sécurité est la première des libertés.", p: "hobbes", ax: { SEC: 1 }, o: "En Chine, des caméras bien plus poussées, avec reconnaissance faciale, servent à surveiller les opposants politiques." },
+        { t: "Oui, mais seulement pour des événements précis, sous le contrôle d’un juge.", p: "montesquieu", ax: { SEC: 0.3 }, o: "Les mesures « temporaires » ont tendance à devenir permanentes." },
+        { t: "Non : un État qui voit tout finit toujours par en abuser.", p: "constant", ax: { SEC: -0.9 }, o: "Se priver d’un outil qui peut empêcher un attentat, c’est aussi un choix lourd." }
       ],
-      reveal: { text: "Socrate refuse l’évasion et boit la ciguë. Pour lui, fuir aurait détruit les lois qui l’ont fait citoyen : on ne rend pas l’injustice pour l’injustice.",
-        critique: "Thoreau, Gandhi, Martin Luther King : si tout le monde obéit aux lois injustes, elles ne changent jamais.",
-        today: "La désobéissance civile : les militants qui bloquent des routes, les faucheurs d’OGM." } },
+      reveal: { text: "Pour Hobbes (Léviathan, 1651), les hommes confient tout le pouvoir à l’État en échange de leur sécurité. Benjamin Constant lui répond en 1819 : la liberté moderne, c’est d’abord une sphère privée où l’État n’entre pas." } },
 
-    { who: "platon", kind: "Casse-tête", title: "Le navire de l’État",
-      ctx: "Un navire pris dans la tempête. Les passagers votent pour choisir le capitaine : le plus beau parleur l’emporte. À bord, il y a pourtant un vrai navigateur, que personne n’écoute.",
-      ask: "Qui devrait tenir la barre ?",
+    { who: "montesquieu", kind: "Dilemme", title: "Les juges ou les élus ?",
+      ctx: "En janvier 2024, le Conseil constitutionnel, dont les neuf membres sont nommés, censure 35 des 86 articles de la loi immigration votée par le Parlement.",
+      ask: "Qui doit avoir le dernier mot ?",
       answers: [
-        { t: "Le navigateur. Gouverner est un métier : il faut les plus compétents.", p: "platon", ax: {} },
-        { t: "Celui que les passagers ont élu. C’est leur vie, c’est à eux de choisir, même mal.", p: "pericles", ax: {} },
-        { t: "L’élu, mais entouré d’experts qu’il est obligé d’écouter.", p: "montesquieu", ax: {} }
+        { t: "Les juges : même une majorité élue doit respecter les droits fondamentaux.", p: "montesquieu", ax: { SEC: -0.6, RUP: -0.4 }, o: "Un pouvoir non élu qui annule une loi votée, c’est une démocratie sous tutelle." },
+        { t: "La loi votée : elle exprime la volonté du peuple, aucun juge ne devrait pouvoir l’annuler.", p: "rousseau", ax: { SEC: 0.5, RUP: 0.3 }, o: "Sans juge, une majorité peut retirer ses droits à une minorité." },
+        { t: "Le peuple lui-même, par référendum, même contre l’avis des juges.", p: "degaulle", ax: { SEC: 0.4, RUP: 0.8, NAT: 0.3 }, o: "Un référendum gagné à 51 % laisse la moitié du pays de côté." }
       ],
-      reveal: { text: "Dans La République (livre VI), Platon compare la cité à un navire : la démocratie confie la barre au plus flatteur, pas au plus savant. D’où son idéal : des philosophes-rois.",
-        critique: "Qui choisit les « compétents » ? Dans la réalité, ce sont souvent des experts que personne n’a élus.",
-        today: "Le gouvernement d’experts, le conseil scientifique pendant le Covid, « les élites » contre « les populistes »." } },
+      reveal: { text: "« Il faut que, par la disposition des choses, le pouvoir arrête le pouvoir », écrit Montesquieu (De l’esprit des lois, 1748). Pour Rousseau, au contraire, la volonté générale du peuple ne peut pas être limitée par un autre pouvoir." } },
 
-    { who: "aristote", kind: "Casse-tête", title: "La plus belle flûte",
-      ctx: "Il n’y a qu’une seule flûte, magnifique, et plusieurs musiciens qui la veulent.",
-      ask: "À qui la donner ?",
+    { who: "kant", kind: "Dilemme", title: "Le droit européen ou le droit français ?",
+      ctx: "Quand une loi française contredit le droit européen, c’est aujourd’hui le droit européen qui l’emporte. La Cour de justice européenne l’a posé dès 1964.",
+      ask: "Faut-il changer ça ?",
       answers: [
-        { t: "Au meilleur flûtiste : une chose doit aller à celui qui en fera le meilleur usage.", p: "aristote", ax: { IMP: -0.5 } },
-        { t: "Au plus pauvre, qui n’a jamais rien eu.", p: "rawls", ax: { IMP: 0.8 } },
-        { t: "À celui qui paie le plus cher.", p: "hayek", ax: { IMP: -1 } },
-        { t: "On tire au sort : tout le monde a autant de droits.", p: "babeuf", ax: { IMP: 0.6 } }
+        { t: "Non : c’est la condition d’une Europe unie, qui protège aussi nos droits.", p: "kant", ax: { NAT: -1 }, o: "Les Français n’ont jamais voté directement cette primauté, décidée par des juges." },
+        { t: "Oui, sur certains sujets comme l’immigration : là, la France doit avoir le dernier mot.", p: "degaulle", ax: { NAT: 0.5, SOC: 0.3 }, o: "Si chaque pays choisit les règles qu’il respecte, l’Union se défait." },
+        { t: "Oui, partout : un peuple souverain ne se soumet pas à des juges étrangers.", p: "hobbes", ax: { NAT: 1 }, o: "Refuser la primauté partout revient à sortir de l’Union : le marché commun ne tient que si tous appliquent les mêmes règles." }
       ],
-      reveal: { text: "Pour Aristote (Politique, livre III), la justice consiste à donner à chacun selon sa valeur pour la chose : la meilleure flûte au meilleur flûtiste, parce que c’est à ça que sert une flûte.",
-        critique: "Rawls : le talent est un hasard de naissance. Personne ne « mérite » d’être doué.",
-        today: "Parcoursup, les places en médecine, les logements sociaux : le mérite, le besoin ou le tirage au sort ?" } },
+      reveal: { text: "Pour Kant (Vers la paix perpétuelle, 1795), la paix durable passe par une fédération d’États libres qui règlent leurs conflits par le droit. De Gaulle, lui, voulait une « Europe des États », où chaque État garde le dernier mot." } },
 
-    { who: "machiavel", kind: "Thèse", title: "Craint ou aimé ?",
-      ctx: "« Il est beaucoup plus sûr d’être craint que d’être aimé », écrit Machiavel, quand un prince doit choisir entre les deux (Le Prince, chapitre XVII).",
-      ask: "Êtes-vous d’accord ?",
+    { who: "kant", kind: "Dilemme", title: "L’Ocean Viking",
+      ctx: "Novembre 2022 : l’Ocean Viking, avec 234 migrants secourus en Méditerranée, se voit refuser l’accès aux ports italiens. La France l’accueille à Toulon.",
+      ask: "Qu’auriez-vous fait ?",
       answers: [
-        { t: "D’accord : l’amour des peuples est changeant, la peur tient.", p: "machiavel", ax: { SEC: 1 } },
-        { t: "D’accord, mais seulement en temps de crise.", p: "weber", ax: { SEC: 0.4 } },
-        { t: "Pas d’accord : un pouvoir qui fait peur finit renversé.", p: "rousseau", ax: { SEC: -0.4 } },
-        { t: "Pas d’accord : un pouvoir doit être juste, ni craint ni aimé.", p: "kant", ax: { SEC: -0.6 } }
+        { t: "L’accueillir : on ne laisse pas des gens en mer, c’est un devoir d’humanité.", p: "kant", ax: { SOC: -0.9, SEC: -0.4 }, o: "Plus l’accueil est assuré, plus les passeurs ont d’arguments pour remplir les bateaux." },
+        { t: "L’accueillir, examiner chaque demande et renvoyer ceux qui n’ont pas droit à l’asile.", p: "weber", ax: { SOC: 0, SEC: 0.3 }, o: "En France, seule une petite partie des obligations de quitter le territoire est réellement exécutée." },
+        { t: "Le refuser : accueillir les bateaux, c’est encourager les passeurs et les traversées.", p: "hobbes", ax: { SOC: 0.9, SEC: 0.7, NAT: 0.4 }, o: "Le droit de la mer oblige à secourir les naufragés et à les débarquer dans un port sûr." }
       ],
-      reveal: { text: "Machiavel : les hommes aiment selon leur humeur, mais ils craignent selon la volonté du prince. Un prince sage compte sur ce qui dépend de lui.",
-        critique: "Machiavel lui-même met une limite : craint, oui, mais jamais haï. La frontière est mince.",
-        today: "L’autorité de l’État, le 49.3, le maintien de l’ordre." } },
+      reveal: { text: "Kant défend un « droit de visite » : un étranger ne peut pas être traité en ennemi parce qu’il arrive chez nous. Max Weber, lui, distingue l’éthique de conviction et l’éthique de responsabilité, qui juge d’abord les conséquences d’une décision." } },
 
-    { who: "hobbes", kind: "Casse-tête", title: "Plus d’État demain matin",
-      ctx: "Demain matin, plus d’État : plus de police, plus de tribunaux, plus de lois.",
-      ask: "Que se passe-t-il ?",
-      answers: [
-        { t: "Le chaos : sans pouvoir fort, c’est la guerre de tous contre tous.", p: "hobbes", ax: { SEC: 1 } },
-        { t: "Les gens s’entraident : c’est la société qui nous rend méchants.", p: "rousseau", ax: { SEC: -0.6 } },
-        { t: "Les gens signent des contrats entre eux et paient des polices privées.", p: "nozick", ax: { SEC: -0.3, IMP: -0.8 } },
-        { t: "Les gens s’organisent en communes autogérées.", p: "proudhon", ax: { SEC: -1, RUP: 0.8, IMP: 0.5 } }
-      ],
-      reveal: { text: "Pour Hobbes, sans pouvoir commun, la vie humaine est « solitaire, besogneuse, pénible, quasi animale et brève » (Léviathan, 1651). D’où le Léviathan : on confie tout le pouvoir à un souverain, en échange de la sécurité.",
-        critique: "Locke : c’est se protéger des putois et des renards en acceptant d’être dévoré par un lion.",
-        today: "Les émeutes, les « zones de non-droit », l’État régalien." } },
-
-    { who: "locke", kind: "Casse-tête", title: "Le champ en friche",
-      ctx: "Vous défrichez et cultivez un terrain dont personne ne se servait. Il vous faut dix ans de travail.",
-      ask: "Ce champ est-il à vous ?",
-      answers: [
-        { t: "Oui : mon travail l’a rendu mien.", p: "locke", ax: { IMP: -0.6 } },
-        { t: "Oui, mais seulement s’il reste assez de terre, et d’aussi bonne qualité, pour les autres.", p: "locke", ax: { IMP: 0.1 } },
-        { t: "Non : la terre appartient à tous. « La propriété, c’est le vol. »", p: "proudhon", ax: { IMP: 1, RUP: 0.6 } },
-        { t: "Il est à moi seulement si la loi le dit : c’est l’État qui crée la propriété.", p: "hobbes", ax: { SEC: 0.4 } }
-      ],
-      reveal: { text: "Locke (Second traité du gouvernement civil, 1690) : en mêlant son travail à la terre, on la fait sienne. Avec une condition : en laisser assez, et d’aussi bonne qualité, pour les autres.",
-        critique: "Rousseau : « Le premier qui, ayant enclos un terrain, s’avisa de dire : Ceci est à moi, et trouva des gens assez simples pour le croire, fut le vrai fondateur de la société civile. »",
-        today: "L’impôt sur l’héritage et sur la fortune : ce que vous avez gagné est-il à vous tout entier ?" } },
-
-    { who: "montesquieu", kind: "Casse-tête", title: "Les juges contre les élus",
-      ctx: "Une majorité élue vote une loi. Le Conseil constitutionnel, neuf membres qui ne sont pas élus, l’annule.",
+    { who: "renan", kind: "Dilemme", title: "Qui devrait être français ?",
+      ctx: "Aujourd’hui, un enfant né en France de parents étrangers devient français à 18 ans s’il y a vécu au moins cinq ans. Certains veulent supprimer ce droit du sol.",
       ask: "Qu’en pensez-vous ?",
       answers: [
-        { t: "C’est normal : il faut que le pouvoir arrête le pouvoir.", p: "montesquieu", ax: { SEC: -0.5 } },
-        { t: "C’est anormal : le peuple a voté, des juges n’ont pas à le contredire.", p: "rousseau", ax: { SEC: 0.4 } },
-        { t: "C’est normal, mais le peuple devrait pouvoir passer outre par référendum.", p: "degaulle", ax: { SEC: 0.2, NAT: 0.2 } }
+        { t: "Le garder : être né et avoir grandi en France, c’est être français.", p: "republicains", ax: { SOC: -0.7 }, o: "Naître quelque part est un hasard ; être français devrait être un choix." },
+        { t: "Le remplacer par une démarche volontaire, avec des conditions d’intégration.", p: "renan", ax: { SOC: 0.4 }, o: "Qui juge de « l’intégration », et selon quels critères ?" },
+        { t: "Le supprimer : la nationalité se transmet par les parents.", p: "barres", ax: { SOC: 1, NAT: 0.4 }, o: "Des enfants nés et scolarisés en France resteraient étrangers, sauf à demander une naturalisation, longue et incertaine." }
       ],
-      reveal: { text: "Montesquieu : « Pour qu’on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir » (De l’esprit des lois, 1748). C’est la séparation des pouvoirs.",
-        critique: "Ses adversaires parlent de « gouvernement des juges » : le peuple perd le dernier mot.",
-        today: "La censure d’une partie de la loi immigration en janvier 2024, les peines d’inéligibilité." } },
+      reveal: { text: "« L’existence d’une nation est un plébiscite de tous les jours » (Ernest Renan, 1882) : la nation, c’est la volonté de vivre ensemble. Maurice Barrès lui oppose « la terre et les morts » : on hérite d’une nation, on ne la choisit pas." } },
 
-    { who: "rousseau", kind: "Thèse", title: "Libre seulement le jour du vote ?",
-      ctx: "« Le peuple anglais pense être libre ; il se trompe fort, il ne l’est que durant l’élection des membres du parlement : sitôt qu’ils sont élus, il est esclave, il n’est rien. » (Du contrat social, 1762)",
-      ask: "Êtes-vous d’accord ?",
+    { who: "mill", kind: "Dilemme", title: "Le cannabis",
+      ctx: "Le cannabis est interdit en France, l’un des pays d’Europe où l’on en consomme le plus. L’Allemagne l’a légalisé en partie en 2024.",
+      ask: "Faut-il le légaliser pour les adultes ?",
       answers: [
-        { t: "D’accord : le peuple doit voter lui-même les lois, par référendum.", p: "rousseau", ax: {} },
-        { t: "D’accord sur le constat, mais le référendum permanent est impossible dans un pays de 68 millions d’habitants.", p: "tocqueville", ax: {} },
-        { t: "Pas d’accord : on élit des représentants justement pour qu’ils prennent le temps de décider.", p: "montesquieu", ax: {} }
+        { t: "Oui : chacun est libre de son corps, tant qu’il ne nuit pas aux autres.", p: "mill", ax: { SOC: -0.9, SEC: -0.6 }, o: "Le cannabis touche aussi les autres, par les accidents de la route et la santé des jeunes." },
+        { t: "Oui, mais pour assécher les trafics, avec une vente contrôlée par l’État.", p: "bentham", ax: { SOC: -0.4, SEC: -0.3 }, o: "Au Canada, une partie du marché noir a survécu, moins chère que la vente légale." },
+        { t: "Non : la loi doit protéger, surtout les jeunes, et défendre une règle commune.", p: "burke", ax: { SOC: 0.8, SEC: 0.7 }, o: "Cinquante ans d’interdiction n’ont pas fait baisser la consommation." }
       ],
-      reveal: { text: "Pour Rousseau, la souveraineté ne se délègue pas : une loi que le peuple n’a pas votée lui-même n’est pas une loi.",
-        critique: "Benjamin Constant (1819) : les Modernes veulent vivre leur vie privée, pas passer leurs journées sur la place publique. D’où les représentants.",
-        today: "Le référendum d’initiative citoyenne (RIC) réclamé par les Gilets jaunes, les conventions citoyennes." } },
+      reveal: { text: "Pour Mill (De la liberté, 1859), le seul motif légitime de contraindre quelqu’un est d’empêcher qu’il nuise aux autres : son propre bien ne suffit pas. Bentham juge une loi à ses effets : le plus grand bonheur du plus grand nombre." } },
 
-    { who: "robespierre", kind: "Thèse", title: "La vertu et la terreur",
-      ctx: "« Le ressort du gouvernement populaire en révolution est à la fois la vertu et la terreur : la vertu, sans laquelle la terreur est funeste ; la terreur, sans laquelle la vertu est impuissante. » (Robespierre, 5 février 1794)",
-      ask: "La République est menacée de l’intérieur. A-t-on le droit de suspendre des libertés pour la sauver ?",
+    { who: "kant", kind: "Dilemme", title: "La fin de vie",
+      ctx: "En 2026, le Parlement a adopté une loi qui autorise l’aide à mourir pour certains malades incurables qui souffrent. La Belgique et les Pays-Bas l’autorisent depuis 2002.",
+      ask: "Auriez-vous voté cette loi ?",
       answers: [
-        { t: "Oui : pas de liberté pour les ennemis de la liberté.", p: "robespierre", ax: { SEC: 0.8, RUP: 0.8 } },
-        { t: "Oui, mais pour une durée limitée et sous le contrôle d’un juge.", p: "hobbes", ax: { SEC: 0.5 } },
-        { t: "Non : en suspendant les libertés, on devient ce qu’on combat.", p: "constant", ax: { SEC: -0.8 } }
+        { t: "Oui : chacun doit pouvoir choisir sa fin, avec des garde-fous stricts.", p: "mill", ax: { SOC: -0.8 }, o: "Des personnes âgées ou handicapées pourraient demander la mort pour ne plus être un poids." },
+        { t: "Pas encore : d’abord des soins palliatifs partout, une vingtaine de départements n’ont aucune unité spécialisée.", p: "jonas", ax: { SOC: 0.3 }, o: "Les soins palliatifs ne soulagent pas toutes les souffrances." },
+        { t: "Non : on ne dispose pas d’une vie humaine, même de la sienne.", p: "kant", ax: { SOC: 0.9 }, o: "Laisser souffrir quelqu’un qui demande à partir, est-ce vraiment plus moral ?" }
       ],
-      reveal: { text: "Robespierre organise la Terreur au nom de la vertu républicaine. Il est lui-même guillotiné le 28 juillet 1794. La formule « pas de liberté pour les ennemis de la liberté » est attribuée à Saint-Just.",
-        critique: "Le mot prêté au girondin Vergniaud, avant sa propre exécution : la Révolution, comme Saturne, dévore ses enfants.",
-        today: "L’état d’urgence de 2015 à 2017, les dissolutions d’associations." } },
+      reveal: { text: "Pour Kant, la vie humaine a une dignité, pas un prix : on ne peut pas en disposer comme d’une chose, même la sienne. Pour Mill, chacun reste souverain sur son corps et sur sa vie." } },
 
-    { who: "kant", kind: "Casse-tête", title: "Le meurtrier à la porte",
-      ctx: "Un ami se cache chez vous. Un tueur frappe à la porte et vous demande s’il est là.",
-      ask: "Que faites-vous ?",
-      answers: [
-        { t: "Je mens : sauver une vie passe avant tout.", p: "constant", ax: {} },
-        { t: "Je ne mens pas : si le mensonge devient la règle, plus personne ne peut faire confiance à personne.", p: "kant", ax: {} }
-      ],
-      reveal: { text: "En 1797, Kant répond à Benjamin Constant : on n’a jamais le droit de mentir, même là. Une règle morale vaut pour tous et toujours, sinon ce n’est pas une règle.",
-        critique: "Péguy : « Le kantisme a les mains pures, mais il n’a pas de mains. »",
-        today: "Peut-on mentir pour la bonne cause ? La question se pose à chaque scandale d’État." } },
-
-    { who: "kant", kind: "Thèse", title: "La paix perpétuelle",
-      ctx: "Pour en finir avec les guerres, écrit Kant en 1795, les États doivent s’unir dans une fédération de peuples libres.",
-      ask: "Êtes-vous d’accord ?",
-      answers: [
-        { t: "D’accord : l’Union européenne en est la preuve, il faut aller plus loin.", p: "kant", ax: { NAT: -1 } },
-        { t: "D’accord sur le but, mais chaque nation doit garder le dernier mot.", p: "degaulle", ax: { NAT: 0.4 } },
-        { t: "Pas d’accord : seule une nation souveraine et forte protège la paix.", p: "hobbes", ax: { NAT: 1, SEC: 0.3 } }
-      ],
-      reveal: { text: "Dans le Projet de paix perpétuelle (1795), Kant imagine une fédération d’États libres et un droit cosmopolitique : l’idée qui inspirera la Société des Nations, puis l’ONU et l’Union européenne.",
-        critique: "Hegel : entre les États, il n’y a pas de juge au-dessus d’eux. Au bout du compte, c’est la force qui tranche.",
-        today: "L’armée européenne, la défense de l’Ukraine, la sortie de l’OTAN." } },
-
-    { who: "burke", kind: "Thèse", title: "Tout changer d’un coup ?",
-      ctx: "Une société n’est pas une machine qu’on démonte, écrit Burke en 1790 : c’est un contrat entre les morts, les vivants et ceux qui vont naître.",
-      ask: "Êtes-vous d’accord ?",
-      answers: [
-        { t: "D’accord : on réforme prudemment, en gardant ce qui a marché.", p: "burke", ax: { RUP: -1, SOC: 0.4 } },
-        { t: "D’accord, sauf quand le système est à bout : alors il faut une rupture.", p: "tocqueville", ax: { RUP: 0.3 } },
-        { t: "Pas d’accord : les traditions sont souvent des injustices qui ont duré.", p: "paine", ax: { RUP: 1, SOC: -0.6 } }
-      ],
-      reveal: { text: "Dans ses Réflexions sur la Révolution en France (1790), Burke annonce, avant la Terreur, que la Révolution finira dans le sang et la dictature militaire. Il devient le père du conservatisme.",
-        critique: "Thomas Paine lui répond en 1791 : prétendre gouverner au-delà de la tombe est la plus ridicule des tyrannies.",
-        today: "La VIe République, la réforme des retraites, le « dégagisme »." } },
-
-    { who: "bentham", kind: "Casse-tête", title: "Le tramway",
-      ctx: "Un tramway fou fonce sur cinq ouvriers. Vous pouvez tirer un levier : il change de voie et ne tue qu’un seul ouvrier.",
-      ask: "Tirez-vous le levier ?",
-      answers: [
-        { t: "Je tire : cinq vies valent plus qu’une.", p: "bentham", ax: {} },
-        { t: "Je ne tire pas : je n’ai pas le droit de décider de tuer quelqu’un.", p: "kant", ax: {} }
-      ],
-      reveal: { text: "C’est le dilemme de Philippa Foot (1967). La plupart des gens tirent le levier : c’est la logique de Bentham, l’utilitarisme, qui juge une action à ses conséquences, « le plus grand bonheur du plus grand nombre ».",
-        critique: "Attendez la question suivante.",
-        today: "" } },
-
-    { who: "bentham", kind: "Casse-tête", title: "Le tramway, le piège",
-      ctx: "Même situation, mais il n’y a pas de levier. Pour arrêter le tramway, il faut pousser un homme corpulent du haut d’un pont. Le calcul est le même : un mort au lieu de cinq.",
-      ask: "Poussez-vous l’homme ?",
-      answers: [
-        { t: "Je pousse : le calcul est le même.", p: "bentham", ax: {} },
-        { t: "Je ne pousse pas : on ne se sert pas d’un homme comme d’un objet.", p: "kant", ax: {} }
-      ],
-      reveal: { text: "Presque tout le monde tire le levier, mais refuse de pousser l’homme, alors que le calcul est le même. C’est Judith Jarvis Thomson qui a posé le piège. Kant l’explique : on ne traite jamais une personne simplement comme un moyen.",
-        critique: "Bentham répondrait que votre dégoût ne change rien au nombre de morts.",
-        today: "Pendant le Covid, on a confiné tout un pays pour sauver des vies, au prix de l’économie et de la jeunesse. Tirer un levier, c’est facile ; pousser, beaucoup moins." } },
-
-    { who: "mill", kind: "Thèse", title: "Libre de se faire du mal ?",
-      ctx: "La seule raison légitime d’user du pouvoir contre quelqu’un, écrit Mill en 1859, c’est de l’empêcher de nuire aux autres. Son propre bien n’est pas une raison suffisante.",
-      ask: "Faut-il légaliser le cannabis pour les adultes ?",
-      answers: [
-        { t: "Oui : chacun est maître de son corps, tant qu’il ne nuit à personne.", p: "mill", ax: { SOC: -0.8, SEC: -0.5 } },
-        { t: "Oui, mais pour casser les trafics, pas par principe.", p: "bentham", ax: { SOC: -0.3, SEC: -0.3 } },
-        { t: "Non : l’État doit protéger les gens contre eux-mêmes.", p: "hobbes", ax: { SEC: 0.6, SOC: 0.3 } },
-        { t: "Non : une société a le droit de défendre sa morale commune.", p: "burke", ax: { SOC: 1, SEC: 0.4 } }
-      ],
-      reveal: { text: "C’est le principe de non-nuisance de Mill (De la liberté, 1859) : sur lui-même, sur son corps et son esprit, l’individu est souverain.",
-        critique: "Le juge anglais Patrick Devlin (1959) : une société qui laisse tout faire en privé se défait de l’intérieur.",
-        today: "Le cannabis, la fin de vie, la ceinture de sécurité." } },
-
-    { who: "tocqueville", kind: "Thèse", title: "Le despotisme doux",
-      ctx: "Tocqueville redoute un « pouvoir immense et tutélaire » qui se charge de tout pour nous, et qui finit par nous ôter jusqu’au goût d’agir par nous-mêmes (De la démocratie en Amérique, 1840).",
-      ask: "Un État qui protège de tout (santé, retraite, chômage) rend-il moins libre ?",
-      answers: [
-        { t: "Oui : à force d’être assisté, on ne décide plus rien soi-même.", p: "tocqueville", ax: { IMP: -0.6 } },
-        { t: "Non : on n’est pas libre quand on a peur de finir à la rue.", p: "rawls", ax: { IMP: 0.8 } },
-        { t: "Ça dépend : il faut un filet de sécurité, pas un hamac.", p: "mill", ax: { IMP: 0 } }
-      ],
-      reveal: { text: "Tocqueville admire la démocratie américaine, mais il craint qu’elle n’enfante un pouvoir doux, prévoyant, qui ne tyrannise pas mais « réduit chaque nation à n’être plus qu’un troupeau d’animaux timides et industrieux ».",
-        critique: "Jaurès, et plus tard Rawls : sans protection sociale, la liberté n’est réelle que pour ceux qui en ont les moyens.",
-        today: "Le RSA sous conditions d’activité, l’assurance chômage, la dette." } },
-
-    { who: "renan", kind: "Thèse", title: "Qu’est-ce qu’une nation ?",
-      ctx: "« L’existence d’une nation est (pardonnez-moi cette métaphore) un plébiscite de tous les jours. » (Ernest Renan, 1882)",
-      ask: "Qu’est-ce qui fait qu’on est Français ?",
-      answers: [
-        { t: "Vouloir vivre ensemble et partager une histoire.", p: "renan", ax: { SOC: 0 } },
-        { t: "La langue, la culture, les racines.", p: "barres", ax: { SOC: 1, NAT: 0.3 } },
-        { t: "Les papiers et l’adhésion aux valeurs de la République, rien d’autre.", p: "habermas", ax: { SOC: -0.8 } },
-        { t: "Le droit du sol : être né en France suffit.", p: "republicains", ax: { SOC: -0.5 } }
-      ],
-      reveal: { text: "Pour Renan, une nation n’est ni une race, ni une langue, ni une religion : c’est une âme, faite d’un passé partagé et du consentement, chaque jour renouvelé, à vivre ensemble.",
-        critique: "Maurice Barrès lui oppose « la terre et les morts » : on ne choisit pas d’être Français, on l’hérite.",
-        today: "La suppression du droit du sol, l’assimilation ou l’intégration." } },
-
-    { who: "marx", kind: "Casse-tête", title: "Les robots et l’IA",
-      ctx: "Une IA fait en une heure le travail de 1 000 employés. L’entreprise fait des profits record et licencie.",
-      ask: "À qui doivent revenir ces gains ?",
-      answers: [
-        { t: "Aux actionnaires : ils ont pris le risque d’investir.", p: "friedman", ax: { IMP: -1 } },
-        { t: "À tous, par un revenu universel financé par une taxe sur les robots.", p: "paine", ax: { IMP: 0.7 } },
-        { t: "Aux travailleurs : les machines doivent appartenir à ceux qui les font tourner.", p: "marx", ax: { IMP: 1, RUP: 0.8 } },
-        { t: "Il faut freiner l’IA pour protéger l’emploi.", p: "luddites", ax: { ECH: 0.6, SOC: 0.3 } }
-      ],
-      reveal: { text: "Pour Marx, la valeur vient du travail, et le profit, c’est du travail non payé : la plus-value. « Les philosophes n’ont fait qu’interpréter le monde de différentes manières, ce qui importe, c’est de le transformer. » (1845)",
-        critique: "Schumpeter : la « destruction créatrice ». Les machines détruisent des emplois, mais en créent d’autres.",
-        today: "L’IA générative, la taxe sur les robots, le revenu universel. Thomas Paine proposait déjà un revenu de base en 1797." } },
-
-    { who: "weber", kind: "Casse-tête", title: "Conviction ou responsabilité",
-      ctx: "Vous êtes président, pacifiste convaincu. Un pays voisin est envahi et vous demande des armes.",
-      ask: "Que faites-vous ?",
-      answers: [
-        { t: "Je refuse : envoyer des armes, c’est contraire à mes principes.", p: "jaures", ax: { NAT: 0.3 } },
-        { t: "J’envoie les armes : je juge sur les conséquences, pas sur mes principes.", p: "weber", ax: { NAT: -0.5, SEC: 0.3 } },
-        { t: "J’envoie seulement de l’aide humanitaire.", p: "kant", ax: { NAT: 0 } }
-      ],
-      reveal: { text: "Max Weber, Le Savant et le Politique (1919) : l’éthique de conviction s’en tient aux principes, l’éthique de responsabilité répond des conséquences. Pour lui, un vrai responsable politique doit savoir assumer les deux.",
-        critique: "Les pacifistes répondent : à force de « responsabilité », on finit toujours par justifier la guerre.",
-        today: "L’aide militaire à l’Ukraine." } },
-
-    { who: "arendt", kind: "Thèse", title: "La banalité du mal",
-      ctx: "Le pire mal n’est pas commis par des monstres, mais par des gens ordinaires qui obéissent sans penser. C’est la conclusion d’Hannah Arendt au procès d’Adolf Eichmann (1963).",
-      ask: "Un fonctionnaire applique une loi injuste. Est-il coupable ?",
-      answers: [
-        { t: "Oui : obéir n’excuse rien, chacun doit penser par lui-même.", p: "arendt", ax: { SEC: -0.8 } },
-        { t: "Non : il applique la loi, c’est aux élus de la changer.", p: "hobbes", ax: { SEC: 0.7 } },
-        { t: "Ça dépend de la gravité : au-delà d’un seuil, il faut désobéir.", p: "sophocle", ax: { SEC: -0.3 } }
-      ],
-      reveal: { text: "Arendt voit en Eichmann non pas un démon, mais un fonctionnaire zélé, incapable de penser à ce qu’il fait. D’où l’expression « banalité du mal » : le mal naît de l’absence de pensée.",
-        critique: "On lui a reproché de minimiser la responsabilité des bourreaux. Elle répondait l’inverse : personne n’a le droit de ne pas penser.",
-        today: "Les lanceurs d’alerte, l’obéissance aux ordres illégaux." } },
-
-    { who: "jonas", kind: "Thèse", title: "Le principe responsabilité",
-      ctx: "« Agis de façon que les effets de ton action soient compatibles avec la permanence d’une vie authentiquement humaine sur terre. » (Hans Jonas, Le Principe responsabilité, 1979)",
-      ask: "Faut-il renoncer à une partie de notre confort aujourd’hui pour des gens qui naîtront dans cent ans ?",
-      answers: [
-        { t: "Oui : nous n’avons pas le droit de leur laisser une planète abîmée.", p: "jonas", ax: {} },
-        { t: "Non : ce sont les innovations, pas les privations, qui sauveront le climat.", p: "schumpeter", ax: {} },
-        { t: "Oui, et il faut aller plus loin : sortir de la course à la croissance.", p: "illich", ax: {} },
-        { t: "Non : on ne peut pas sacrifier les gens d’aujourd’hui pour des gens qui n’existent pas encore.", p: "bentham", ax: {} }
-      ],
-      reveal: { text: "Pour Jonas, notre puissance technique change la morale : pour la première fois, l’humanité peut détruire les conditions de sa propre survie. D’où un devoir nouveau envers les générations futures, et le principe de précaution.",
-        critique: "Ses critiques : à force de redouter le pire, on n’ose plus rien, ni nucléaire, ni OGM, ni innovation. La peur devient un programme.",
-        today: "Le principe de précaution, inscrit dans la Constitution française depuis 2005 ; la décroissance ou la croissance verte." } },
-
-    { who: "rawls", kind: "Casse-tête", title: "Le voile d’ignorance",
-      ctx: "Vous dessinez une société sans savoir qui vous y serez : riche ou pauvre, malade ou en bonne santé, doué ou non.",
-      ask: "Quelle règle choisissez-vous ?",
-      answers: [
-        { t: "Protéger d’abord les plus mal lotis : je pourrais en faire partie.", p: "rawls", ax: { IMP: 0.8 } },
-        { t: "Maximiser la richesse moyenne : j’ai plus de chances d’être dans la moyenne.", p: "bentham", ax: { IMP: -0.4 } },
-        { t: "Que tout le monde ait exactement la même chose.", p: "babeuf", ax: { IMP: 1, RUP: 0.5 } },
-        { t: "Garantir la liberté de chacun, peu importent les inégalités.", p: "nozick", ax: { IMP: -1 } }
-      ],
-      reveal: { text: "Rawls, Théorie de la justice (1971) : derrière le voile d’ignorance, des gens raisonnables choisiraient le « principe de différence ». Les inégalités ne sont justes que si elles profitent aussi aux plus défavorisés.",
-        critique: "Robert Nozick lui répond dans la question suivante.",
-        today: "" } },
-
-    { who: "nozick", kind: "Casse-tête", title: "Le cas Mbappé",
-      ctx: "On part d’une société parfaitement égale. Un million de personnes donnent chacune 1 € pour voir Mbappé jouer. Il devient millionnaire, et tout le monde a payé librement.",
+    { who: "nozick", kind: "Dilemme", title: "Le cas Mbappé",
+      ctx: "Partons d’une société parfaitement égale. Un million de personnes donnent chacune 1 € pour voir Mbappé jouer. Il devient millionnaire, et chacun a payé librement.",
       ask: "Cette nouvelle inégalité est-elle juste ?",
       answers: [
-        { t: "Oui : personne n’a été volé.", p: "nozick", ax: { IMP: -1 } },
-        { t: "Non : il faut en reprendre une partie par l’impôt.", p: "rawls", ax: { IMP: 0.8 } }
+        { t: "Oui : personne n’a été volé, l’État n’a pas à y toucher.", p: "nozick", ax: { IMP: -1 }, o: "Son talent doit beaucoup aux écoles, aux clubs et aux routes payés par tous." },
+        { t: "Non : il faut en reprendre une partie par l’impôt pour ceux qui ont moins.", p: "rawls", ax: { IMP: 0.9 }, o: "Taxer ce que les gens ont choisi librement de payer, c’est leur imposer un autre choix." }
       ],
-      reveal: { text: "C’est l’argument de Nozick (Anarchie, État et utopie, 1974), avec le basketteur Wilt Chamberlain : pour maintenir l’égalité, il faudrait interdire aux gens de dépenser leur argent comme ils veulent.",
-        critique: "Ses critiques : la liberté de chacun dépend de ce qu’il possède au départ. Sans redistribution, les inégalités se transmettent.",
-        today: "Les salaires des footballeurs, la taxation des très hauts revenus." } }
+      reveal: { text: "C’est l’exemple de Robert Nozick (Anarchie, État et utopie, 1974), avec le basketteur Wilt Chamberlain : pour maintenir l’égalité, il faudrait interdire aux gens de disposer librement de leur argent. John Rawls lui répond qu’une inégalité n’est juste que si elle profite aussi aux plus défavorisés." } },
+
+    /* ===================== Partie 3 : histoire ===================== */
+    { part: "histo", noCand: true, who: "constant", kind: "1981", title: "La peine de mort",
+      ctx: "En 1981, la peine de mort existe encore en France : la dernière exécution, à la guillotine, date de 1977. Selon les sondages de l’époque, une majorité de Français veut garder la peine de mort.",
+      ask: "Vous êtes député. Votez-vous l’abolition ?",
+      answers: [
+        { t: "Oui : l’État n’a pas le droit de tuer, même les pires criminels.", p: "constant", ax: { SEC: -0.9, SOC: -0.5 }, o: "Voter contre l’avis de la majorité, est-ce encore représenter le peuple ?" },
+        { t: "Non : pour les crimes les plus graves, c’est la seule peine à la hauteur.", p: "hobbes", ax: { SEC: 1, SOC: 0.6 }, o: "Une erreur judiciaire ne se répare pas après l’exécution." },
+        { t: "Je propose un référendum : c’est au peuple de trancher.", p: "rousseau", ax: { SEC: 0.4, RUP: 0.7 }, o: "En 1981, la Constitution ne permettait pas de référendum sur le droit pénal : il aurait d’abord fallu la réviser." }
+      ],
+      reveal: { text: "Ce qui s’est passé : l’abolition est votée en septembre 1981 et promulguée le 9 octobre. Depuis 2007, elle est inscrite dans la Constitution." } },
+
+    { part: "histo", noCand: true, who: "monnet", kind: "1983", title: "Le tournant",
+      ctx: "Mars 1983. Le franc s’effondre, les déficits se creusent. Rester dans le système monétaire européen et faire la rigueur, ou en sortir, dévaluer et protéger l’économie ?",
+      ask: "Que choisissez-vous ?",
+      answers: [
+        { t: "Rester et faire la rigueur : la France doit tenir sa place en Europe.", p: "monnet", ax: { BUD: -0.7, NAT: -0.7, ECH: -0.4 }, o: "Choisir l’Europe contre ses propres électeurs, c’est nourrir l’idée que « voter ne sert à rien »." },
+        { t: "Sortir, dévaluer et protéger : la politique promise aux électeurs d’abord.", p: "list", ax: { BUD: 0.7, NAT: 0.8, ECH: 0.8 }, o: "Un franc dévalué, c’est des importations plus chères et une inflation qui mange les salaires." }
+      ],
+      reveal: { text: "Ce qui s’est passé : le 21 mars 1983, la France reste dans le système monétaire européen, au prix d’une nouvelle dévaluation négociée et d’un plan de rigueur. C’est le « tournant de la rigueur »." } },
+
+    { part: "histo", noCand: true, who: "degaulle", kind: "1992", title: "Maastricht",
+      ctx: "Le traité prévoit une monnaie unique, qui deviendra l’euro, et crée une citoyenneté européenne. Il est soumis à référendum le 20 septembre 1992.",
+      ask: "Votez-vous oui ?",
+      answers: [
+        { t: "Oui : unis, les Européens pèsent face aux États-Unis et à l’Asie.", p: "monnet", ax: { NAT: -1 }, o: "Une seule monnaie pour des économies très différentes : la crise grecque en a montré le prix." },
+        { t: "Non : une monnaie, c’est la souveraineté d’un peuple.", p: "degaulle", ax: { NAT: 1 }, o: "Seul, un pays de 60 millions d’habitants pèse peu face aux marchés." }
+      ],
+      reveal: { text: "Ce qui s’est passé : le oui l’emporte avec 51,04 % des voix. L’euro arrive dans les porte-monnaie en 2002." } },
+
+    { part: "histo", noCand: true, who: "jaures", kind: "1998", title: "Les 35 heures",
+      ctx: "Le chômage dépasse 10 %. Le gouvernement propose de passer de 39 à 35 heures par semaine pour partager le travail.",
+      ask: "Pour ou contre ?",
+      answers: [
+        { t: "Pour : travailler moins pour que plus de gens travaillent.", p: "jaures", ax: { IMP: 0.7, RUP: 0.5 }, o: "Pour compenser, l’État a dû financer des allègements de charges coûteux." },
+        { t: "Contre : on ne crée pas d’emplois en rationnant le travail.", p: "bastiat", ax: { IMP: -0.8 }, o: "Plusieurs études attribuent aux 35 heures des centaines de milliers d’emplois créés." },
+        { t: "Pour, mais par la négociation dans chaque entreprise, pas par la loi.", p: "proudhon", ax: { IMP: 0, RUP: -0.6 }, o: "Sans loi, les salariés les moins protégés n’obtiennent rien." }
+      ],
+      reveal: { text: "Ce qui s’est passé : les lois Aubry de 1998 et 2000 instaurent les 35 heures, assouplies plusieurs fois depuis." } },
+
+    { part: "histo", noCand: true, who: "kant", kind: "2003", title: "La guerre en Irak",
+      ctx: "Les États-Unis veulent renverser Saddam Hussein, accusé de détenir des armes de destruction massive, et demandent à leurs alliés de les suivre.",
+      ask: "La France doit-elle y aller ?",
+      answers: [
+        { t: "Oui : Saddam Hussein défie l’ONU depuis douze ans, il faut le désarmer avec nos alliés.", p: "hobbes", ax: { SEC: 0.7 }, o: "Les armes de destruction massive n’ont jamais été trouvées." },
+        { t: "Non : sans mandat de l’ONU, on n’y va pas.", p: "kant", ax: { SEC: -0.3 }, o: "On ne choisit pas ses alliances à la carte, et on peut en avoir besoin un jour." }
+      ],
+      reveal: { text: "Ce qui s’est passé : la France refuse, à la tribune de l’ONU, et ne participe pas à la guerre." } },
+
+    { part: "histo", noCand: true, who: "rousseau", kind: "2005-2008", title: "Le référendum contourné ?",
+      ctx: "En 2005, les Français rejettent la Constitution européenne à 55 %. En 2008, un traité proche, celui de Lisbonne, est ratifié par le Parlement, sans nouveau référendum.",
+      ask: "Est-ce légitime ?",
+      answers: [
+        { t: "Oui : le Parlement représente le peuple, et le traité avait été modifié.", p: "montesquieu", ax: { NAT: -0.8, RUP: -0.5 }, o: "L’essentiel des mesures refusées en 2005 se retrouve dans le traité de Lisbonne." },
+        { t: "Non : ce que le peuple a refusé, seul le peuple peut l’accepter.", p: "rousseau", ax: { NAT: 0.8, RUP: 0.6 }, o: "Un référendum dans un seul pays peut-il bloquer les 26 autres ?" }
+      ],
+      reveal: { text: "Ce qui s’est passé : le traité de Lisbonne entre en vigueur en 2009." } },
+
+    { part: "histo", noCand: true, who: "mill", kind: "2013", title: "Le mariage pour tous",
+      ctx: "Le gouvernement ouvre le mariage et l’adoption aux couples de même sexe. Des centaines de milliers de personnes manifestent contre.",
+      ask: "Votez-vous la loi ?",
+      answers: [
+        { t: "Oui : les mêmes droits pour tous les couples.", p: "mill", ax: { SOC: -1 }, o: "Une réforme aussi profonde de la famille aurait peut-être mérité un référendum." },
+        { t: "Non : le mariage et la filiation reposent sur un homme et une femme.", p: "burke", ax: { SOC: 1 }, o: "Refuser un droit à des citoyens à cause de leur orientation, n’est-ce pas une inégalité devant la loi ?" },
+        { t: "Une union civile avec les mêmes droits, mais sans le mot « mariage » ni l’adoption.", p: "tocqueville", ax: { SOC: 0.4 }, o: "Des droits presque égaux, c’est encore une différence de traitement." }
+      ],
+      reveal: { text: "Ce qui s’est passé : la loi est promulguée le 17 mai 2013." } },
+
+    { part: "histo", noCand: true, who: "hobbes", kind: "2015", title: "L’état d’urgence",
+      ctx: "Après les attentats du 13 novembre, l’état d’urgence permet des perquisitions et des assignations à résidence sans l’autorisation préalable d’un juge.",
+      ask: "Combien de temps le garder ?",
+      answers: [
+        { t: "Tant que la menace dure.", p: "hobbes", ax: { SEC: 1 }, o: "Pendant la COP21, des militants écologistes ont été assignés à résidence, sans lien avec le terrorisme." },
+        { t: "Quelques semaines, puis retour au droit commun.", p: "constant", ax: { SEC: -0.8 }, o: "La menace terroriste ne s’est pas arrêtée au bout de quelques semaines." },
+        { t: "Le lever, mais inscrire ses principales mesures dans la loi ordinaire.", p: "weber", ax: { SEC: 0.5 }, o: "Inscrire l’exception dans la loi ordinaire, c’est la rendre permanente." }
+      ],
+      reveal: { text: "Ce qui s’est passé : l’état d’urgence dure deux ans. En 2017, plusieurs de ses mesures passent dans la loi ordinaire." } }
   ]
 };
