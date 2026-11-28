@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Philo et économie : quel penseur êtes-vous ? · Simulateur 2027</title>
-  <meta name="description" content="25 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
+  <meta name="description" content="24 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" type="image/png" href="/img/favicon-32.png?v=2">
@@ -293,6 +293,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .ph-card, .ph-reveal, .mosaic span { animation: none; } }
     /* Ordinateur : carte au format vertical, mêmes tailles de texte que sur téléphone, le pied de page reste sous la ligne de flottaison */
+    .ph-tb { margin: 4px 0 10px; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.16); font-size: 14px; font-weight: 600; }
     .ph-back { display: block; margin: 14px auto 0; padding: 6px 4px; background: none; border: 0; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .ph-back:hover { color: var(--ink); }
     @media (min-width: 900px) and (max-width: 999px) {
@@ -318,14 +319,14 @@
   <meta property="og:site_name" content="Simulateur 2027">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Philo et économie : quel penseur êtes-vous ?">
-  <meta property="og:description" content="25 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
+  <meta property="og:description" content="24 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta property="og:url" content="https://simulateur2027.fr/philosophie">
-  <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=3">
+  <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=3">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Quel penseur êtes-vous ?","url":"https://simulateur2027.fr/philosophie","inLanguage":"fr-FR","isAccessibleForFree":true,"educationalLevel":"Tout public","about":["Philosophie politique","Économie","Histoire"],"description":"25 questions de philosophie politique, d’économie et d’histoire, reliées aux débats de la présidentielle 2027, pour découvrir votre penseur et le candidat qui vous ressemble le plus."}</script>
+  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=4">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Quel penseur êtes-vous ?","url":"https://simulateur2027.fr/philosophie","inLanguage":"fr-FR","isAccessibleForFree":true,"educationalLevel":"Tout public","about":["Philosophie politique","Économie","Histoire"],"description":"24 questions de philosophie politique, d’économie et d’histoire, reliées aux débats de la présidentielle 2027, pour découvrir votre penseur et le candidat qui vous ressemble le plus."}</script>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -346,7 +347,7 @@
 </footer>
 <script src="data.js?v=23"></script>
 <script src="common.js?v=24"></script>
-<script src="philo-data.js?v=5"></script>
+<script src="philo-data.js?v=6"></script>
 <script src="eco-data.js?v=4"></script>
 <script>
 (function () {
@@ -359,10 +360,12 @@
     histo: { k: "Partie 3", name: "Histoire", color: "#8a5a1e", sub: "Peine de mort, Maastricht, 35 heures, Irak, mariage pour tous… À vous de décider à la place des dirigeants." }
   };
   var ORDER = ["philo", "eco", "histo"], MIN = { philo: 4, eco: 4, histo: 3 };
+  (P.bonus || []).forEach(function (b) { b.part = "bonus"; Q.push(b); });
   Q.forEach(function (q, i) { q.i = i; q.part = q.part || "philo"; });
+  var NQ = Q.filter(function (q) { return q.part !== "bonus"; }).length;
   var S = load();
-  function load() { try { var s = JSON.parse(sessionStorage.getItem("p27-philo-v3") || "null"); if (s && s.picks) return s; } catch (e) {} return { picks: {}, queue: [], pos: 0 }; }
-  function save() { try { sessionStorage.setItem("p27-philo-v3", JSON.stringify(S)); } catch (e) {} }
+  function load() { try { var s = JSON.parse(sessionStorage.getItem("p27-philo-v4") || "null"); if (s && s.picks) return s; } catch (e) {} return { picks: {}, queue: [], pos: 0 }; }
+  function save() { try { sessionStorage.setItem("p27-philo-v4", JSON.stringify(S)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function nf(v, d) { return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(v); }
   var PZ = {"socrate":"socrate","platon":"platon","aristote":"aristote","machiavel":"nicolas-machiavel","hobbes":"thomas-hobbes","locke":"john-locke","montesquieu":"montesquieu","rousseau":"jean-jacques-rousseau","robespierre":"maximilien-de-robespierre","kant":"emmanuel-kant","burke":"edmund-burke","bentham":"jeremy-bentham","mill":"john-stuart-mill","tocqueville":"alexis-de-tocqueville","renan":"ernest-renan","marx":"karl-marx","weber":"max-weber","arendt":"hannah-arendt","jonas":"hans-jonas","rawls":"john-rawls","nozick":"robert-nozick","thoreau":"henry-david-thoreau","proudhon":"pierre-joseph-proudhon","constant":"benjamin-constant","paine":"thomas-paine","babeuf":"gracchus-babeuf","pericles":"pericles","degaulle":"charles-de-gaulle","barres":"maurice-barres","habermas":"jurgen-habermas","jaures":"jean-jaures","smith":"adam-smith","ricardo":"david-ricardo","keynes":"john-maynard-keynes","hayek":"friedrich-hayek","friedman":"milton-friedman","schumpeter":"joseph-schumpeter","piketty":"thomas-piketty","bastiat":"frederic-bastiat","pigou":"arthur-cecil-pigou","beveridge":"william-beveridge","colbert":"jean-baptiste-colbert","list":"friedrich-list","card":"david-card","malinvaud":"edmond-malinvaud","kelton":"stephanie-kelton","monnet":"jean-monnet","nordhaus":"william-nordhaus","laffer":"arthur-laffer","bismarck":"otto-von-bismarck","illich":"ivan-illich"};
@@ -388,8 +391,8 @@
       var n = partQs(pt).length, d = partDone(pt);
       h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
     });
-    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois · ' + Q.length + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
-    var HJ = U && U.hist ? U.hist.get("jeu").filter(function (x) { return x.v === 3 && PH[x.k]; }) : [];
+    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois · ' + NQ + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
+    var HJ = U && U.hist ? U.hist.get("jeu").filter(function (x) { return x.v === 4 && PH[x.k]; }) : [];
     if (HJ.length) h += '<div class="hist-box ph-hist"><p class="section-label">Mes résultats</p><ul class="hist-list">' + HJ.slice(0, 6).map(function (x, i) {
       return '<li><a href="#" data-h="' + i + '">' + face(x.k) + "<span><b>" + esc(PH[x.k].name) + "</b><small>" + (x.c && C[x.c] ? "Plus proche : " + esc(C[x.c].name) + " (" + x.pct + " %) · " : "") + x.n + " questions · " + esc(U.hist.when(x.t)) + '</small></span><i aria-hidden="true">→</i></a></li>';
     }).join("") + '</ul><p class="hist-note">Gardés uniquement sur cet appareil, sans compte. <button class="linklike" type="button" id="histClear">Effacer</button></p></div>';
@@ -405,6 +408,7 @@
     var parts = which === "both" ? ORDER.slice() : [which];
     if (which === "both") S.picks = {};
     parts.forEach(function (pt) { partQs(pt).forEach(function (q) { delete S.picks[q.i]; }); });
+    partQs("bonus").forEach(function (q) { delete S.picks[q.i]; }); S.tb = null;
     S.order = {}; S.queue = []; parts.forEach(function (pt) { partQs(pt).forEach(function (q) { S.queue.push(q.i); }); });
     S.pos = 0; save(); question(); top();
   }
@@ -451,10 +455,12 @@
   /* ------------------------------------------------------------ Question */
   function question() {
     var q = Q[S.queue[S.pos]], p = PH[q.who], tot = S.queue.length;
-    var partLabel = S.queue.length > partQs(q.part).length ? PARTS[q.part].k + " · " : "";
+    var bonus = q.part === "bonus";
+    var partLabel = bonus ? "" : S.queue.length > partQs(q.part).length ? PARTS[q.part].k + " · " : "";
     app.innerHTML = '<article class="ph-card" style="--c:' + p.color + '"><div class="ph-head">' +
-      '<div class="ph-top"><span>' + partLabel + (S.pos + 1) + " / " + tot + '</span><span class="ph-bar"><i style="width:' + (S.pos / tot * 100) + '%"></i></span></div>' +
+      '<div class="ph-top"><span>' + (bonus ? "Question de départage" : partLabel + (S.pos + 1) + " / " + tot) + '</span><span class="ph-bar"><i style="width:' + (S.pos / tot * 100) + '%"></i></span></div>' +
       '<div class="ph-who">' + face(q.who) + '<div><div class="ph-name">' + esc(p.name) + '</div><div class="ph-dates">' + esc(p.dates) + '</div><span class="ph-kind">' + esc(q.kind) + "</span></div></div>" +
+      (bonus && S.tb ? '<p class="ph-tb">Égalité serrée entre ' + esc(sname(S.tb[0])) + " et " + esc(sname(S.tb[1])) + "&nbsp;: une dernière question pour les départager.</p>" : "") +
       '<h2 class="ph-title">' + esc(q.title) + '</h2><p class="ph-ctx">' + esc(q.ctx) + "</p></div>" +
       '<div class="ph-body">' + (q.chart ? chart(q.chart, p.color) : "") + '<p class="ph-ask">' + esc(q.ask) + '</p><div class="ph-ans">' +
       order(q).map(function (i, pos) { return '<button class="ph-opt" type="button" style="--k:' + pos + '" data-i="' + i + '"><span class="l">' + LETTERS[pos] + "</span><span>" + esc(q.answers[i].t) + "</span></button>"; }).join("") +
@@ -603,7 +609,7 @@
     var mainPart = s.philo.length ? "philo" : "eco", k = mainPart === "philo" ? s.philo[0] : s.eco[0], p = PH[k];
     if (anim && U && U.hist && !/[?&]demo=/.test(location.search)) {
       var pkey = JSON.stringify(S.picks), c0h = s.cands[0] && s.cands[0].nq ? s.cands[0] : null;
-      U.hist.add("jeu", { t: new Date().getTime(), v: 3, picks: S.picks, k: k, e: s.eco[0] || null, c: c0h ? c0h.id : null, pct: c0h ? c0h.pct : null, n: Object.keys(S.picks).length }, function (x) { return JSON.stringify(x.picks) === pkey; });
+      U.hist.add("jeu", { t: new Date().getTime(), v: 4, picks: S.picks, k: k, e: s.eco[0] || null, c: c0h ? c0h.id : null, pct: c0h ? c0h.pct : null, n: Object.keys(S.picks).length }, function (x) { return JSON.stringify(x.picks) === pkey; });
     }
     var ranked = mainPart === "philo" ? s.philo : s.eco, also = ranked.slice(1, 3).map(function (x) { return PH[x].name; });
     var h = '<article class="ph-card ph-res' + (anim ? " anim" : "") + '" style="--c:' + p.color + '"><div class="ph-head">' + (anim ? burst() : "") +
@@ -652,7 +658,7 @@
       };
       row.onclick = go; row.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
     });
-    var m = document.getElementById("more"); if (m) m.onclick = function () { S.queue = partQs(other).map(function (q) { return q.i; }); S.pos = 0; save(); question(); top(); };
+    var m = document.getElementById("more"); if (m) m.onclick = function () { S.queue = partQs(other).map(function (q) { return q.i; }); S.pos = 0; S.tb = null; save(); question(); top(); };
     document.getElementById("again").onclick = function () { intro(); top(); };
     var card = null; makeCard(s, k, mainPart).then(function (b) { card = b; });
     document.getElementById("share").onclick = function () {
@@ -715,7 +721,23 @@
   }
   /* ------------------------------------------------- Fin de partie : suspense, blague, résultat */
   function reduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function tieBreak() {
+    if (S.tb) return null;
+    var s = score(), a = s.cands[0], b = s.cands[1];
+    if (!a || !b || !a.nq || a.pct - b.pct >= 5) return null;
+    var best = null, bd = 0;
+    partQs("bonus").forEach(function (q) {
+      if (S.picks[q.i] != null) return;
+      var x = candPick(q, P.cands[a.id]), y = candPick(q, P.cands[b.id]);
+      if (x == null || y == null || x === y) return;
+      var d = dist(vec(q, x), vec(q, y)); if (d > bd) { bd = d; best = q; }
+    });
+    if (best) S.tb = [a.id, b.id];
+    return best;
+  }
   function finale() {
+    var tq = tieBreak();
+    if (tq) { S.queue.push(tq.i); save(); question(); top(); return; }
     var seen = false; try { seen = localStorage.getItem("p27-durif-prank") === "1"; } catch (e) {}
     if (/[?&]prank=1/.test(location.search) || /^(localhost|127\.)/.test(location.hostname)) seen = false;
     var prank = !reduced() && !seen && !!C.durif;

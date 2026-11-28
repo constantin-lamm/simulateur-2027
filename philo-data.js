@@ -76,6 +76,42 @@ globalThis.PHILO = {
     durif:        { IMP: 0.5, BUD: 0.3, ECH: 0.5, SEC: -0.5, SOC: -0.3, NAT: 0.4, RUP: 1 }
   },
 
+  /* Questions de départage (28/11) : posées seulement si les deux premiers candidats sont à moins de 5 points */
+  bonus: [
+    { who: "weber", kind: "Départage", title: "Les fonctionnaires",
+      ctx: "La France compte environ 5,7 millions d’agents publics, soit un emploi sur cinq. Les deux tiers sont fonctionnaires, avec un emploi garanti à vie.",
+      ask: "Que faire ?",
+      answers: [
+        { t: "Supprimer le statut à vie pour les nouveaux recrutés, sauf police, armée et justice, et réduire fortement les effectifs.", p: "bastiat", ax: { IMP: -1, BUD: -1, RUP: 0.8 }, o: "Moins d’agents, ce sont aussi des classes plus chargées et des urgences plus engorgées." },
+        { t: "Ne pas remplacer une partie des départs à la retraite, et réformer le statut pas à pas.", p: "weber", ax: { IMP: -0.5, BUD: -0.6, RUP: -0.3 }, o: "Entre 2007 et 2012, on a remplacé un départ sur deux seulement : les économies ont été modestes et les services en ont souffert." },
+        { t: "Garder les effectifs, mais les déplacer : moins dans les bureaux, plus sur le terrain.", p: "tocqueville", ax: { IMP: 0, BUD: 0, RUP: -0.2 }, o: "Chaque réorganisation promise depuis vingt ans s’est arrêtée aux portes des ministères." },
+        { t: "Recruter, dans les écoles, les hôpitaux et la justice : les services publics manquent de bras.", p: "beveridge", ax: { IMP: 0.8, BUD: 0.8 }, o: "La dépense publique dépasse déjà 57 % de la richesse nationale, l’un des niveaux les plus élevés au monde." }
+      ],
+      reveal: { text: "Max Weber voyait dans la bureaucratie la forme la plus efficace de l’administration moderne, mais aussi une « cage d’acier » qui finit par vivre pour elle-même. Le statut de la fonction publique date pour l’essentiel de 1946 et de 1983." } },
+
+    { who: "monnet", kind: "Départage", title: "L’armée européenne",
+      ctx: "Depuis l’invasion de l’Ukraine en 2022, les pays européens réarment et doutent de la protection américaine. La France est le seul pays de l’Union à posséder l’arme nucléaire.",
+      ask: "Que doit faire l’Europe ?",
+      answers: [
+        { t: "Bâtir une vraie défense européenne : un budget commun et, à terme, une armée commune.", p: "monnet", ax: { NAT: -1, BUD: 0.3 }, o: "Une armée commune suppose un chef commun : qui déciderait d’envoyer des soldats français au combat ?" },
+        { t: "Acheter et produire des armes ensemble, mais chaque pays garde son armée et décide seul.", p: "kant", ax: { NAT: -0.4 }, o: "Chaque pays protège ses propres usines d’armement : les achats communs restent l’exception." },
+        { t: "Une défense française d’abord : notre dissuasion nucléaire ne se partage pas.", p: "degaulle", ax: { NAT: 0.8, SEC: 0.4 }, o: "Seule, la France ne pourrait pas tenir longtemps face à une puissance comme la Russie." },
+        { t: "Moins d’armes et plus de diplomatie : la course au réarmement prépare la guerre.", p: "jaures", ax: { SEC: -0.7, BUD: 0.3, IMP: 0.3 }, o: "Sans armée crédible, la diplomatie ne pèse rien face à un pays qui envahit son voisin." }
+      ],
+      reveal: { text: "En 1950, le projet de Communauté européenne de défense, inspiré par Jean Monnet, prévoit une armée européenne. L’Assemblée nationale le rejette en 1954, sous l’influence des gaullistes et des communistes. Depuis, la défense est restée l’affaire des États et de l’OTAN." } },
+
+    { who: "locke", kind: "Départage", title: "Le voile",
+      ctx: "Depuis 2004, les signes religieux ostensibles sont interdits à l’école publique. En 2023, l’abaya l’a été à son tour. Le débat revient sur le sport, l’université et l’espace public.",
+      ask: "Faut-il aller plus loin ?",
+      answers: [
+        { t: "Non, et ne rien interdire de plus : l’État est neutre, pas les citoyens.", p: "constant", ax: { SOC: -0.9 }, o: "Le voile n’est pas toujours un choix : certaines jeunes filles le portent sous la pression de leur entourage." },
+        { t: "Garder la règle actuelle : neutralité à l’école et pour les agents publics, liberté ailleurs.", p: "locke", ax: { SOC: -0.1 }, o: "La loi de 2004 n’a pas réglé la question des abayas, qu’il a fallu interdire près de vingt ans plus tard." },
+        { t: "L’interdire aussi dans les compétitions sportives, à l’université et pour les mères qui accompagnent les sorties scolaires.", p: "renan", ax: { SOC: 0.7, SEC: 0.7 }, o: "Ces interdictions risquent d’éloigner du sport et des études celles qu’on voudrait émanciper." },
+        { t: "L’interdire dans toute la rue : c’est le signe d’un islam politique.", p: "barres", ax: { SOC: 1, SEC: 0.8, NAT: 0.9 }, o: "Interdire un vêtement religieux dans la rue serait sans doute censuré par les juges, français comme européens." }
+      ],
+      reveal: { text: "En 1689, Locke défend la tolérance : l’État n’a pas à juger les croyances. En France, la loi de 1905 impose la neutralité à l’État, pas aux citoyens. La loi de 2004 interdit les signes religieux ostensibles à l’école, celle de 2010 la dissimulation du visage dans l’espace public." } }
+  ],
+
   questions: [
     /* ===================== Partie 1 : philosophie ===================== */
     { who: "hobbes", kind: "Dilemme", title: "Sécurité ou liberté ?",
@@ -166,17 +202,6 @@ globalThis.PHILO = {
       ],
       reveal: { text: "C’est l’exemple de Robert Nozick (Anarchie, État et utopie, 1974), avec le basketteur Wilt Chamberlain : pour maintenir l’égalité, il faudrait interdire aux gens de disposer librement de leur argent. John Rawls lui répond qu’une inégalité n’est juste que si elle profite aussi aux plus défavorisés." } },
 
-    { noCand: true, who: "tocqueville", kind: "Dilemme", title: "Paris ou les territoires ?",
-      ctx: "En 1856, Tocqueville oppose la France, où tout remonte à Paris depuis la monarchie, à l’Angleterre et à l’Amérique, où les habitants règlent eux-mêmes leurs affaires locales. Aujourd’hui encore, les Länder allemands votent leurs propres lois, et les cantons suisses leurs propres impôts. En France, un maire attend souvent l’accord de l’État pour un projet local.",
-      ask: "Où doivent se prendre les décisions ?",
-      answers: [
-        { t: "Au plus près : communes et régions décident et lèvent leurs impôts, l’État garde la police, l’armée et la justice.", p: "tocqueville", ax: { RUP: 0.6, IMP: -0.4 }, o: "Les territoires riches s’en sortiront, les pauvres décrocheront." },
-        { t: "Par les habitants eux-mêmes : référendums locaux et budgets votés par les citoyens.", p: "proudhon", ax: { RUP: 0.8, IMP: 0.3 }, o: "Ceux qui votent sont rarement les plus nombreux : quelques militants décident pour tous." },
-        { t: "Un peu plus de pouvoir aux régions, mais la loi doit rester la même partout.", p: "montesquieu", ax: { RUP: -0.4 }, o: "C’est ce qu’on promet depuis quarante ans, et rien ne change." },
-        { t: "À Paris : une République une et indivisible, la même règle de Dunkerque à Perpignan.", p: "robespierre", ax: { RUP: 0.1, NAT: 0.5 }, o: "Une règle pensée à Paris est souvent absurde à la campagne ou en montagne." }
-      ],
-      reveal: { text: "Dans L’Ancien Régime et la Révolution (1856), Tocqueville montre que la centralisation est née sous la monarchie et que la Révolution l’a achevée. Il admire au contraire les communes de Nouvelle-Angleterre, qu’il voit comme l’école de la liberté. En 1793, les Jacobins imposent la République « une et indivisible » contre les Girondins, accusés de vouloir découper la France.",
-        today: "Les lois de 1982 et de 2003 ont transféré des compétences aux régions et aux départements, mais l’État garde la main sur l’essentiel des impôts. La suppression de la taxe d’habitation, achevée en 2023, a encore réduit les ressources propres des communes." } },
     /* ===================== Partie 3 : histoire ===================== */
     { part: "histo", noCand: true, who: "constant", kind: "1981", title: "La peine de mort",
       ctx: "En 1981, la peine de mort existe encore en France : la dernière exécution, à la guillotine, date de 1977. Selon les sondages de l’époque, une majorité de Français veut garder la peine de mort.",
