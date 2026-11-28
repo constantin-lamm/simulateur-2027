@@ -84,7 +84,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Oui : la sécurité est la première des libertés.", p: "hobbes", ax: { SEC: 1 }, o: "En Chine, des caméras bien plus poussées, avec reconnaissance faciale, servent à surveiller les opposants politiques." },
         { t: "Oui, mais seulement pour des événements précis, sous le contrôle d’un juge.", p: "montesquieu", ax: { SEC: 0.3 }, o: "Les mesures « temporaires » ont tendance à devenir permanentes." },
-        { t: "Non : un État qui voit tout finit toujours par en abuser.", p: "constant", ax: { SEC: -0.9 }, o: "Se priver d’un outil qui peut empêcher un attentat, c’est aussi un choix lourd." }
+        { t: "Non : un État qui voit tout finit toujours par en abuser.", p: "constant", ax: { SEC: -0.9 }, o: "Se priver d’un outil qui peut empêcher un attentat, c’est aussi un choix lourd." },
+        { t: "Oui, à l’essai deux ans, et on ne les garde que si la délinquance baisse vraiment.", p: "bentham", ax: { SEC: 0.5, RUP: -0.3 }, o: "L’essai ne s’arrête presque jamais : une fois installées, les caméras restent." }
       ],
       reveal: { text: "Pour Hobbes (Léviathan, 1651), les hommes confient tout le pouvoir à l’État en échange de leur sécurité. Benjamin Constant lui répond en 1819 : la liberté moderne, c’est d’abord une sphère privée où l’État n’entre pas." } },
 
@@ -94,7 +95,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Les juges : même une majorité élue doit respecter les droits fondamentaux.", p: "montesquieu", ax: { SEC: -0.6, RUP: -0.4 }, o: "Un pouvoir non élu qui annule une loi votée, c’est une démocratie sous tutelle." },
         { t: "La loi votée : elle exprime la volonté du peuple, aucun juge ne devrait pouvoir l’annuler.", p: "rousseau", ax: { SEC: 0.5, RUP: 0.3 }, o: "Sans juge, une majorité peut retirer ses droits à une minorité." },
-        { t: "Le peuple lui-même, par référendum, même contre l’avis des juges.", p: "degaulle", ax: { SEC: 0.4, RUP: 0.8, NAT: 0.3 }, o: "Un référendum gagné à 51 % laisse la moitié du pays de côté." }
+        { t: "Le peuple lui-même, par référendum, même contre l’avis des juges.", p: "degaulle", ax: { SEC: 0.4, RUP: 0.8, NAT: 0.3 }, o: "Un référendum gagné à 51 % laisse la moitié du pays de côté." },
+        { t: "Les juges, mais le Parlement peut passer outre en revotant le texte à une large majorité, comme au Canada.", p: "locke", ax: { SEC: 0.2, RUP: 0.3 }, o: "Une majorité assez large peut alors priver une minorité de ses droits." }
       ],
       reveal: { text: "« Il faut que, par la disposition des choses, le pouvoir arrête le pouvoir », écrit Montesquieu (De l’esprit des lois, 1748). Pour Rousseau, au contraire, la volonté générale du peuple ne peut pas être limitée par un autre pouvoir." } },
 
@@ -104,7 +106,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Non : c’est la condition d’une Europe unie, qui protège aussi nos droits.", p: "kant", ax: { NAT: -1 }, o: "Les Français n’ont jamais voté directement cette primauté, décidée par des juges." },
         { t: "Oui, sur certains sujets comme l’immigration : là, la France doit avoir le dernier mot.", p: "degaulle", ax: { NAT: 0.5, SOC: 0.3 }, o: "Si chaque pays choisit les règles qu’il respecte, l’Union se défait." },
-        { t: "Oui, partout : un peuple souverain ne se soumet pas à des juges étrangers.", p: "hobbes", ax: { NAT: 1 }, o: "Refuser la primauté partout revient à sortir de l’Union : le marché commun ne tient que si tous appliquent les mêmes règles." }
+        { t: "Oui, partout : un peuple souverain ne se soumet pas à des juges étrangers.", p: "hobbes", ax: { NAT: 1 }, o: "Refuser la primauté partout revient à sortir de l’Union : le marché commun ne tient que si tous appliquent les mêmes règles." },
+        { t: "Non, et il faut aller plus loin : plus de décisions communes, à la majorité, sur la défense et l’immigration.", p: "monnet", ax: { NAT: -1, RUP: 0.4 }, o: "Un pays mis en minorité devra appliquer une politique que ses électeurs ont refusée." }
       ],
       reveal: { text: "Pour Kant (Vers la paix perpétuelle, 1795), la paix durable passe par une fédération d’États libres qui règlent leurs conflits par le droit. De Gaulle, lui, voulait une « Europe des États », où chaque État garde le dernier mot." } },
 
@@ -114,7 +117,8 @@ globalThis.PHILO = {
       answers: [
         { t: "L’accueillir : on ne laisse pas des gens en mer, c’est un devoir d’humanité.", p: "kant", ax: { SOC: -0.9, SEC: -0.4 }, o: "Plus l’accueil est assuré, plus les passeurs ont d’arguments pour remplir les bateaux." },
         { t: "L’accueillir, examiner chaque demande et renvoyer ceux qui n’ont pas droit à l’asile.", p: "weber", ax: { SOC: 0, SEC: 0.3 }, o: "En France, seule une petite partie des obligations de quitter le territoire est réellement exécutée." },
-        { t: "Le refuser : accueillir les bateaux, c’est encourager les passeurs et les traversées.", p: "hobbes", ax: { SOC: 0.9, SEC: 0.7, NAT: 0.4 }, o: "Le droit de la mer oblige à secourir les naufragés et à les débarquer dans un port sûr." }
+        { t: "Le refuser : accueillir les bateaux, c’est encourager les passeurs et les traversées.", p: "hobbes", ax: { SOC: 0.9, SEC: 0.7, NAT: 0.4 }, o: "Le droit de la mer oblige à secourir les naufragés et à les débarquer dans un port sûr." },
+        { t: "L’accueillir, puis répartir les migrants entre pays européens, chacun prenant sa part.", p: "habermas", ax: { SOC: -0.5, NAT: -0.6 }, o: "Depuis 2015, les répartitions promises entre pays européens n’ont jamais été tenues." }
       ],
       reveal: { text: "Kant défend un « droit de visite » : un étranger ne peut pas être traité en ennemi parce qu’il arrive chez nous. Max Weber, lui, distingue l’éthique de conviction et l’éthique de responsabilité, qui juge d’abord les conséquences d’une décision." } },
 
@@ -124,7 +128,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Le garder : être né et avoir grandi en France, c’est être français.", p: "republicains", ax: { SOC: -0.7 }, o: "Naître quelque part est un hasard ; être français devrait être un choix." },
         { t: "Le remplacer par une démarche volontaire, avec des conditions d’intégration.", p: "renan", ax: { SOC: 0.4 }, o: "Qui juge de « l’intégration », et selon quels critères ?" },
-        { t: "Le supprimer : la nationalité se transmet par les parents.", p: "barres", ax: { SOC: 1, NAT: 0.4 }, o: "Des enfants nés et scolarisés en France resteraient étrangers, sauf à demander une naturalisation, longue et incertaine." }
+        { t: "Le supprimer : la nationalité se transmet par les parents.", p: "barres", ax: { SOC: 1, NAT: 0.4 }, o: "Des enfants nés et scolarisés en France resteraient étrangers, sauf à demander une naturalisation, longue et incertaine." },
+        { t: "Le garder, mais le restreindre là où la situation est exceptionnelle, comme le Parlement l’a fait pour Mayotte en 2025.", p: "montesquieu", ax: { SOC: 0.1 }, o: "Une exception sur un territoire ouvre la porte à d’autres : la règle n’est plus la même pour tous." }
       ],
       reveal: { text: "« L’existence d’une nation est un plébiscite de tous les jours » (Ernest Renan, 1882) : la nation, c’est la volonté de vivre ensemble. Maurice Barrès lui oppose « la terre et les morts » : on hérite d’une nation, on ne la choisit pas." } },
 
@@ -134,7 +139,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Oui : chacun est libre de son corps, tant qu’il ne nuit pas aux autres.", p: "mill", ax: { SOC: -0.9, SEC: -0.6 }, o: "Le cannabis touche aussi les autres, par les accidents de la route et la santé des jeunes." },
         { t: "Oui, mais pour assécher les trafics, avec une vente contrôlée par l’État.", p: "bentham", ax: { SOC: -0.4, SEC: -0.3 }, o: "Au Canada, une partie du marché noir a survécu, moins chère que la vente légale." },
-        { t: "Non : la loi doit protéger, surtout les jeunes, et défendre une règle commune.", p: "burke", ax: { SOC: 0.8, SEC: 0.7 }, o: "Cinquante ans d’interdiction n’ont pas fait baisser la consommation." }
+        { t: "Non : la loi doit protéger, surtout les jeunes, et défendre une règle commune.", p: "burke", ax: { SOC: 0.8, SEC: 0.7 }, o: "Cinquante ans d’interdiction n’ont pas fait baisser la consommation." },
+        { t: "Non, et sanctionner aussi les consommateurs : ce sont eux qui financent les réseaux.", p: "hobbes", ax: { SOC: 0.9, SEC: 1 }, o: "On le fait depuis cinquante ans, et la France reste l’un des pays d’Europe où l’on en consomme le plus." }
       ],
       reveal: { text: "Pour Mill (De la liberté, 1859), le seul motif légitime de contraindre quelqu’un est d’empêcher qu’il nuise aux autres : son propre bien ne suffit pas. Bentham juge une loi à ses effets : le plus grand bonheur du plus grand nombre." } },
 
@@ -144,7 +150,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Oui : chacun doit pouvoir choisir sa fin, avec des garde-fous stricts.", p: "mill", ax: { SOC: -0.8 }, o: "Des personnes âgées ou handicapées pourraient demander la mort pour ne plus être un poids." },
         { t: "Pas encore : d’abord des soins palliatifs partout, une vingtaine de départements n’ont aucune unité spécialisée.", p: "jonas", ax: { SOC: 0.3 }, o: "Les soins palliatifs ne soulagent pas toutes les souffrances." },
-        { t: "Non : on ne dispose pas d’une vie humaine, même de la sienne.", p: "kant", ax: { SOC: 0.9 }, o: "Laisser souffrir quelqu’un qui demande à partir, est-ce vraiment plus moral ?" }
+        { t: "Non : on ne dispose pas d’une vie humaine, même de la sienne.", p: "kant", ax: { SOC: 0.9 }, o: "Laisser souffrir quelqu’un qui demande à partir, est-ce vraiment plus moral ?" },
+        { t: "Par référendum : une question pareille, c’est aux Français de la trancher.", p: "rousseau", ax: { SOC: 0.2, RUP: 0.3 }, o: "Une campagne de quelques semaines résume en oui ou non des cas médicaux qui demandent de la nuance." }
       ],
       reveal: { text: "Pour Kant, la vie humaine a une dignité, pas un prix : on ne peut pas en disposer comme d’une chose, même la sienne. Pour Mill, chacun reste souverain sur son corps et sur sa vie." } },
 
@@ -153,10 +160,23 @@ globalThis.PHILO = {
       ask: "Cette nouvelle inégalité est-elle juste ?",
       answers: [
         { t: "Oui : personne n’a été volé, l’État n’a pas à y toucher.", p: "nozick", ax: { IMP: -1 }, o: "Son talent doit beaucoup aux écoles, aux clubs et aux routes payés par tous." },
-        { t: "Non : il faut en reprendre une partie par l’impôt pour ceux qui ont moins.", p: "rawls", ax: { IMP: 0.9 }, o: "Taxer ce que les gens ont choisi librement de payer, c’est leur imposer un autre choix." }
+        { t: "Non : il faut en reprendre une partie par l’impôt pour ceux qui ont moins.", p: "rawls", ax: { IMP: 0.9 }, o: "Taxer ce que les gens ont choisi librement de payer, c’est leur imposer un autre choix." },
+        { t: "Oui pour son salaire, mais il faut taxer bien plus l’héritage de ces fortunes.", p: "mill", ax: { IMP: 0.5, SOC: -0.3 }, o: "Taxer l’héritage, c’est taxer une seconde fois un argent déjà imposé." },
+        { t: "Non : gagner en un mois ce qu’une infirmière gagne en une vie, c’est absurde. Il faut plafonner les revenus.", p: "marx", ax: { IMP: 1, RUP: 0.8 }, o: "Plafonner, c’est pousser les meilleurs à partir jouer et payer leurs impôts ailleurs." }
       ],
       reveal: { text: "C’est l’exemple de Robert Nozick (Anarchie, État et utopie, 1974), avec le basketteur Wilt Chamberlain : pour maintenir l’égalité, il faudrait interdire aux gens de disposer librement de leur argent. John Rawls lui répond qu’une inégalité n’est juste que si elle profite aussi aux plus défavorisés." } },
 
+    { noCand: true, who: "tocqueville", kind: "Dilemme", title: "Paris ou les territoires ?",
+      ctx: "En 1856, Tocqueville oppose la France, où tout remonte à Paris depuis la monarchie, à l’Angleterre et à l’Amérique, où les habitants règlent eux-mêmes leurs affaires locales. Aujourd’hui encore, les Länder allemands votent leurs propres lois, et les cantons suisses leurs propres impôts. En France, un maire attend souvent l’accord de l’État pour un projet local.",
+      ask: "Où doivent se prendre les décisions ?",
+      answers: [
+        { t: "Au plus près : communes et régions décident et lèvent leurs impôts, l’État garde la police, l’armée et la justice.", p: "tocqueville", ax: { RUP: 0.6, IMP: -0.4 }, o: "Les territoires riches s’en sortiront, les pauvres décrocheront." },
+        { t: "Par les habitants eux-mêmes : référendums locaux et budgets votés par les citoyens.", p: "proudhon", ax: { RUP: 0.8, IMP: 0.3 }, o: "Ceux qui votent sont rarement les plus nombreux : quelques militants décident pour tous." },
+        { t: "Un peu plus de pouvoir aux régions, mais la loi doit rester la même partout.", p: "montesquieu", ax: { RUP: -0.4 }, o: "C’est ce qu’on promet depuis quarante ans, et rien ne change." },
+        { t: "À Paris : une République une et indivisible, la même règle de Dunkerque à Perpignan.", p: "robespierre", ax: { RUP: 0.1, NAT: 0.5 }, o: "Une règle pensée à Paris est souvent absurde à la campagne ou en montagne." }
+      ],
+      reveal: { text: "Dans L’Ancien Régime et la Révolution (1856), Tocqueville montre que la centralisation est née sous la monarchie et que la Révolution l’a achevée. Il admire au contraire les communes de Nouvelle-Angleterre, qu’il voit comme l’école de la liberté. En 1793, les Jacobins imposent la République « une et indivisible » contre les Girondins, accusés de vouloir découper la France.",
+        today: "Les lois de 1982 et de 2003 ont transféré des compétences aux régions et aux départements, mais l’État garde la main sur l’essentiel des impôts. La suppression de la taxe d’habitation, achevée en 2023, a encore réduit les ressources propres des communes." } },
     /* ===================== Partie 3 : histoire ===================== */
     { part: "histo", noCand: true, who: "constant", kind: "1981", title: "La peine de mort",
       ctx: "En 1981, la peine de mort existe encore en France : la dernière exécution, à la guillotine, date de 1977. Selon les sondages de l’époque, une majorité de Français veut garder la peine de mort.",
@@ -164,7 +184,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Oui : l’État n’a pas le droit de tuer, même les pires criminels.", p: "constant", ax: { SEC: -0.9, SOC: -0.5 }, o: "Voter contre l’avis de la majorité, est-ce encore représenter le peuple ?" },
         { t: "Non : pour les crimes les plus graves, c’est la seule peine à la hauteur.", p: "hobbes", ax: { SEC: 1, SOC: 0.6 }, o: "Une erreur judiciaire ne se répare pas après l’exécution." },
-        { t: "Je propose un référendum : c’est au peuple de trancher.", p: "rousseau", ax: { SEC: 0.4, RUP: 0.7 }, o: "En 1981, la Constitution ne permettait pas de référendum sur le droit pénal : il aurait d’abord fallu la réviser." }
+        { t: "Je propose un référendum : c’est au peuple de trancher.", p: "rousseau", ax: { SEC: 0.4, RUP: 0.7 }, o: "En 1981, la Constitution ne permettait pas de référendum sur le droit pénal : il aurait d’abord fallu la réviser." },
+        { t: "Oui, mais avec une vraie perpétuité, sans sortie possible pour les pires crimes.", p: "bentham", ax: { SEC: 0.6, SOC: 0.2 }, o: "Enfermer quelqu’un sans aucun espoir de sortie, c’est une autre forme de peine de mort." }
       ],
       reveal: { text: "Ce qui s’est passé : l’abolition est votée en septembre 1981 et promulguée le 9 octobre. Depuis 2007, elle est inscrite dans la Constitution." } },
 
@@ -173,7 +194,9 @@ globalThis.PHILO = {
       ask: "Que choisissez-vous ?",
       answers: [
         { t: "Rester et faire la rigueur : la France doit tenir sa place en Europe.", p: "monnet", ax: { BUD: -0.7, NAT: -0.7, ECH: -0.4 }, o: "Choisir l’Europe contre ses propres électeurs, c’est nourrir l’idée que « voter ne sert à rien »." },
-        { t: "Sortir, dévaluer et protéger : la politique promise aux électeurs d’abord.", p: "list", ax: { BUD: 0.7, NAT: 0.8, ECH: 0.8 }, o: "Un franc dévalué, c’est des importations plus chères et une inflation qui mange les salaires." }
+        { t: "Sortir, dévaluer et protéger : la politique promise aux électeurs d’abord.", p: "list", ax: { BUD: 0.7, NAT: 0.8, ECH: 0.8 }, o: "Un franc dévalué, c’est des importations plus chères et une inflation qui mange les salaires." },
+        { t: "Rester en Europe, mais continuer à relancer en négociant une dévaluation avec l’Allemagne.", p: "keynes", ax: { BUD: 0.6, NAT: -0.3 }, o: "Trois dévaluations en dix-huit mois n’avaient rien réglé : l’inflation et le déficit continuaient." },
+        { t: "Rester, et aller plus loin que la rigueur : privatiser et libérer les prix.", p: "hayek", ax: { BUD: -1, IMP: -0.8 }, o: "Le pays venait de voter pour l’inverse : le gouvernement n’en avait pas le mandat." }
       ],
       reveal: { text: "Ce qui s’est passé : le 21 mars 1983, la France reste dans le système monétaire européen, au prix d’une nouvelle dévaluation négociée et d’un plan de rigueur. C’est le « tournant de la rigueur »." } },
 
@@ -182,7 +205,9 @@ globalThis.PHILO = {
       ask: "Votez-vous oui ?",
       answers: [
         { t: "Oui : unis, les Européens pèsent face aux États-Unis et à l’Asie.", p: "monnet", ax: { NAT: -1 }, o: "Une seule monnaie pour des économies très différentes : la crise grecque en a montré le prix." },
-        { t: "Non : une monnaie, c’est la souveraineté d’un peuple.", p: "degaulle", ax: { NAT: 1 }, o: "Seul, un pays de 60 millions d’habitants pèse peu face aux marchés." }
+        { t: "Non : une monnaie, c’est la souveraineté d’un peuple.", p: "degaulle", ax: { NAT: 1 }, o: "Seul, un pays de 60 millions d’habitants pèse peu face aux marchés." },
+        { t: "Oui à l’euro, mais en gardant la main sur l’essentiel : défense, frontières, impôts.", p: "weber", ax: { NAT: -0.3 }, o: "Une monnaie commune sans budget commun : la crise grecque de 2010 en montrera le prix." },
+        { t: "Non : cette Europe-là est faite pour les marchés, pas pour les travailleurs.", p: "jaures", ax: { NAT: 0.6, IMP: 0.7 }, o: "Sans l’euro, la France aurait probablement payé des taux d’intérêt bien plus élevés sur sa dette." }
       ],
       reveal: { text: "Ce qui s’est passé : le oui l’emporte avec 51,04 % des voix. L’euro arrive dans les porte-monnaie en 2002." } },
 
@@ -192,7 +217,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Pour : travailler moins pour que plus de gens travaillent.", p: "jaures", ax: { IMP: 0.7, RUP: 0.5 }, o: "Pour compenser, l’État a dû financer des allègements de charges coûteux." },
         { t: "Contre : on ne crée pas d’emplois en rationnant le travail.", p: "bastiat", ax: { IMP: -0.8 }, o: "Plusieurs études attribuent aux 35 heures des centaines de milliers d’emplois créés." },
-        { t: "Pour, mais par la négociation dans chaque entreprise, pas par la loi.", p: "proudhon", ax: { IMP: 0, RUP: -0.6 }, o: "Sans loi, les salariés les moins protégés n’obtiennent rien." }
+        { t: "Pour, mais par la négociation dans chaque entreprise, pas par la loi.", p: "proudhon", ax: { IMP: 0, RUP: -0.6 }, o: "Sans loi, les salariés les moins protégés n’obtiennent rien." },
+        { t: "Contre la loi, mais pour laisser travailler plus ceux qui le veulent, avec des heures supplémentaires sans impôt.", p: "smith", ax: { IMP: -0.5 }, o: "Les heures supplémentaires défiscalisées coûtent à l’État sans créer d’emplois." }
       ],
       reveal: { text: "Ce qui s’est passé : les lois Aubry de 1998 et 2000 instaurent les 35 heures, assouplies plusieurs fois depuis." } },
 
@@ -201,7 +227,9 @@ globalThis.PHILO = {
       ask: "La France doit-elle y aller ?",
       answers: [
         { t: "Oui : Saddam Hussein défie l’ONU depuis douze ans, il faut le désarmer avec nos alliés.", p: "hobbes", ax: { SEC: 0.7 }, o: "Les armes de destruction massive n’ont jamais été trouvées." },
-        { t: "Non : sans mandat de l’ONU, on n’y va pas.", p: "kant", ax: { SEC: -0.3 }, o: "On ne choisit pas ses alliances à la carte, et on peut en avoir besoin un jour." }
+        { t: "Non : sans mandat de l’ONU, on n’y va pas.", p: "kant", ax: { SEC: -0.3 }, o: "On ne choisit pas ses alliances à la carte, et on peut en avoir besoin un jour." },
+        { t: "Non, mais sans menacer d’un veto : inutile de se brouiller avec les Américains.", p: "machiavel", ax: { SEC: 0.3 }, o: "Se taire, c’est cautionner une guerre qu’on juge injuste." },
+        { t: "Non, et le dire haut et fort à l’ONU : la France doit garder une voix indépendante.", p: "degaulle", ax: { NAT: 0.7 }, o: "La France le paiera en influence à Washington pendant des années." }
       ],
       reveal: { text: "Ce qui s’est passé : la France refuse, à la tribune de l’ONU, et ne participe pas à la guerre." } },
 
@@ -210,7 +238,9 @@ globalThis.PHILO = {
       ask: "Est-ce légitime ?",
       answers: [
         { t: "Oui : le Parlement représente le peuple, et le traité avait été modifié.", p: "montesquieu", ax: { NAT: -0.8, RUP: -0.5 }, o: "L’essentiel des mesures refusées en 2005 se retrouve dans le traité de Lisbonne." },
-        { t: "Non : ce que le peuple a refusé, seul le peuple peut l’accepter.", p: "rousseau", ax: { NAT: 0.8, RUP: 0.6 }, o: "Un référendum dans un seul pays peut-il bloquer les 26 autres ?" }
+        { t: "Non : ce que le peuple a refusé, seul le peuple peut l’accepter.", p: "rousseau", ax: { NAT: 0.8, RUP: 0.6 }, o: "Un référendum dans un seul pays peut-il bloquer les 26 autres ?" },
+        { t: "Oui : un traité de 300 pages ne se tranche pas par oui ou par non.", p: "burke", ax: { RUP: -0.7 }, o: "Alors il ne fallait pas le soumettre au peuple la première fois." },
+        { t: "Oui, et c’était nécessaire : l’Europe ne pouvait pas rester bloquée.", p: "monnet", ax: { NAT: -1, RUP: -0.3 }, o: "Une Europe qui passe outre aux votes nourrit ceux qui veulent en sortir." }
       ],
       reveal: { text: "Ce qui s’est passé : le traité de Lisbonne entre en vigueur en 2009." } },
 
@@ -220,7 +250,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Oui : les mêmes droits pour tous les couples.", p: "mill", ax: { SOC: -1 }, o: "Une réforme aussi profonde de la famille aurait peut-être mérité un référendum." },
         { t: "Non : le mariage et la filiation reposent sur un homme et une femme.", p: "burke", ax: { SOC: 1 }, o: "Refuser un droit à des citoyens à cause de leur orientation, n’est-ce pas une inégalité devant la loi ?" },
-        { t: "Une union civile avec les mêmes droits, mais sans le mot « mariage » ni l’adoption.", p: "tocqueville", ax: { SOC: 0.4 }, o: "Des droits presque égaux, c’est encore une différence de traitement." }
+        { t: "Une union civile avec les mêmes droits, mais sans le mot « mariage » ni l’adoption.", p: "tocqueville", ax: { SOC: 0.4 }, o: "Des droits presque égaux, c’est encore une différence de traitement." },
+        { t: "Organiser un référendum : une réforme de société de cette ampleur, c’est au peuple de la décider.", p: "rousseau", ax: { RUP: 0.5, SOC: 0.3 }, o: "On ne soumet pas les droits d’une minorité au vote de la majorité." }
       ],
       reveal: { text: "Ce qui s’est passé : la loi est promulguée le 17 mai 2013." } },
 
@@ -230,7 +261,8 @@ globalThis.PHILO = {
       answers: [
         { t: "Tant que la menace dure.", p: "hobbes", ax: { SEC: 1 }, o: "Pendant la COP21, des militants écologistes ont été assignés à résidence, sans lien avec le terrorisme." },
         { t: "Quelques semaines, puis retour au droit commun.", p: "constant", ax: { SEC: -0.8 }, o: "La menace terroriste ne s’est pas arrêtée au bout de quelques semaines." },
-        { t: "Le lever, mais inscrire ses principales mesures dans la loi ordinaire.", p: "weber", ax: { SEC: 0.5 }, o: "Inscrire l’exception dans la loi ordinaire, c’est la rendre permanente." }
+        { t: "Le lever, mais inscrire ses principales mesures dans la loi ordinaire.", p: "weber", ax: { SEC: 0.5 }, o: "Inscrire l’exception dans la loi ordinaire, c’est la rendre permanente." },
+        { t: "Le prolonger, mais avec un contrôle du Parlement et des juges sur chaque mesure.", p: "montesquieu", ax: { SEC: 0.4 }, o: "Un contrôle a posteriori ne rend pas sa liberté à celui qui a été assigné à tort." }
       ],
       reveal: { text: "Ce qui s’est passé : l’état d’urgence dure deux ans. En 2017, plusieurs de ses mesures passent dans la loi ordinaire." } }
   ]

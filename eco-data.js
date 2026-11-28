@@ -78,7 +78,8 @@
       answers: [
         { t: "Pour : les milliardaires paient en proportion moins d’impôts que beaucoup de salariés.", p: "piketty", ax: { IMP: 0.6 }, o: "Les grandes fortunes peuvent partir à l’étranger, et les recettes espérées fondre." },
         { t: "Contre : ces fortunes sont surtout des entreprises, qu’il faudrait vendre pour payer.", p: "friedman", ax: { IMP: -0.9 }, o: "Ne rien faire, c’est accepter que les plus riches aient un taux d’imposition réel plus bas que la moyenne." },
-        { t: "Contre, mais pour un impôt sur la fortune « improductive » : immobilier et placements dormants.", p: "mill", ax: { IMP: 0.1 }, o: "Un logement loué n’a rien d’improductif pour celui qui y habite." }
+        { t: "Contre, mais pour un impôt sur la fortune « improductive » : immobilier et placements dormants.", p: "mill", ax: { IMP: 0.1 }, o: "Un logement loué n’a rien d’improductif pour celui qui y habite." },
+        { t: "Contre, et il faut même baisser les impôts sur le capital : trop d’impôt fait fuir les entrepreneurs et finit par rapporter moins.", p: "laffer", ax: { IMP: -1, RUP: 0.4 }, o: "Les baisses d’impôts sur le capital depuis 2018 n’ont pas fait décoller l’investissement." }
       ],
       reveal: { text: "Pour Piketty (Le Capital au XXIe siècle, 2013), quand le capital rapporte plus que la croissance, les fortunes héritées distancent les salaires. Gabriel Zucman a été son élève." } },
 
@@ -99,7 +100,8 @@
       answers: [
         { t: "Non : laisser entrer, le consommateur y gagne et nos constructeurs doivent s’adapter.", p: "ricardo", ax: { ECH: -1 }, o: "Sans industrie, on dépend des autres pour tout, comme pour les masques en 2020." },
         { t: "Oui, au niveau européen, avec une règle « acheter européen » pour les achats publics.", p: "monnet", ax: { ECH: 0.5, NAT: -0.7 }, o: "L’Allemagne vend beaucoup de voitures en Chine et craint des représailles : l’Europe parle rarement d’une seule voix." },
-        { t: "Oui, et par la France seule s’il le faut : nos usines d’abord.", p: "colbert", ax: { ECH: 1, NAT: 0.8 }, o: "Seule, la France pèse peu, et la Chine a déjà visé le cognac en représailles." }
+        { t: "Oui, et par la France seule s’il le faut : nos usines d’abord.", p: "colbert", ax: { ECH: 1, NAT: 0.8 }, o: "Seule, la France pèse peu, et la Chine a déjà visé le cognac en représailles." },
+        { t: "Oui, mais seulement le temps que nos constructeurs rattrapent leur retard sur les batteries.", p: "list", ax: { ECH: 0.4 }, o: "Une protection « provisoire » devient vite définitive." }
       ],
       reveal: { text: "Ricardo (1817) démontre l’« avantage comparatif » : chaque pays gagne à se spécialiser là où il est relativement le plus efficace, même s’il n’est le meilleur en rien. Friedrich List (1841) lui répond qu’une industrie naissante doit d’abord être protégée." } },
 
@@ -109,7 +111,8 @@
       answers: [
         { t: "Oui : plus d’obligations, et des allocations chômage plus courtes quand l’emploi va bien.", p: "bastiat", ax: { IMP: -0.8, BUD: -0.4 }, o: "La plupart des allocataires du RSA sont loin de l’emploi pour des raisons de santé, de logement ou de garde d’enfants." },
         { t: "Non : pour que le travail paie, il faut d’abord augmenter les salaires, à commencer par le SMIC.", p: "keynes", ax: { IMP: 0.7, BUD: 0.3 }, o: "Un SMIC plus élevé peut freiner l’embauche des moins qualifiés." },
-        { t: "Non : il faut un revenu garanti pour tous, sans condition.", p: "paine", ax: { IMP: 0.9, RUP: 0.8 }, o: "Un revenu sans contrepartie peut décourager le retour à l’emploi, un débat jamais tranché." }
+        { t: "Non : il faut un revenu garanti pour tous, sans condition.", p: "paine", ax: { IMP: 0.9, RUP: 0.8 }, o: "Un revenu sans contrepartie peut décourager le retour à l’emploi, un débat jamais tranché." },
+        { t: "Oui, mais surtout baisser les charges sur les bas salaires, pour que travailler rapporte plus sans coûter plus.", p: "malinvaud", ax: { IMP: -0.4, BUD: -0.2 }, o: "Ces baisses coûtent déjà près de 80 milliards par an et enferment les salaires au niveau du SMIC." }
       ],
       reveal: { text: "Dès 1797, Thomas Paine propose une dotation versée à chaque citoyen à sa majorité, financée par un impôt sur les héritages. Bastiat, lui, rappelle que chaque aide est payée par quelqu’un d’autre, « ce qu’on ne voit pas »." } },
 
@@ -119,7 +122,8 @@
       answers: [
         { t: "Tenir 2035 : sans date ferme, la transition n’arrivera jamais.", p: "nordhaus", ax: { NAT: -0.5, BUD: 0.5, IMP: 0.3 }, o: "Une voiture électrique reste chère pour beaucoup de ménages, surtout hors des grandes villes." },
         { t: "Repousser, et laisser le choix entre plusieurs technologies : hybrides, carburants de synthèse.", p: "schumpeter", ax: {}, o: "Repousser sans cesse, c’est laisser l’industrie chinoise prendre définitivement l’avance." },
-        { t: "Abandonner l’interdiction : c’est aux gens de choisir leur voiture, pas à Bruxelles.", p: "hayek", ax: { NAT: 0.7, IMP: -0.3 }, o: "Les transports sont la première source de gaz à effet de serre en France." }
+        { t: "Abandonner l’interdiction : c’est aux gens de choisir leur voiture, pas à Bruxelles.", p: "hayek", ax: { NAT: 0.7, IMP: -0.3 }, o: "Les transports sont la première source de gaz à effet de serre en France." },
+        { t: "Aller plus vite : moins de voitures tout court, plus de trains et de vélo.", p: "illich", ax: { NAT: -0.3, BUD: 0.6, IMP: 0.5, RUP: 0.6 }, o: "À la campagne, sans voiture, on ne va ni au travail ni chez le médecin." }
       ],
       reveal: { text: "Schumpeter (1942) voit l’innovation comme une « destruction créatrice » qui balaie les anciennes industries. William Nordhaus, prix Nobel 2018, a montré qu’attendre pour agir sur le climat coûte plus cher que d’agir tôt." } },
 
@@ -129,7 +133,8 @@
       answers: [
         { t: "Oui : personne ne doit avoir à choisir entre se chauffer et manger.", p: "colbert", ax: { BUD: 0.7, IMP: 0.5 }, o: "Le bouclier a aussi aidé les plus aisés, qui chauffent de grandes maisons." },
         { t: "Non : mieux vaut un chèque réservé aux ménages modestes.", p: "friedman", ax: { BUD: -0.3, IMP: 0.1 }, o: "Repérer les « modestes » est difficile, et beaucoup passent entre les mailles." },
-        { t: "Non : bloquer les prix empêche qu’ils poussent à économiser l’énergie.", p: "hayek", ax: { BUD: -0.8, IMP: -0.6 }, o: "On ne réduit pas son chauffage du jour au lendemain, et sans bouclier l’inflation aurait été nettement plus forte." }
+        { t: "Non : bloquer les prix empêche qu’ils poussent à économiser l’énergie.", p: "hayek", ax: { BUD: -0.8, IMP: -0.6 }, o: "On ne réduit pas son chauffage du jour au lendemain, et sans bouclier l’inflation aurait été nettement plus forte." },
+        { t: "Oui, et sortir du marché européen de l’électricité pour fixer nous-mêmes nos prix.", p: "degaulle", ax: { BUD: 0.5, NAT: 0.9, ECH: 0.6 }, o: "En 2022, quand une grande partie des réacteurs était à l’arrêt, ce sont les importations européennes qui ont évité les coupures." }
       ],
       reveal: { text: "Pour Hayek (1945), un prix est une information : le bloquer, c’est brouiller le signal qui pousse chacun à économiser ou à produire plus. Colbert, lui, incarne l’État qui encadre les prix et protège." } }
   ];
