@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pronostic 2027 — données. Seul fichier à modifier pour mettre à jour les chiffres.
+   Simulateur 2027 — données. Seul fichier à modifier pour mettre à jour les chiffres.
    ========================================================================== */
 globalThis.P27 = {
   updated: "2026-11-27",

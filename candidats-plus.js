@@ -1,4 +1,4 @@
-/* Pronostic 2027 — compléments des pages candidats : parcours (faits stables, à relire à chaque mise à jour) */
+/* Simulateur 2027 — compléments des pages candidats : parcours (faits stables, à relire à chaque mise à jour) */
 globalThis.P27_PLUS = {
   zemmour: { ne: "Né en 1958 à Montreuil (Seine-Saint-Denis)", parcours: [
     ["Années 1990-2000", "Journaliste politique au Quotidien de Paris puis au Figaro."],

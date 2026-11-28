@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pronostic 2027 — pages de référencement : candidats, seconds tours, sondages
+   Simulateur 2027 — pages de référencement : candidats, seconds tours, sondages
    Tout est calculé à partir de data.js : les pages restent à jour toutes seules.
    ========================================================================== */
 (function () {

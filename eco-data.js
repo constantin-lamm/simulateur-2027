@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pronostic 2027 — jeu, partie 2 : « Quel économiste êtes-vous ? »
+   Simulateur 2027 — jeu, partie 2 : « Quel économiste êtes-vous ? »
    Utilise surtout les axes IMP, BUD et ECH définis dans philo-data.js.
    Chiffres sourcés : Insee (dette), OCDE via FRED (taux à 10 ans), Fipeco (charge d’intérêts),
    service-public.fr (SMIC 2026), direction générale du Trésor (cotisants par retraité, octobre 2026).

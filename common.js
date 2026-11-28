@@ -1,4 +1,4 @@
-/* Pronostic 2027 — fonctions communes (simulateur, fiches candidats, méthode) */
+/* Simulateur 2027 — fonctions communes (simulateur, fiches candidats, méthode) */
 (function () {
   "use strict";
   var D = globalThis.P27;
@@ -186,7 +186,7 @@
     var d = document.createElement("div");
     d.className = "inst-sheet"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Installer l’appli");
     d.innerHTML = '<div class="inst-box"><button class="inst-x" type="button" aria-label="Fermer">×</button>' +
-      '<img src="/apple-touch-icon.png" alt="" width="56" height="56"><h3>Pronostic 2027 sur votre écran d’accueil</h3>' +
+      '<img src="/apple-touch-icon.png" alt="" width="56" height="56"><h3>Simulateur 2027 sur votre écran d’accueil</h3>' +
       (inApp ? '<p class="inst-warn">Ouvrez d’abord cette page dans <b>Safari</b> : touchez <b>•••</b> en haut, puis « Ouvrir dans le navigateur ».</p>' : "") +
       '<ol><li><span class="inst-i">' + ICS + '</span><span>Touchez <b>Partager</b>. Sur les iPhone récents, il est dans le menu <b>≡</b> ou <b>•••</b>, à côté de l’adresse.</span></li>' +
       '<li><span class="inst-i">' + ICP + '</span><span>Choisissez <b>Sur l’écran d’accueil</b>. S’il n’apparaît pas, touchez <b>En voir plus</b> ou faites défiler.</span></li>' +
@@ -206,7 +206,7 @@
   function showBar() {
     if (standalone || lsGet("p27-inst-off") || document.querySelector(".inst-bar") || document.querySelector(".cosmos")) return;
     var b = document.createElement("div"); b.className = "inst-bar";
-    b.innerHTML = '<img src="/apple-touch-icon.png" alt="" width="40" height="40"><span><b>Pronostic 2027 en appli</b><small>Sur votre écran d’accueil, gratuit</small></span>' +
+    b.innerHTML = '<img src="/apple-touch-icon.png" alt="" width="40" height="40"><span><b>Simulateur 2027 en appli</b><small>Sur votre écran d’accueil, gratuit</small></span>' +
       '<button class="inst-go" type="button">Installer</button><button class="inst-x" type="button" aria-label="Fermer">×</button>';
     document.body.appendChild(b);
     b.querySelector(".inst-go").onclick = doInstall;

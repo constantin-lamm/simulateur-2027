@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pronostic 2027 — jeu « Quel philosophe politique êtes-vous ? » (V1)
+   Simulateur 2027 — jeu « Quel philosophe politique êtes-vous ? » (V1)
    who = philosophe de la page ; chaque réponse : p = philosophe dont elle est la plus proche,
    ax = effet sur les axes (de -1 à 1). Sept axes, chacun une question politique concrète dont les deux bouts sont défendables :
    IMP (− baisser impôts et charges / + redistribuer), BUD (− réduire la dette / + investir, relancer),

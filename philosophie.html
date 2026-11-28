@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Philo et économie : quel penseur êtes-vous ? · Pronostic 2027</title>
+  <title>Philo et économie : quel penseur êtes-vous ? · Simulateur 2027</title>
   <meta name="description" content="24 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -13,7 +13,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Pronostic 2027">
+  <meta name="apple-mobile-web-app-title" content="Simulateur 2027">
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -221,6 +221,7 @@
     .cz-stage > * { position: absolute; left: 0; top: 0; }
     .cz-earth { width: 236px; height: 236px; margin: -118px 0 0 -118px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 30% 28%, #a9ecff 0%, #3b8be6 32%, #0f469e 66%, #061a46 100%); box-shadow: 0 0 70px rgba(77,160,255,.55), inset -24px -24px 60px rgba(0,0,0,.55); animation: pop2 .8s .95s var(--spring) both; }
     .cz-earth::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse 28% 16% at 28% 42%, rgba(86,170,96,.9) 60%, transparent 63%), radial-gradient(ellipse 16% 24% at 66% 62%, rgba(86,170,96,.85) 60%, transparent 63%), radial-gradient(ellipse 20% 10% at 56% 24%, rgba(96,180,106,.8) 60%, transparent 63%), radial-gradient(ellipse 12% 8% at 40% 75%, rgba(96,180,106,.75) 60%, transparent 63%); animation: spin 26s linear infinite; }
+    .cz-earth.still { animation: none; }
     .cz-earth.jolt { animation: jolt .7s var(--spring); }
     @keyframes jolt { 30% { transform: scale(1.14) translateY(-10px); } 60% { transform: scale(.94) translateY(6px); } }
     @keyframes pop2 { from { transform: scale(0); opacity: 0; } }
@@ -300,21 +301,21 @@
   </style>
   <link rel="canonical" href="https://simulateur2027.fr/philosophie">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Pronostic 2027">
+  <meta property="og:site_name" content="Simulateur 2027">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Philo et économie : quel penseur êtes-vous ?">
   <meta property="og:description" content="24 questions sur les vrais débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta property="og:url" content="https://simulateur2027.fr/philosophie">
-  <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg">
+  <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg">
+  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Quel penseur êtes-vous ?","url":"https://simulateur2027.fr/philosophie","inLanguage":"fr-FR","isAccessibleForFree":true,"educationalLevel":"Tout public","about":["Philosophie politique","Économie","Histoire"],"description":"24 questions de philosophie politique, d’économie et d’histoire, reliées aux débats de la présidentielle 2027, pour découvrir votre penseur et le candidat qui vous ressemble le plus."}</script>
 </head>
 <body>
 <header class="topbar" id="topbar">
-  <a class="wordmark" href="./" aria-label="Pronostic 2027, accueil">Pronostic <span class="yr">2027</span></a>
+  <a class="wordmark" href="./" aria-label="Simulateur 2027, accueil">Simulateur <span class="yr">2027</span></a>
   <nav>
     <a class="navlink" href="candidats.html">Candidats</a>
     <a class="navlink" href="sondages-presidentielle-2027">Sondages</a>
@@ -324,12 +325,12 @@
 </header>
 <main class="ph-wrap" id="app" aria-live="polite"></main>
 <footer class="site">
-  <span>Pronostic 2027 · projet indépendant et non partisan</span>
+  <span>Simulateur 2027 · projet indépendant et non partisan</span>
   <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="penseurs">Les penseurs</a> · <a href="mentions-legales.html">Mentions légales</a></span>
   <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
 </footer>
 <script src="data.js?v=23"></script>
-<script src="common.js?v=22"></script>
+<script src="common.js?v=23"></script>
 <script src="philo-data.js?v=4"></script>
 <script src="eco-data.js?v=3"></script>
 <script>
@@ -743,7 +744,7 @@
       '<path d="M42 2 C60 10 66 34 64 62 L60 104 Q42 112 24 104 L20 62 C18 34 24 10 42 2 Z" fill="url(#rkb)"/><rect x="21" y="64" width="42" height="5" fill="#ffd36e"/><rect x="23" y="72" width="38" height="2" fill="#ff4dd8"/>' +
       '<circle cx="42" cy="86" r="5.5" fill="#3b2d6b" stroke="#ffd36e" stroke-width="2"/><path d="M42 94 L37 120 L47 120 Z" fill="url(#rkf)"/><path d="M32 106 L52 106 L49 118 L35 118 Z" fill="#4b4466"/></svg><span class="rk-head"><img src="' + esc(src) + '" alt=""></span></div>' +
       '<div class="cz-count"></div>' +
-      '<div class="cz-joke"><b>Nn, je déconne.</b><span>Personne n’est aussi cosmique que lui. Voici vos vrais résultats.</span><button class="btn" type="button">Voir mes vrais résultats →</button></div>';
+      '<div class="cz-joke"><b>Non, je déconne.</b><span>Personne n’est aussi cosmique que lui. Voici vos vrais résultats.</span><button class="btn" type="button">Voir mes vrais résultats →</button></div>';
     document.body.appendChild(o);
     document.body.style.overflow = "hidden";
     var $ = function (s) { return o.querySelector(s); };
@@ -782,7 +783,7 @@
       count.innerHTML = "<span>Décollage !</span>";
       head.style.animation = "none";
       head.animate([{ transform: "scale(1)" }, { transform: "scale(0) rotate(-200deg)" }], { duration: 380, fill: "forwards", easing: "ease-in" });
-      earth.classList.remove("rumble");
+      earth.classList.remove("rumble"); earth.classList.add("still");
       var c = center(); rk.style.display = "block"; rk.classList.add("fire"); place(c.x, c.y, 0);
       rk.animate([{ opacity: 0, transform: rk.style.transform + " scale(.3)" }, { opacity: 1, transform: rk.style.transform }], { duration: 350, easing: "cubic-bezier(.2,1.4,.4,1)" });
       later(launch, 500);
@@ -814,7 +815,7 @@
       raf = setTimeout(function () { frame(performance.now()); }, 16);
     }
     function impact(x, y) {
-      o.classList.add("shake"); earth.classList.add("jolt"); rk.classList.remove("fire");
+      o.classList.add("shake"); earth.classList.remove("still"); earth.classList.add("jolt"); rk.classList.remove("fire");
       rk.animate([
         { transform: "translate(" + (x - 42) + "px," + (y - 64) + "px) rotate(0deg)" },
         { transform: "translate(" + (x - 42) + "px," + (y - 34) + "px) rotate(150deg)", offset: .55 },

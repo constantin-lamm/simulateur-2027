@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Simulateur présidentielle 2027",
-  "short_name": "Pronostic 2027",
+  "short_name": "Simulateur 2027",
   "description": "Faites votre pronostic pour la présidentielle 2027, suivez les sondages et découvrez quel penseur vous ressemble.",
   "lang": "fr",
   "start_url": "/",

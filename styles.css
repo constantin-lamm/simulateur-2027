@@ -7,7 +7,7 @@
 @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/schibsted-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 /* ==========================================================================
-   Pronostic 2027 — feuille de style
+   Simulateur 2027 — feuille de style
    Direction : papier chaud et encre (Aesop, Muji), précision des filets
    (Linear), typographie éditoriale (Pentagram), une question par écran
    (Duolingo), révélations animées (Apple), micro-interactions (Framer).
@@ -1273,3 +1273,41 @@ html, body { overflow-x: clip; }
 .hist-list i { font-style: normal; color: var(--muted); }
 .hist-list .ph-face { width: 40px; height: 40px; }
 .hist-note { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+
+/* Accueil : deux jeux à égalité (28/11) */
+.hero { padding-bottom: 8px; }
+.duo { max-width: 1080px; margin: 18px auto 0; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 0; align-items: stretch; }
+.duo-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; width: 100%; text-align: left; font: inherit; color: var(--ink); text-decoration: none; cursor: pointer; padding: 20px 22px 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--c); box-shadow: 0 2px 0 var(--line); transition: transform .2s var(--ease), box-shadow .2s var(--ease); opacity: 0; animation: fade .8s .5s var(--ease) forwards; }
+.duo-sim { --c: var(--blue); --cs: rgba(23, 48, 154, .55); }
+.duo-jeu { --c: var(--red); --cs: rgba(122, 30, 46, .6); }
+.duo-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(20, 20, 40, .35); }
+.duo-card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.duo-k { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+.duo-t { font-family: var(--serif); font-size: 28px; line-height: 1.1; letter-spacing: -.01em; }
+.duo-d { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.duo-go { margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 11px; background: var(--c); color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 6px 18px -8px var(--cs); transition: filter .2s; }
+.duo-d + .duo-go { margin-top: auto; }
+.duo-card .duo-d { margin-bottom: 12px; }
+.duo-card:hover .duo-go { filter: brightness(1.1); }
+.duo-card:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.duo-col { padding-top: 8px; min-width: 0; display: flex; flex-direction: column; }
+.duo .countdown { margin: 0; max-width: none; border-top: 0; }
+.duo .how { margin: 26px 0 0; padding: 0; max-width: none; flex: 1; display: flex; flex-direction: column; }
+.duo .how ol { flex: 1; grid-auto-rows: 1fr; }
+.col-sim .how .n, .col-sim .section-label { color: var(--blue); }
+.col-jeu .how .n, .col-jeu .section-label { color: var(--red); }
+.btn-xp { width: 100%; margin-top: 16px; font-size: 15px; text-decoration: none; }
+.mini-faces { display: inline-flex; margin-right: 4px; }
+.mini-faces img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; filter: grayscale(1); box-shadow: 0 0 0 2px var(--paper); }
+.mini-faces img + img { margin-left: -8px; }
+[data-screen="accueil"] .hist-box { max-width: 1080px; margin-top: 36px; }
+[data-screen="accueil"] .trust { max-width: 1080px; margin-top: 48px; }
+[data-screen="accueil"] footer.site { max-width: none; margin: 56px calc(50% - 50vw + 24px) 0; padding-left: 0; padding-right: 0; }
+@media (min-width: 900px) { [data-screen="accueil"] .trust { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+@media (max-width: 760px) {
+  .duo { grid-template-columns: 1fr; row-gap: 14px; }
+  .duo-sim { order: 1; } .col-sim { order: 2; } .duo-jeu { order: 3; margin-top: 26px; } .col-jeu { order: 4; padding-top: 4px; }
+  .duo-t { font-size: 25px; }
+  .duo-card { height: auto; }
+  [data-screen="accueil"] footer.site { margin: 56px 16px 0; }
+}

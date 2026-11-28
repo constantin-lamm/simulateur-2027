@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pronostic 2027 — simulateur (mode pronostic et mode express)
+   Simulateur 2027 — simulateur (mode pronostic et mode express)
    ========================================================================== */
 (function () {
   "use strict";
