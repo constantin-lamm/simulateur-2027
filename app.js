@@ -825,7 +825,8 @@
     cardBlob = null;
 
     var h = "";
-    if (sharedView) h += '<div class="shared-banner"><span>Pronostic partagé avec vous.</span></div>';
+    var mine = sharedView && /[?&]mine=1/.test(location.search);
+    if (sharedView) h += '<div class="shared-banner"><span>' + (mine ? "Un de vos pronostics enregistrés." : "Pronostic partagé avec vous.") + "</span></div>";
     // 1. Dépouillement : l'aiguille
     h += '<section class="count" id="count" aria-live="polite">' +
       '<p class="count-k">Dépouillement du second tour</p>' +
@@ -838,7 +839,7 @@
     // 2. Révélation
     h += '<section class="reveal-hero" id="hero" hidden>' +
       '<div class="hero-face" style="--c:' + U.col(win) + '">' + U.face(win, "hero", true) + "</div>" +
-      '<p class="hero-k">' + (sharedView ? "Pronostic partagé" : S.mode === "express" ? "Simulation express" : "Votre pronostic") + " · présidentielle 2027</p>" +
+      '<p class="hero-k">' + (sharedView && !mine ? "Pronostic partagé" : S.mode === "express" ? "Simulation express" : "Votre pronostic") + " · présidentielle 2027</p>" +
       '<h2 id="h-result">' + (tie ? "Égalité parfaite." : "<em>" + esc(C[win].name) + "</em> " + fem(win, "est élu.", "est élue.")) + "</h2>" +
       '<div class="final">' +
       '<div class="final-sides">' + finalSide(r.a, r.pa, "l", win === r.a && !tie) + finalSide(r.b, r.pb, "r", win === r.b && !tie) + "</div>" +
@@ -922,7 +923,11 @@
     $("#resetBtn").addEventListener("click", function () { var m = S.mode; S = fresh(m); go(steps()[0]); });
     var ob = $("#ownBtn"); if (ob) ob.addEventListener("click", function () { S = fresh("manual"); try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("primaire"); });
     var fb = $("#forkBtn"); if (fb) fb.addEventListener("click", function () { S.mode = "manual"; try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("tour1"); });
-    if (!sharedView) { submitPronostic(r, win); try { localStorage.setItem("p27-mon-elu", JSON.stringify({ win: win, a: r.a, b: r.b, pa: Math.round(r.pa * 10) / 10 })); } catch (e) { /* */ } }
+    if (!sharedView) {
+      submitPronostic(r, win); try { localStorage.setItem("p27-mon-elu", JSON.stringify({ win: win, a: r.a, b: r.b, pa: Math.round(r.pa * 10) / 10 })); } catch (e) { /* */ }
+      var code = encodeState();
+      U.hist.add("sim", { t: new Date().getTime(), code: code, win: win, a: r.a, b: r.b, pa: Math.round(r.pa * 10) / 10, mode: S.mode }, function (x) { return x.code === code; });
+    }
     loadCrowd();
     void lose; void lp;
   }
@@ -1162,12 +1167,27 @@
       if (st) {
         var m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.appendChild(m);
         try { history.replaceState({ v: "resultat", shared: true }, ""); } catch (e) { /* */ }
-        try { renderResult(true); showScreen("resultat"); return; } catch (e) { S = fresh(); }
+        try { renderResult(true); showScreen("resultat"); return; } catch (e) { if (window.console) console.error(e); S = fresh(); }
       }
       toast("Ce lien de pronostic n’est plus valide.");
     }
     var h = (location.hash || "").slice(1);
     if (h && (h === "resultat" || ["primaire", "candidats", "participation", "tour1", "tour2", "finalistes"].indexOf(h) !== -1) && restore()) go(h, { replace: true });
     else try { history.replaceState({ v: "accueil", app: 0 }, ""); } catch (e) { /* */ }
+    renderHist();
   })();
+
+  /* Mes pronostics : la liste, gardée sur cet appareil */
+  function renderHist() {
+    var box = document.getElementById("myHist"); if (!box) return;
+    var l = U.hist.get("sim");
+    if (!l.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<p class="section-label">Mes pronostics</p><ul class="hist-list">' + l.slice(0, 8).map(function (x) {
+      if (!C[x.win] || !C[x.a] || !C[x.b]) return "";
+      var lose = x.win === x.a ? x.b : x.a, pw = x.win === x.a ? x.pa : Math.round((100 - x.pa) * 10) / 10;
+      return '<li><a href="/?s=' + encodeURIComponent(x.code) + '&mine=1">' + U.face(x.win, "sm", true) + "<span><b>" + esc(C[x.win].name) + " élu" + (C[x.win].feminine ? "e" : "") + "</b><small>" + U.pct1(pw) + " % face à " + esc(C[lose].short) + " · " + esc(U.hist.when(x.t)) + '</small></span><i aria-hidden="true">→</i></a></li>';
+    }).join("") + '</ul><p class="hist-note">Gardés uniquement sur cet appareil, sans compte. <button class="linklike" type="button" id="histClear">Effacer</button></p>';
+    document.getElementById("histClear").onclick = function () { if (confirm("Effacer tous vos pronostics enregistrés sur cet appareil ?")) { U.hist.clear("sim"); renderHist(); } };
+  }
 })();

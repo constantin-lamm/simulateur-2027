@@ -1260,3 +1260,16 @@ html, body { overflow-x: clip; }
 .inst-warn { margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--paper-2); font-size: 14.5px; }
 .inst-ok { width: 100%; }
 @media (min-width: 900px) { .inst-sheet { align-items: center; } .inst-box { border-radius: 22px; } }
+
+/* Historique (pronostics et résultats du jeu), gardé sur l'appareil */
+.hist-box { max-width: 720px; margin: 0 auto 28px; padding: 0 16px; }
+.ph-hist { margin: 18px 0 6px; padding: 0; }
+.hist-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.hist-list a { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.hist-list a:hover { border-color: var(--line-2); }
+.hist-list span { display: grid; line-height: 1.3; min-width: 0; }
+.hist-list b { font-weight: 600; font-size: 15px; }
+.hist-list small { color: var(--muted); font-size: 13px; }
+.hist-list i { font-style: normal; color: var(--muted); }
+.hist-list .ph-face { width: 40px; height: 40px; }
+.hist-note { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }

@@ -219,9 +219,20 @@
     setTimeout(showBar, 4000);
   }
 
+  /* Historique gardé uniquement sur cet appareil (aucun compte, rien n'est envoyé) */
+  var hist = {
+    get: function (k) { try { var v = JSON.parse(localStorage.getItem("p27-hist-" + k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
+    add: function (k, entry, same) {
+      var l = hist.get(k).filter(function (x) { return !same(x); });
+      l.unshift(entry); try { localStorage.setItem("p27-hist-" + k, JSON.stringify(l.slice(0, 30))); } catch (e) {}
+    },
+    clear: function (k) { try { localStorage.removeItem("p27-hist-" + k); } catch (e) {} },
+    when: function (t) { var d = new Date(t); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+  };
+
   globalThis.P27U = {
     D: D, C: C, MAIN: MAIN, OTHERS: OTHERS, ORDER: ORDER, ALPHA: ALPHA, esc: esc, pct1: pct1, f1: f1, f0: f0,
     col: col, face: face, chart: chart, sparkline: sparkline, ficheHTML: ficheHTML, openSheet: openSheet,
-    lastTrend: lastTrend, inSilence: inSilence, initTheme: initTheme, isDark: isDark
+    lastTrend: lastTrend, inSilence: inSilence, initTheme: initTheme, isDark: isDark, hist: hist
   };
 })();

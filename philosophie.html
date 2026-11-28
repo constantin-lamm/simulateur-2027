@@ -329,7 +329,7 @@
   <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
 </footer>
 <script src="data.js?v=23"></script>
-<script src="common.js?v=21"></script>
+<script src="common.js?v=22"></script>
 <script src="philo-data.js?v=4"></script>
 <script src="eco-data.js?v=3"></script>
 <script>
@@ -373,11 +373,17 @@
       h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
     });
     h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois · ' + Q.length + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
-    if (Object.keys(S.picks).length) h += '<p class="ph-meta"><a href="#" id="seeRes">Revoir mon dernier résultat</a></p>';
+    var HJ = U && U.hist ? U.hist.get("jeu").filter(function (x) { return x.v === 2 && PH[x.k]; }) : [];
+    if (HJ.length) h += '<div class="hist-box ph-hist"><p class="section-label">Mes résultats</p><ul class="hist-list">' + HJ.slice(0, 6).map(function (x, i) {
+      return '<li><a href="#" data-h="' + i + '">' + face(x.k) + "<span><b>" + esc(PH[x.k].name) + "</b><small>" + (x.c && C[x.c] ? "Plus proche : " + esc(C[x.c].name) + " (" + x.pct + " %) · " : "") + x.n + " questions · " + esc(U.hist.when(x.t)) + '</small></span><i aria-hidden="true">→</i></a></li>';
+    }).join("") + '</ul><p class="hist-note">Gardés uniquement sur cet appareil, sans compte. <button class="linklike" type="button" id="histClear">Effacer</button></p></div>';
+    else if (Object.keys(S.picks).length) h += '<p class="ph-meta"><a href="#" id="seeRes">Revoir mon dernier résultat</a></p>';
     h += '<p class="ph-meta">Aucune inscription. Portraits : Wikimedia Commons (buste de Platon : Marie-Lan Nguyen, CC BY 2.5), passés en noir et blanc.</p></section>';
     app.innerHTML = h;
     app.querySelectorAll(".part").forEach(function (b) { b.onclick = function () { start(b.getAttribute("data-p")); }; });
     var sr = document.getElementById("seeRes"); if (sr) sr.onclick = function (e) { e.preventDefault(); result(); top(); };
+    app.querySelectorAll("[data-h]").forEach(function (el) { el.onclick = function (e) { e.preventDefault(); var x = HJ[+el.getAttribute("data-h")]; S.picks = x.picks; S.queue = []; S.pos = 0; save(); result(); top(); }; });
+    var hc = document.getElementById("histClear"); if (hc) hc.onclick = function () { if (confirm("Effacer tous vos résultats enregistrés sur cet appareil ?")) { U.hist.clear("jeu"); intro(); } };
   }
   function start(which) {
     var parts = which === "both" ? ORDER.slice() : [which];
@@ -575,6 +581,10 @@
     var s = score();
     if (!s.all.length) { intro(); return; }
     var mainPart = s.philo.length ? "philo" : "eco", k = mainPart === "philo" ? s.philo[0] : s.eco[0], p = PH[k];
+    if (anim && U && U.hist && !/[?&]demo=/.test(location.search)) {
+      var pkey = JSON.stringify(S.picks), c0h = s.cands[0] && s.cands[0].nq ? s.cands[0] : null;
+      U.hist.add("jeu", { t: new Date().getTime(), v: 2, picks: S.picks, k: k, e: s.eco[0] || null, c: c0h ? c0h.id : null, pct: c0h ? c0h.pct : null, n: Object.keys(S.picks).length }, function (x) { return JSON.stringify(x.picks) === pkey; });
+    }
     var ranked = mainPart === "philo" ? s.philo : s.eco, also = ranked.slice(1, 3).map(function (x) { return PH[x].name; });
     var h = '<article class="ph-card ph-res' + (anim ? " anim" : "") + '" style="--c:' + p.color + '"><div class="ph-head">' + (anim ? burst() : "") +
       '<div class="ph-top"><span>Votre résultat</span></div>' + face(k) +
