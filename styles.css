@@ -1333,7 +1333,8 @@ button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inhe
 @media (min-width: 1000px) {
   .doc { max-width: 1120px; padding: 32px 24px 48px; }
   .doc p, .doc li { font-size: 17px; }
-  .doc > p, .doc > ul, .doc > ol, .doc > .callout, .doc section > p, .doc section > ul, .doc details > p, .doc .seo-lead { max-width: 86ch; }
+  .doc > p, .doc > ul, .doc > ol, .doc > .callout, .doc section > p, .doc section > ul, .doc details > p, .doc .seo-lead { max-width: 100ch; }
+  .doc > p, .doc section > p, .doc details > p, .doc .seo-lead, .doc > ul > li, .doc section > ul > li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
   .doc .gallery { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
   .doc .pz-grid.big { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .doc table { font-size: 15px; }
