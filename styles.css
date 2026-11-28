@@ -1236,3 +1236,7 @@ html, body { overflow-x: clip; }
 .cp-faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
 .cp-faq summary { cursor: pointer; font-weight: 600; }
 .cp-faq details p { margin: 8px 0 0; color: var(--ink-2); }
+
+/* Bouton « Installer l'appli » (affiché seulement quand le navigateur le propose) */
+.install-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.install-btn[hidden] { display: none; }

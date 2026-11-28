@@ -172,6 +172,18 @@
     sync();
   }
 
+  /* Application installable : service worker (en ligne seulement) et bouton « Installer l'appli » quand le navigateur le propose */
+  if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  var installEvt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); installEvt = e;
+    document.querySelectorAll("[data-install]").forEach(function (b) {
+      b.hidden = false;
+      b.onclick = function () { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; document.querySelectorAll("[data-install]").forEach(function (x) { x.hidden = true; }); }); };
+    });
+  });
+  window.addEventListener("appinstalled", function () { document.querySelectorAll("[data-install]").forEach(function (x) { x.hidden = true; }); });
+
   globalThis.P27U = {
     D: D, C: C, MAIN: MAIN, OTHERS: OTHERS, ORDER: ORDER, ALPHA: ALPHA, esc: esc, pct1: pct1, f1: f1, f0: f0,
     col: col, face: face, chart: chart, sparkline: sparkline, ficheHTML: ficheHTML, openSheet: openSheet,

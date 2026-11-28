@@ -10,6 +10,10 @@
   <link rel="icon" type="image/png" href="/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pronostic 2027">
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -542,7 +546,8 @@
     <footer class="site">
       <span>Pronostic 2027 · projet indépendant et non partisan</span>
       <span><a href="candidats.html">Candidats</a> · <a href="philosophie">Le jeu des penseurs</a> · <a href="penseurs">Les penseurs</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
-    </footer>
+  <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
+</footer>
   </section>
 
   <section class="screen" data-screen="flow">
