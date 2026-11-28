@@ -17,7 +17,7 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
   <style>
     .ph-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); box-sizing: border-box; }
     .ph-intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.025em; margin: 18px 0 16px; }
@@ -308,9 +308,9 @@
       .ph-intro > * { grid-column: 1; }
       .ph-intro > .parts { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
       .ph-intro .mosaic { grid-template-columns: repeat(8, 1fr); }
-      .ph-card:not(.ph-res) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; }
+      .ph-card:not(.ph-res) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; min-height: min(580px, calc(100svh - 200px)); }
       .ph-card:not(.ph-res) .ph-head { padding: 26px 34px 34px; }
-      .ph-card:not(.ph-res) .ph-body { padding: 30px 34px; }
+      .ph-card:not(.ph-res) .ph-body { padding: 30px 34px 44px; }
       .ph-res { max-width: 940px; margin: 0 auto; }
     }
   </style>

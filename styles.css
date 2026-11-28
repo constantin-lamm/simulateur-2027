@@ -1302,14 +1302,14 @@ html, body { overflow-x: clip; }
 .mini-faces img + img { margin-left: -8px; }
 [data-screen="accueil"] .hist-box { max-width: 1080px; margin-top: 36px; }
 [data-screen="accueil"] .trust { max-width: 1080px; margin-top: 48px; }
-[data-screen="accueil"] footer.site { max-width: none; margin: 56px calc(50% - 50vw + 24px) 0; padding-left: 0; padding-right: 0; }
+footer.site { max-width: none; margin: 56px calc(50% - 50vw + 24px) 0; padding-left: 0; padding-right: 0; }
 @media (min-width: 900px) { [data-screen="accueil"] .trust { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
 @media (max-width: 760px) {
   .duo { grid-template-columns: 1fr; row-gap: 14px; }
   .duo-sim { order: 1; } .col-sim { order: 2; } .duo-jeu { order: 3; margin-top: 26px; } .col-jeu { order: 4; padding-top: 4px; }
   .duo-t { font-size: 25px; }
   .duo-card { height: auto; }
-  [data-screen="accueil"] footer.site { margin: 56px 16px 0; }
+  footer.site { margin: 56px calc(50% - 50vw + 16px) 0; }
 }
 
 /* Menu mis en valeur sur grand écran (28/11) */
