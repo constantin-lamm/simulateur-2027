@@ -1328,3 +1328,13 @@ footer.site { max-width: none; margin: 56px calc(50% - 50vw + 24px) 0; padding-l
 /* Portraits cliquables (28/11) */
 [data-cand], [data-pz] { cursor: pointer; }
 button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inherit; }
+
+/* Pages de contenu plus larges sur ordinateur (28/11) : tableaux et grilles en pleine largeur, texte limité pour rester lisible */
+@media (min-width: 1000px) {
+  .doc { max-width: 1120px; padding: 32px 24px 48px; }
+  .doc p, .doc li { font-size: 17px; }
+  .doc > p, .doc > ul, .doc > ol, .doc > .callout, .doc section > p, .doc section > ul, .doc details > p, .doc .seo-lead { max-width: 86ch; }
+  .doc .gallery { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .doc .pz-grid.big { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .doc table { font-size: 15px; }
+}
