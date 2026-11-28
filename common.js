@@ -155,22 +155,31 @@
   }
 
   /* Thème */
+  // Bouton jour / nuit : branché une seule fois sur chaque page, même si aucun script de la page ne l'appelle
+  var themeCbs = [], themeBound = false;
   function initTheme(onChange) {
+    if (onChange) themeCbs.push(onChange);
+    if (themeBound) return;
     var btn = document.getElementById("themeBtn");
+    if (!btn) return;
+    themeBound = true;
     function sync() {
       var dark = isDark();
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", dark ? "#12110e" : "#f4f1ea"); m.removeAttribute("media"); });
-      if (btn) btn.setAttribute("aria-label", dark ? "Passer en thème clair" : "Passer en thème sombre");
+      btn.setAttribute("aria-label", dark ? "Passer en thème clair" : "Passer en thème sombre");
     }
-    if (btn) btn.addEventListener("click", function () {
+    function changed() { sync(); themeCbs.forEach(function (fn) { fn(); }); }
+    btn.addEventListener("click", function () {
       var next = isDark() ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("p27-theme", next); } catch (e) { /* stockage indisponible */ }
-      sync(); if (onChange) onChange();
+      changed();
     });
-    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { sync(); if (onChange) onChange(); });
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", changed);
     sync();
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { initTheme(); });
+  else setTimeout(function () { initTheme(); }, 0);
 
   /* Application installable : service worker (en ligne seulement), bandeau « Installer l'appli » (Android : installation directe ; iPhone : guide pas à pas) */
   if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
