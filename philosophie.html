@@ -287,20 +287,11 @@
       .ph-opt, .ph-card .ph-title, .ph-card .ph-ctx, .ph-head .ph-face, .ph-sec.vis .force, .ph-sec.vis .ph-rrow, .ph-sec.vis .ph-chip, .ph-sec.vis .spec-lanes .cf, .ph-sec.vis .ph-rtop { animation: none !important; opacity: 1 !important; }
     }
     @media (prefers-reduced-motion: reduce) { .ph-card, .ph-reveal, .mosaic span { animation: none; } }
-    /* Ordinateur : la carte de question occupe l'écran, texte plus grand, le pied de page reste sous la ligne de flottaison */
+    /* Ordinateur : carte au format vertical, mêmes tailles de texte que sur téléphone, le pied de page reste sous la ligne de flottaison */
     @media (min-width: 900px) {
-      .ph-wrap { max-width: 800px; padding-top: 28px; }
+      .ph-wrap { max-width: 620px; padding-top: 28px; }
       .ph-card:not(.ph-res) { display: flex; flex-direction: column; min-height: calc(100svh - 150px); }
       .ph-card:not(.ph-res) .ph-body { flex: 1; display: flex; flex-direction: column; }
-      .ph-head { padding: 26px 34px 34px; }
-      .ph-body { padding: 30px 34px 34px; }
-      .ph-title { font-size: 52px; }
-      .ph-ctx { font-size: 19px; line-height: 1.55; max-width: 40em; }
-      .ph-ask { font-size: 21px; margin-bottom: 18px; }
-      .ph-ans { gap: 12px; }
-      .ph-opt { font-size: 17px; padding: 16px 18px; }
-      .ph-reveal p { font-size: 16.5px; }
-      .ph-next { margin-top: 22px; }
     }
   </style>
   <link rel="canonical" href="https://simulateur2027.fr/philosophie">
