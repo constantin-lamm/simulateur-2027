@@ -364,7 +364,7 @@
   function intro() {
     var keys = []; Q.forEach(function (q) { if (PH[q.who].img && keys.indexOf(q.who) === -1) keys.push(q.who); });
     var h = '<section class="ph-intro"><span class="eyebrow"><span class="dot"></span>Le jeu · philosophie, économie, histoire</span>' +
-      "<h1>Quel penseur <em>êtes-vous</em> ?</h1>" +
+      "<h1>Quel penseur <em>êtes-vous</em>&nbsp;?</h1>" +
       '<p class="lede">Les vrais débats de 2027 et les grandes décisions de l’histoire. Répondez, affrontez l’objection la plus forte à votre réponse, découvrez quel penseur pense comme vous et où vous vous situez face aux candidats.</p>' +
       '<div class="mosaic">' + keys.map(function (k, i) { return '<span style="--c:' + PH[k].color + ";--i:" + i + '" title="' + esc(PH[k].name) + '"><img src="img/philo/' + k + '.jpg?v=3" alt="' + esc(PH[k].name) + '"></span>'; }).join("") + "</div>" +
       '<div class="parts">';
