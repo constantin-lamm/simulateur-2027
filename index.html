@@ -6,9 +6,9 @@
   <title>Simulateur présidentielle 2027 : faites votre pronostic | Simulateur 2027</title>
   <meta name="description" content="Simulateur de l’élection présidentielle 2027 : choisissez les candidats, réglez le premier tour et les reports de voix, découvrez qui gagne. Gratuit, non partisan, basé sur les sondages.">
   <meta name="theme-color" content="#f4f1ea">
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/png" href="/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=30">
   <link rel="canonical" href="https://simulateur2027.fr/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Simulateur 2027">
@@ -39,8 +39,8 @@
   <nav>
     <a class="navlink" href="candidats.html">Candidats</a>
     <a class="navlink" href="sondages-presidentielle-2027">Sondages</a>
-    <a class="navlink nav-game" href="philosophie">Le jeu</a>
     <a class="navlink" href="methode.html">Méthode</a>
+    <a class="navlink" href="penseurs">Penseurs</a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -524,7 +524,7 @@
           <div><dt id="cd2Label">Second tour</dt><dd class="num" id="cd2">—</dd></div>
         </dl>
         <section class="how reveal" aria-labelledby="h-how">
-          <h2 class="section-label" id="h-how">Le pronostic, en trois temps</h2>
+          <h2 class="section-label" id="h-how">Le simulateur, en trois temps</h2>
           <ol>
             <li><span class="n">1</span><strong>Qui se présente</strong><span>Vous désignez le vainqueur de la primaire de la droite, choisissez les candidats en lice et réglez la participation.</span></li>
             <li><span class="n">2</span><strong>Le premier tour</strong><span>Vous donnez son score à chaque candidat. Les deux premiers passent au second tour.</span></li>
@@ -592,7 +592,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js?v=23"></script>
-<script src="common.js?v=23"></script>
+<script src="common.js?v=24"></script>
 <script src="app.js?v=27"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

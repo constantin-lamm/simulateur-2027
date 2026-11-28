@@ -1311,3 +1311,20 @@ html, body { overflow-x: clip; }
   .duo-card { height: auto; }
   [data-screen="accueil"] footer.site { margin: 56px 16px 0; }
 }
+
+/* Menu mis en valeur sur grand écran (28/11) */
+@media (min-width: 900px) {
+  .topbar nav { gap: 6px; }
+  .navlink { font-size: 15px; font-weight: 500; color: var(--ink-2); padding: 8px 14px; position: relative; }
+  .navlink::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+  .navlink:hover { background: transparent; color: var(--ink); }
+  .navlink:hover::after { transform: scaleX(1); }
+  .topbar .icon-btn { margin-left: 6px; }
+}
+
+/* Logo : « 2027 » moins incliné que l’italique (28/11) ; le titre de l’accueil garde l’italique */
+.wordmark .yr { font-style: normal; display: inline-block; transform: skewX(-7deg); }
+
+/* Portraits cliquables (28/11) */
+[data-cand], [data-pz] { cursor: pointer; }
+button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inherit; }

@@ -1,6 +1,6 @@
 /* Simulateur 2027 : service worker. Toujours le réseau d'abord (contenu à jour), copie locale seulement pour fonctionner hors connexion. */
-var CACHE = "p27-v2";
-var CORE = ["/", "/philosophie", "/candidats", "/sondages-presidentielle-2027", "/site.webmanifest", "/img/icon-192.png"];
+var CACHE = "p27-v3";
+var CORE = ["/", "/philosophie", "/candidats", "/sondages-presidentielle-2027", "/site.webmanifest", "/img/icon-192.png?v=2"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); })); }));
   self.skipWaiting();

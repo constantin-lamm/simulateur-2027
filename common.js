@@ -27,7 +27,7 @@
     var cls = "face" + (size ? " " + size : "") + (ring ? " ring" : "");
     var inner = '<span class="ini">' + esc(initials(c.name)) + "</span>" +
       (c.photo ? '<img src="' + esc(c.photo.src) + "?v=" + (D.assetVersion || "1") + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "");
-    return '<span class="' + cls + '" style="--c:' + col(id) + '" aria-hidden="true">' + inner + "</span>";
+    return '<span class="' + cls + '" data-cand="' + esc(id) + '" style="--c:' + col(id) + '" aria-hidden="true">' + inner + "</span>";
   }
 
   /* Moyenne glissante sur 21 jours, aux dates des sondages */
@@ -186,11 +186,11 @@
     var d = document.createElement("div");
     d.className = "inst-sheet"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Installer l’appli");
     d.innerHTML = '<div class="inst-box"><button class="inst-x" type="button" aria-label="Fermer">×</button>' +
-      '<img src="/apple-touch-icon.png" alt="" width="56" height="56"><h3>Simulateur 2027 sur votre écran d’accueil</h3>' +
+      '<img src="/apple-touch-icon.png?v=2" alt="" width="56" height="56"><h3>Simulateur 2027 sur votre écran d’accueil</h3>' +
       (inApp ? '<p class="inst-warn">Ouvrez d’abord cette page dans <b>Safari</b> : touchez <b>•••</b> en haut, puis « Ouvrir dans le navigateur ».</p>' : "") +
       '<ol><li><span class="inst-i">' + ICS + '</span><span>Touchez <b>Partager</b>. Sur les iPhone récents, il est dans le menu <b>≡</b> ou <b>•••</b>, à côté de l’adresse.</span></li>' +
       '<li><span class="inst-i">' + ICP + '</span><span>Choisissez <b>Sur l’écran d’accueil</b>. S’il n’apparaît pas, touchez <b>En voir plus</b> ou faites défiler.</span></li>' +
-      '<li><span class="inst-i"><img src="/img/favicon-32.png" alt="" width="22" height="22"></span><span>Touchez <b>Ajouter</b> : l’appli apparaît avec l’icône 27.</span></li></ol>' +
+      '<li><span class="inst-i"><img src="/img/favicon-32.png?v=2" alt="" width="22" height="22"></span><span>Touchez <b>Ajouter</b> : l’appli apparaît avec l’icône 27.</span></li></ol>' +
       '<button class="btn btn-primary inst-ok" type="button">J’ai compris</button></div>';
     document.body.appendChild(d);
     var close = function () { d.remove(); };
@@ -206,7 +206,7 @@
   function showBar() {
     if (standalone || lsGet("p27-inst-off") || document.querySelector(".inst-bar") || document.querySelector(".cosmos")) return;
     var b = document.createElement("div"); b.className = "inst-bar";
-    b.innerHTML = '<img src="/apple-touch-icon.png" alt="" width="40" height="40"><span><b>Simulateur 2027 en appli</b><small>Sur votre écran d’accueil, gratuit</small></span>' +
+    b.innerHTML = '<img src="/apple-touch-icon.png?v=2" alt="" width="40" height="40"><span><b>Simulateur 2027 en appli</b><small>Sur votre écran d’accueil, gratuit</small></span>' +
       '<button class="inst-go" type="button">Installer</button><button class="inst-x" type="button" aria-label="Fermer">×</button>';
     document.body.appendChild(b);
     b.querySelector(".inst-go").onclick = doInstall;
@@ -229,6 +229,19 @@
     clear: function (k) { try { localStorage.removeItem("p27-hist-" + k); } catch (e) {} },
     when: function (t) { var d = new Date(t); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
   };
+
+  // Un clic sur un portrait ouvre la page de la personne (nouvel onglet pendant un jeu, pour ne pas perdre la partie)
+  var PAGES = ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "tondelier", "villepin", "zemmour"];
+  function slugOf(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest ? e.target.closest("[data-cand], [data-pz]") : null;
+    if (!f || f.closest("a, button, .slot, [data-nolink]")) return;
+    var url = f.getAttribute("data-pz") ? "/penseurs/" + f.getAttribute("data-pz") :
+      (PAGES.indexOf(f.getAttribute("data-cand")) >= 0 && C[f.getAttribute("data-cand")] ? "/candidats/" + slugOf(C[f.getAttribute("data-cand")].name) : null);
+    if (!url) return;
+    e.preventDefault(); e.stopPropagation();
+    if (f.closest("#app")) window.open(url, "_blank", "noopener"); else location.href = url;
+  }, true);
 
   globalThis.P27U = {
     D: D, C: C, MAIN: MAIN, OTHERS: OTHERS, ORDER: ORDER, ALPHA: ALPHA, esc: esc, pct1: pct1, f1: f1, f0: f0,
