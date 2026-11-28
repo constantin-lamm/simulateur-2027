@@ -340,6 +340,13 @@
 
   /* ----------------------------------------------------------- Étapes */
   var host = $("#stepHost");
+  /* Grand écran : l’intitulé de l’étape à gauche, les choix à droite */
+  function wrapHead() {
+    var kids = [].slice.call(host.children), head = document.createElement("div"), body = document.createElement("div");
+    head.className = "step-head"; body.className = "step-body";
+    kids.forEach(function (k) { ((!body.firstChild && /(^| )step-(kicker|title|help)( |$)/.test(k.className)) || /(^| )(podium|total-bar|duel)( |$)/.test(k.className) ? head : body).appendChild(k); });
+    host.appendChild(head); host.appendChild(body);
+  }
   function renderStep() {
     var s = steps()[step];
     if (s === "primaire") renderPrimaire();
@@ -396,7 +403,7 @@
       }
       h += "</div>";
     }
-    host.innerHTML = h;
+    host.innerHTML = h; wrapHead();
     radios($("#optOn"));
     $$("#optOn .option").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -453,7 +460,7 @@
         '<button type="button" class="info-btn" data-info="' + id + '" aria-label="Fiche de ' + esc(C[id].name) + '">' + ICON.info + "</button></div>";
     });
     h += "</div>";
-    host.innerHTML = h;
+    host.innerHTML = h; wrapHead();
     $$("#grid .tile-hit").forEach(function (b) {
       b.addEventListener("click", function () {
         var tile = b.parentNode, id = tile.getAttribute("data-id");
@@ -482,7 +489,7 @@
       '<input type="range" id="turnout" min="50" max="90" step="0.5" value="' + v + '">' +
       '<div class="ticks"><span style="left:' + at(D.turnout2022) + '">2022 · 73,7 %</span><span style="left:' + at(84.8) + '">Record · 84,8 %</span></div>' +
       '<div class="scale-labels"><span>50 %</span><span>90 %</span></div></div>';
-    host.innerHTML = h;
+    host.innerHTML = h; wrapHead();
     var r = $("#turnout"); paint(r, 50, 90);
     r.addEventListener("input", function () {
       S.turnout = Number(r.value) / 100;
@@ -523,7 +530,7 @@
       '<button type="button" class="linklike" id="resetR1">Tout recommencer</button></div><p class="hint" id="tieNote" hidden></p>' +
       '<div class="transfer transfer-abst blank-card" id="blankWrap" hidden><div class="ctrl"><label for="b1"><span>Votes blancs et nuls au 1er tour <span class="muted">· 2022&nbsp;: 2,2&nbsp;%</span></span><output class="num" id="b1o"></output></label>' +
       '<input type="range" id="b1" min="0" max="10" step="0.1" value="' + S.b1 + '"><div class="ends"><span>0 %</span><span>10 %</span></div></div></div>';
-    host.innerHTML = h;
+    host.innerHTML = h; wrapHead();
     (function () {
       var r = $("#b1");
       function up() { S.b1 = Number(r.value); $("#b1o").textContent = pct1(S.b1) + " % des votants"; paint(r, 0, 10, "var(--ink-2)"); }
@@ -738,7 +745,7 @@
         '<button type="button" class="more-btn" id="moreBtn" aria-expanded="' + S.showSmall + '">' + ICON.chev + "<span>Électorats de moins de 3 % (" + small.length + ")</span></button>";
     }
     if (!others.length) h += '<p class="hint">' + ICON.info + "<span>Aucun autre électorat à répartir.</span></p>";
-    host.innerHTML = h;
+    host.innerHTML = h; wrapHead();
     bindTransfers(a, b);
     var mb = $("#moreBtn");
     if (mb) mb.addEventListener("click", function () { S.showSmall = !S.showSmall; $("#smallWrap").hidden = !S.showSmall; mb.setAttribute("aria-expanded", S.showSmall); });
@@ -770,7 +777,7 @@
       '<div class="transfer transfer-abst"><div class="ctrl"><label for="b2"><span>Votes blancs et nuls au second tour <span class="muted">· 2022&nbsp;: 8,6&nbsp;%</span></span><output class="num" id="b2o"></output></label>' +
       '<input type="range" id="b2" min="0" max="20" step="0.1" value="' + S.b2 + '"><div class="ends"><span>0 %</span><span>20 %</span></div></div>' +
       '<p class="turnout2">Participation au second tour&nbsp;: <b class="num" id="t2o"></b> <span class="muted">(1er tour&nbsp;: ' + pct1(S.turnout * 100) + " %)</span></p></div>";
-    host.innerHTML = h;
+    host.innerHTML = h; wrapHead();
     function t2() { $("#t2o").textContent = pct1(secondRound().turnout2 * 100) + " %"; }
     bindTransfers(a, b, t2);
     var r = $("#b2");

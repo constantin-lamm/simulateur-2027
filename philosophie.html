@@ -17,7 +17,7 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=35">
   <style>
     .ph-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); box-sizing: border-box; }
     .ph-intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.025em; margin: 18px 0 16px; }
@@ -303,11 +303,13 @@
     }
     /* Grand écran : toute la largeur (28/11) */
     @media (min-width: 1000px) {
-      .ph-wrap { max-width: 1120px; padding: 32px 24px 56px; }
-      .ph-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
-      .ph-intro > * { grid-column: 1; }
-      .ph-intro > .parts { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
-      .ph-intro .mosaic { grid-template-columns: repeat(8, 1fr); }
+      .ph-wrap { max-width: 1120px; padding: 32px 24px 40px; min-height: 0; }
+      .ph-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: stretch; }
+      .ph-intro > * { grid-column: 1 / -1; }
+      .ph-intro > .ph-intro-l { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; }
+      .ph-intro-l .mosaic { grid-template-columns: repeat(8, 1fr); margin: auto 0 0; padding-top: 24px; }
+      .ph-intro > .parts { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 12px; }
+      .ph-intro > .parts .part { flex: 1; }
       .ph-card:not(.ph-res) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; min-height: min(580px, calc(100svh - 200px)); }
       .ph-card:not(.ph-res) .ph-head { padding: 26px 34px 34px; }
       .ph-card:not(.ph-res) .ph-body { padding: 30px 34px 44px; }
@@ -382,11 +384,11 @@
   /* ------------------------------------------------------------ Accueil */
   function intro() {
     var keys = []; Q.forEach(function (q) { if (PH[q.who].img && keys.indexOf(q.who) === -1) keys.push(q.who); });
-    var h = '<section class="ph-intro"><span class="eyebrow"><span class="dot"></span>Le jeu · philosophie, économie, histoire</span>' +
+    var h = '<section class="ph-intro"><div class="ph-intro-l"><span class="eyebrow"><span class="dot"></span>Le jeu · philosophie, économie, histoire</span>' +
       "<h1>Quel penseur <em>êtes-vous</em>&nbsp;?</h1>" +
       '<p class="lede">Les vrais débats de 2027 et les grandes décisions de l’histoire. Répondez, affrontez l’objection la plus forte à votre réponse, découvrez quel penseur pense comme vous et où vous vous situez face aux candidats.</p>' +
       '<div class="mosaic">' + keys.map(function (k, i) { return '<span style="--c:' + PH[k].color + ";--i:" + i + '" title="' + esc(PH[k].name) + '"><img src="img/philo/' + k + '.jpg?v=3" alt="' + esc(PH[k].name) + '"></span>'; }).join("") + "</div>" +
-      '<div class="parts">';
+      '</div><div class="parts">';
     ORDER.forEach(function (pt) {
       var n = partQs(pt).length, d = partDone(pt);
       h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
