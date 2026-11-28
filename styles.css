@@ -1338,3 +1338,7 @@ button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inhe
   .doc .pz-grid.big { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .doc table { font-size: 15px; }
 }
+
+/* Gros bouton rouge « Jouer au jeu des penseurs » (pages Penseurs) */
+.btn-jeu { background: var(--red); color: #fff; border-color: transparent; font-size: 16px; padding: 0 26px; box-shadow: 0 6px 18px -8px rgba(122, 30, 46, .6); text-decoration: none; }
+.btn-jeu:hover { filter: brightness(1.08); color: #fff; }
