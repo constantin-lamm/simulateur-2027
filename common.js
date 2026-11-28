@@ -172,17 +172,52 @@
     sync();
   }
 
-  /* Application installable : service worker (en ligne seulement) et bouton « Installer l'appli » quand le navigateur le propose */
+  /* Application installable : service worker (en ligne seulement), bandeau « Installer l'appli » (Android : installation directe ; iPhone : guide pas à pas) */
   if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
-  var installEvt = null;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); installEvt = e;
-    document.querySelectorAll("[data-install]").forEach(function (b) {
-      b.hidden = false;
-      b.onclick = function () { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; document.querySelectorAll("[data-install]").forEach(function (x) { x.hidden = true; }); }); };
-    });
-  });
-  window.addEventListener("appinstalled", function () { document.querySelectorAll("[data-install]").forEach(function (x) { x.hidden = true; }); });
+  var installEvt = null, UA = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|LinkedInApp|Twitter|Line\//.test(UA);
+  var standalone = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var ICS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  var ICP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  function iosGuide() {
+    var d = document.createElement("div");
+    d.className = "inst-sheet"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Installer l’appli");
+    d.innerHTML = '<div class="inst-box"><button class="inst-x" type="button" aria-label="Fermer">×</button>' +
+      '<img src="/apple-touch-icon.png" alt="" width="56" height="56"><h3>Pronostic 2027 sur votre écran d’accueil</h3>' +
+      (inApp ? '<p class="inst-warn">Ouvrez d’abord cette page dans <b>Safari</b> : touchez <b>•••</b> en haut, puis « Ouvrir dans le navigateur ».</p>' : "") +
+      '<ol><li><span class="inst-i">' + ICS + '</span><span>Touchez <b>Partager</b>. Sur les iPhone récents, il est dans le menu <b>≡</b> ou <b>•••</b>, à côté de l’adresse.</span></li>' +
+      '<li><span class="inst-i">' + ICP + '</span><span>Choisissez <b>Sur l’écran d’accueil</b>. S’il n’apparaît pas, touchez <b>En voir plus</b> ou faites défiler.</span></li>' +
+      '<li><span class="inst-i"><img src="/img/favicon-32.png" alt="" width="22" height="22"></span><span>Touchez <b>Ajouter</b> : l’appli apparaît avec l’icône 27.</span></li></ol>' +
+      '<button class="btn btn-primary inst-ok" type="button">J’ai compris</button></div>';
+    document.body.appendChild(d);
+    var close = function () { d.remove(); };
+    d.querySelector(".inst-x").onclick = close; d.querySelector(".inst-ok").onclick = close;
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+  }
+  function doInstall() {
+    if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; hideAll(); }); }
+    else if (isIOS) iosGuide();
+  }
+  function hideAll() { document.querySelectorAll("[data-install], .inst-bar").forEach(function (x) { if (x.classList.contains("inst-bar")) x.remove(); else x.hidden = true; }); }
+  function showButtons() { document.querySelectorAll("[data-install]").forEach(function (b) { b.hidden = false; b.onclick = doInstall; }); }
+  function showBar() {
+    if (standalone || lsGet("p27-inst-off") || document.querySelector(".inst-bar") || document.querySelector(".cosmos")) return;
+    var b = document.createElement("div"); b.className = "inst-bar";
+    b.innerHTML = '<img src="/apple-touch-icon.png" alt="" width="40" height="40"><span><b>Pronostic 2027 en appli</b><small>Sur votre écran d’accueil, gratuit</small></span>' +
+      '<button class="inst-go" type="button">Installer</button><button class="inst-x" type="button" aria-label="Fermer">×</button>';
+    document.body.appendChild(b);
+    b.querySelector(".inst-go").onclick = doInstall;
+    b.querySelector(".inst-x").onclick = function () { lsSet("p27-inst-off", "1"); b.remove(); };
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; showButtons(); setTimeout(showBar, 4000); });
+  window.addEventListener("appinstalled", hideAll);
+  if (isIOS && !standalone) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showButtons); else showButtons();
+    setTimeout(showBar, 4000);
+  }
 
   globalThis.P27U = {
     D: D, C: C, MAIN: MAIN, OTHERS: OTHERS, ORDER: ORDER, ALPHA: ALPHA, esc: esc, pct1: pct1, f1: f1, f0: f0,

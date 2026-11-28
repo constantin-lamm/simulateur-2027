@@ -1240,3 +1240,23 @@ html, body { overflow-x: clip; }
 /* Bouton « Installer l'appli » (affiché seulement quand le navigateur le propose) */
 .install-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .install-btn[hidden] { display: none; }
+
+/* Bandeau et guide d'installation de l'appli */
+.inst-bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; padding: 10px 10px 10px 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 16px 40px -12px rgba(22,21,15,.35); animation: rise .45s var(--ease) both; }
+.inst-bar img { border-radius: 10px; flex: none; }
+.inst-bar span { flex: 1; display: grid; line-height: 1.25; }
+.inst-bar b { font-size: 15px; } .inst-bar small { color: var(--muted); font-size: 13px; }
+.inst-go { border: 0; border-radius: 99px; padding: 9px 16px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.inst-bar .inst-x, .inst-box .inst-x { border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; padding: 4px 6px; cursor: pointer; }
+.inst-sheet { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(22,21,15,.45); }
+.inst-box { position: relative; width: min(560px, 100%); max-height: 90vh; overflow: auto; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--card); color: var(--ink); animation: rise .35s var(--ease) both; }
+.inst-box .inst-x { position: absolute; top: 10px; right: 12px; }
+.inst-box > img { border-radius: 12px; }
+.inst-box h3 { margin: 10px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
+.inst-box ol { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 12px; }
+.inst-box li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; font-size: 15.5px; line-height: 1.45; }
+.inst-i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--paper-2); color: #0a7aff; }
+.inst-i svg { width: 22px; height: 22px; }
+.inst-warn { margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--paper-2); font-size: 14.5px; }
+.inst-ok { width: 100%; }
+@media (min-width: 900px) { .inst-sheet { align-items: center; } .inst-box { border-radius: 22px; } }
