@@ -1343,25 +1343,10 @@ button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inhe
 .btn-jeu { background: var(--red); color: #fff; border-color: transparent; font-size: 16px; padding: 0 26px; box-shadow: 0 6px 18px -8px rgba(122, 30, 46, .6); text-decoration: none; }
 .btn-jeu:hover { filter: brightness(1.08); color: #fff; }
 
-/* Simulateur sur grand écran (28/11) : intitulé à gauche, choix à droite */
+/* Simulateur et résultat sur grand écran (28/11) : une seule colonne centrée, un peu plus large */
 @media (min-width: 1000px) {
-  .flow { max-width: 1120px; padding: 8px 24px 140px; }
-  #stepHost { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: start; }
-  #stepHost .step-head { position: sticky; top: 110px; padding-top: 6px; }
-  #stepHost .step-body { min-width: 0; padding-top: 12px; }
-  .dock-inner { max-width: 1072px; justify-content: flex-end; }
-  .dock .btn { flex: 0 1 calc((100% - 56px) * 7 / 12); }
-}
-@media (min-width: 1000px) {
-  #stepHost .step-head .podium { margin-top: 22px; }
-  #stepHost .step-body .cand-grid { grid-template-columns: repeat(4, 1fr); }
-}
-@media (min-width: 1000px) { #stepHost .step-head .duel { margin-top: 22px; } }
-/* Résultat du simulateur sur grand écran : les détails sur deux colonnes */
-@media (min-width: 1000px) {
-  .result { max-width: 1120px; padding: 18px 24px 60px; }
-  .result .reveal-hero { max-width: 760px; margin-left: auto; margin-right: auto; }
-  .result .details { column-count: 2; column-gap: 40px; }
-  .result .details > .block { break-inside: avoid; margin: 0 0 22px; }
-  .result .details > .crowd, .result .details > small { column-span: all; }
+  .flow { max-width: 860px; }
+  .dock-inner { max-width: 828px; }
+  .flow .cand-grid { grid-template-columns: repeat(4, 1fr); }
+  .result { max-width: 900px; }
 }
