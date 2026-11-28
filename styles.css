@@ -987,9 +987,8 @@ footer.site { border-top: 2px solid var(--red); }
 .chart-title b { font-weight: 700; }
 
 /* Reports : étiquettes toujours visibles */
-.split { position: relative; overflow: visible; }
-.split i:first-child { border-radius: 8px 0 0 8px; }
-.split i:nth-child(3) { border-radius: 0 8px 8px 0; }
+.split { position: relative; overflow: visible; border-radius: 8px; clip-path: inset(0 round 8px); }
+.split i { border-radius: 0; }
 .split .sl { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; pointer-events: none; }
 .split .sl[data-l="a"] { left: 8px; }
 .split .sl[data-l="b"] { right: 8px; }
