@@ -17,7 +17,7 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
   <style>
     .ph-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); box-sizing: border-box; }
     .ph-intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.025em; margin: 18px 0 16px; }
@@ -95,7 +95,8 @@
     .calc tr:last-child td { border-bottom: 0; color: var(--c); font-size: 16px; }
 
     /* Résultat */
-    .ph-res .ph-head { text-align: center; padding: 26px 20px 30px; }
+    .ph-res { box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--c) 22%, transparent), 0 24px 60px -30px color-mix(in srgb, var(--c) 70%, transparent); }
+    .ph-res .ph-head { text-align: center; padding: 26px 20px 30px; background: radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 70%, #000) 100%); }
     .ph-res .ph-face { width: 140px; height: 140px; margin: 10px auto 14px; }
     .ph-res .ph-face .mono { font-size: 48px; }
     .ph-res .ph-title { margin: 0 0 6px; }
@@ -134,9 +135,12 @@
     .ph-rrow .tr i { display: block; height: 100%; width: 0; border-radius: 10px; transition: width 1s var(--ease); }
     .ph-rrow .num { text-align: right; font-weight: 600; }
     .ph-rrow.first { font-weight: 600; }
-    .ph-rtop { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; margin-bottom: 12px; border-radius: 16px; background: color-mix(in oklab, var(--mc) 12%, var(--paper)); border: 1px solid color-mix(in oklab, var(--mc) 30%, var(--line)); }
-    .ph-rtop b { display: block; font-size: 18px; }
-    .ph-rtop small { color: var(--muted); font-size: 13px; }
+    .ph-rtop { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; margin-bottom: 14px; border-radius: 16px; color: #fff; background: linear-gradient(120deg, color-mix(in srgb, var(--mc) 82%, #000), color-mix(in srgb, var(--mc) 58%, #000)); box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--mc) 30%, transparent), 0 16px 34px -20px var(--mc); }
+    .ph-rtop .face { width: 64px; height: 64px; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 10px 24px -8px rgba(0,0,0,.45); }
+    .ph-rtop .face .ini { color: #fff; }
+    .ph-rtop .k { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+    .ph-rtop b { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 2px 0; }
+    .ph-rtop small { color: rgba(255,255,255,.85); font-size: 13px; }
     .ph-rtop .pct { font-family: var(--serif); font-size: 34px; }
     .ph-rfar { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
     .ph-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -149,7 +153,12 @@
     .ph-rrow[data-c] { cursor: pointer; border-radius: 10px; padding: 2px 4px; margin: 0 -4px; }
     .ph-rrow[data-c]:hover, .ph-rrow.sel { background: var(--paper-2); }
     .cmp { margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
-    .cmp summary { cursor: pointer; padding: 12px 14px; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cmp summary { cursor: pointer; padding: 12px 14px; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; list-style: none; }
+    .cmp summary::-webkit-details-marker { display: none; }
+    .cmp summary .cmp-chev { margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform .25s var(--spring); }
+    .cmp[open] summary .cmp-chev { transform: rotate(-135deg) translate(-2px, -2px); }
+    .cmp-close { display: block; width: 100%; padding: 12px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 0 0 14px 14px; }
+    .cmp-close:hover { color: var(--ink); background: var(--paper-2); }
     .cmp summary .face { width: 24px; height: 24px; }
     .cmp table { width: 100%; border-collapse: collapse; font-size: 14px; }
     .cmp td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
@@ -321,11 +330,13 @@
       .ph-card:not(.ph-res) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; min-height: min(580px, calc(100svh - 200px)); }
       .ph-card:not(.ph-res) .ph-head { padding: 26px 34px 34px; }
       .ph-card:not(.ph-res) .ph-body { padding: 30px 34px 44px; }
-      .ph-res { max-width: 940px; margin: 0 auto; }
+      .ph-res, .ph-details { max-width: 940px; margin-left: auto; margin-right: auto; }
     }
       /* Mode sombre : couleurs des en-têtes adoucies (29/11) */
     [data-theme="dark"] .ph-head, [data-theme="dark"] .ph-sub { filter: saturate(.85) brightness(.92); }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ph-head, :root:not([data-theme="light"]) .ph-sub { filter: saturate(.85) brightness(.92); } }
+    [data-theme="dark"] .ph-res .ph-head, [data-theme="dark"] .ph-res .ph-sub { filter: none; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ph-head, :root:not([data-theme="light"]) .ph-sub { filter: saturate(.85) brightness(.92); } :root:not([data-theme="light"]) .ph-res .ph-head, :root:not([data-theme="light"]) .ph-res .ph-sub { filter: none; } }
+      @media (max-width: 520px) { .ph-rtop { grid-template-columns: auto 1fr; padding: 16px; } .ph-rtop .pct { grid-column: 2; font-size: 30px; line-height: 1; margin-top: -4px; } .ph-rtop b { font-size: 22px; } }
   </style>
   <link rel="canonical" href="https://simulateur2027.fr/philosophie">
   <meta property="og:type" content="website">
@@ -360,7 +371,7 @@
 </footer>
 <script src="data.js?v=23"></script>
 <script src="common.js?v=26"></script>
-<script src="philo-data.js?v=6"></script>
+<script src="philo-data.js?v=7"></script>
 <script src="eco-data.js?v=4"></script>
 <script>
 (function () {
@@ -565,16 +576,24 @@
   function qAxes(q) { var ax = {}; q.answers.forEach(function (a) { Object.keys(a.ax || {}).forEach(function (x) { ax[x] = 1; }); }); return Object.keys(ax); }
   function vec(q, i) { return qAxes(q).map(function (x) { var v = (q.answers[i].ax || {})[x]; return v == null ? 0 : v; }); }
   function dist(a, b) { var d = 0; for (var k = 0; k < a.length; k++) d += Math.pow(a[k] - b[k], 2); return Math.sqrt(d); }
+  /* Position déclarée : sur certaines questions (q.decl, sourcé dans philo-data.js), la réponse publique d'un candidat
+     remplace le calcul par ses axes ; ses autres choix se classent alors par proximité avec cette réponse. */
+  function cidOf(c) { for (var k in P.cands) if (P.cands[k] === c) return k; return null; }
+  function candVec(q, c) {
+    var id = q.decl ? cidOf(c) : null;
+    if (id && q.decl[id] != null) return vec(q, q.decl[id]);
+    return qAxes(q).map(function (x) { return c[x] == null ? 0 : c[x]; });
+  }
   function candPick(q, c) {
     var xs = qAxes(q); if (!xs.length) return null;
-    var cv = xs.map(function (x) { return c[x] == null ? 0 : c[x]; }), best = null, bd = 1e9;
+    var cv = candVec(q, c), best = null, bd = 1e9;
     q.answers.forEach(function (a, i) { var d = dist(vec(q, i), cv); if (d < bd - 1e-9) { bd = d; best = i; } });
     return best;
   }
   /* Pour un candidat : ses réponses classées de la préférée à la plus contraire, et une note de 1 à 0 pour chacune */
   function candRank(q, c) {
     var xs = qAxes(q); if (!xs.length) return null;
-    var cv = xs.map(function (x) { return c[x] == null ? 0 : c[x]; });
+    var cv = candVec(q, c);
     var ds = q.answers.map(function (a, i) { return dist(vec(q, i), cv); });
     var order = ds.map(function (d, i) { return i; }).sort(function (a, b) { return ds[a] - ds[b]; });
     var best = order[0], spread = ds[order[order.length - 1]] - ds[best];
@@ -599,7 +618,7 @@
       if (C[id] && C[id].feminine && cls === "opp") lab = "Elle pense le contraire";
       rows.push('<tr class="' + cls + '"><td><b>' + esc(q.title) + "</b><small>Vous : " + esc(short(q.answers[u].t, 90)) + (rank === 1 ? "" : "<br>" + esc(sname(id)) + " : " + esc(short(q.answers[r.best].t, 90))) + '</small></td><td><span class="tagc">' + lab + "</span></td></tr>");
     });
-    return '<details class="cmp"><summary>' + U.face(id, "xs") + " Comparer avec <b>" + esc(C[id].name) + "</b> · " + same + " mêmes réponses, " + near + " proches, " + opp + ' opposées</summary><table>' + rows.join("") + "</table></details>";
+    return '<details class="cmp"><summary>' + U.face(id, "xs") + " Comparer avec <b>" + esc(C[id].name) + "</b> · " + same + " mêmes réponses, " + near + " proches, " + opp + ' opposées<span class="cmp-chev" aria-hidden="true"></span></summary><table>' + rows.join("") + '</table><button class="cmp-close" type="button">Refermer la comparaison</button></details>';
   }
   function strength(v) { var a = Math.abs(v); return a >= 0.6 ? 3 : a >= 0.3 ? 2 : 1; }
   function word(x, v) {
@@ -646,48 +665,56 @@
     var h = '<article class="ph-card ph-res' + (anim ? " anim" : "") + '" style="--c:' + p.color + '"><div class="ph-head">' + (anim ? burst() : "") +
       '<div class="ph-top"><span>Votre résultat</span></div>' + face(k) +
       '<h2 class="ph-title">Vous êtes ' + esc(p.name) + '</h2><p class="tag">' + esc(p.tag) + "</p>" +
-      (also.length ? '<p class="also">avec une touche ' + esc(also.map(function (n) { return /^le /i.test(n) ? "du " + n.slice(3) : /^les /i.test(n) ? "des " + n.slice(4) : /^la /i.test(n) ? "de " + n : "de " + n; }).join(" et ")) + "</p>" : "") + (PZ[k] ? '<p class="also"><a class="pz-link" href="/penseurs/' + PZ[k] + '">Découvrir la pensée de ' + esc(p.name) + " →</a></p>" : "") + "</div>";
+      (also.length ? '<p class="also">avec une touche ' + esc(also.map(function (n) { return /^le /i.test(n) ? "du " + n.slice(3) : /^les /i.test(n) ? "des " + n.slice(4) : /^[aeiouéèêâî]/i.test(n) ? "d’" + n : "de " + n; }).join(" et ")) + "</p>" : "") + (PZ[k] ? '<p class="also"><a class="pz-link" href="/penseurs/' + PZ[k] + '">Découvrir la pensée ' + esc(/^le /i.test(p.name) ? "du " + p.name.slice(3) : /^les /i.test(p.name) ? "des " + p.name.slice(4) : /^[aeiouéèêâî]/i.test(p.name) ? "d’" + p.name : "de " + p.name) + " →</a></p>" : "") + "</div>";
     if (mainPart === "philo" && s.eco.length) {
       var e = PH[s.eco[0]];
       h += '<div class="ph-sub" style="--c2:' + e.color + '">' + face(s.eco[0]) + "<div><small>Votre économiste</small><b>" + pzLink(s.eco[0], esc(e.name)) + "</b><span>" + esc(e.tag) + "</span></div></div>";
     }
-    h += '<div class="ph-body">';
+    h += '</article><div class="details ph-details">';
 
     var strong = AXES.filter(function (x) { return s.me[x] != null && Math.abs(s.me[x]) >= 0.3; }).sort(function (a, b) { return Math.abs(s.me[b]) - Math.abs(s.me[a]); });
-    if (strong.length) h += '<div class="ph-sec"><h3>Vos lignes de force</h3><div class="forces">' + strong.map(function (x) {
+    if (strong.length) h += '<section class="block reveal ph-sec"><h3>Vos lignes de force</h3><div class="forces">' + strong.map(function (x) {
       var v = s.me[x]; return '<span class="force" style="--k:' + strong.indexOf(x) + '">' + esc(v < 0 ? P.axes[x][0] : P.axes[x][1]) + "<i>" + "●●●".slice(0, strength(v)) + "</i></span>";
-    }).join("") + "</div></div>";
+    }).join("") + "</div></section>";
 
     var c0 = s.cands[0], cl = s.cands[s.cands.length - 1];
-    if (!c0 || !c0.nq) h += '<div class="ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Les questions d’histoire ne servent pas à vous comparer aux candidats : jouez aussi la philosophie ou l’économie pour voir de qui vous êtes le plus proche.</p></div>';
-    else h += '<div class="ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Pour chaque question, on regarde ce que répondrait chaque candidat d’après ses positions, et on le compare à votre réponse.</p>' +
-      '<div class="ph-rtop" style="--mc:' + U.col(c0.id) + '">' + U.face(c0.id, "lg", true) + "<div><small>Le plus proche de vous</small><b>" + esc(C[c0.id].name) + "</b><small>Même réponse à " + c0.same + " questions sur " + c0.nq + '</small></div><span class="pct num" data-count="' + c0.pct + '">' + c0.pct + " %</span></div>" +
+    if (!c0 || !c0.nq) h += '<section class="block reveal ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Les questions d’histoire ne servent pas à vous comparer aux candidats : jouez aussi la philosophie ou l’économie pour voir de qui vous êtes le plus proche.</p></section>';
+    else h += '<section class="block reveal ph-sec"><h3>Les candidats et vous</h3><p class="ph-hint">Pour chaque question, on regarde ce que répondrait chaque candidat d’après ses positions, et on le compare à votre réponse.</p>' +
+      '<div class="ph-rtop" style="--mc:' + C[c0.id].color + '">' + U.face(c0.id, "lg") + "<div><span class=\"k\">Le plus proche de vous</span><b>" + esc(C[c0.id].name) + "</b><small>Même réponse à " + c0.same + " questions sur " + c0.nq + '</small></div><span class="pct num" data-count="' + c0.pct + '">' + c0.pct + " %</span></div>" +
       '<div class="ph-rank">' + s.cands.map(function (c, i) {
         return '<div class="ph-rrow' + (i === 0 ? " first sel" : "") + '" role="button" tabindex="0" data-c="' + c.id + '" style="--k:' + i + '">' + U.face(c.id, "xs") + "<span>" + esc(sname(c.id)) + '</span><span class="tr"><i data-w="' + c.pct + '" style="background:' + U.col(c.id) + ";transition-delay:" + (0.25 + i * 0.05).toFixed(2) + 's"></i></span><span class="num">' + c.pct + " %</span></div>";
-      }).join("") + '</div><p class="ph-rfar">Le plus éloigné : <b>' + esc(C[cl.id].name) + "</b>, " + cl.pct + ' %.</p><p class="ph-hint" style="margin-top:14px">Touchez un candidat pour comparer vos réponses, question par question.</p><div id="cmp">' + compare(c0.id) + "</div></div>";
+      }).join("") + '</div><p class="ph-rfar">Le plus éloigné : <b>' + esc(C[cl.id].name) + "</b>, " + cl.pct + ' %.</p><p class="ph-hint" style="margin-top:14px">Touchez un candidat pour comparer vos réponses, question par question.</p><div id="cmp">' + compare(c0.id) + "</div></section>";
 
-    h += '<div class="ph-sec"><h3>Votre place sur chaque axe</h3><p class="ph-hint">Les visages : où se situent les candidats. Le triangle : vous.</p>' + AXES.map(function (x) { return spectrum(x, s); }).join("") + "</div>";
+    h += '<section class="block reveal ph-sec"><h3>Votre place sur chaque axe</h3><p class="ph-hint">Les visages : où se situent les candidats. Le triangle : vous.</p>' + AXES.map(function (x) { return spectrum(x, s); }).join("") + "</section>";
 
-    h += '<div class="ph-sec"><h3>Vos penseurs</h3><div class="ph-list">' + s.all.slice(0, 10).map(function (x) {
+    h += '<section class="block reveal ph-sec"><h3>Vos penseurs</h3><div class="ph-list">' + s.all.slice(0, 10).map(function (x) {
       return (PZ[x] ? '<a href="/penseurs/' + PZ[x] + '"' : "<span") + ' class="ph-chip" style="--k:' + s.all.indexOf(x) + ";--vc:" + PH[x].color + '">' + face(x) + esc(PH[x].name) + ' <small>×' + Math.round(s.allCount[x]) + "</small>" + (PZ[x] ? "</a>" : "</span>");
-    }).join("") + "</div></div>";
+    }).join("") + "</div></section>";
 
     var other = ORDER.filter(function (pt) { return !partDone(pt); })[0] || null;
     var NEXT = { philo: ["la philosophie", "la sécurité, l’Europe, l’immigration, la fin de vie"], eco: ["l’économie", "la croissance, la dette, les impôts, les retraites"], histo: ["l’histoire", "les grandes décisions, de 1981 à 2015"] };
-    if (other) h += '<button class="part more" type="button" id="more" style="--c:' + PARTS[other].color + '"><span class="k">' + PARTS[other].k + " · " + partQs(other).length + " questions · " + MIN[other] + ' min</span><b>Continuer avec ' + NEXT[other][0] + "</b><small>Pour un résultat plus précis, sur " + NEXT[other][1] + '.</small><span class="go">→</span></button>';
+    if (other) h += '<button class="part more reveal" type="button" id="more" style="--c:' + PARTS[other].color + '"><span class="k">' + PARTS[other].k + " · " + partQs(other).length + " questions · " + MIN[other] + ' min</span><b>Continuer avec ' + NEXT[other][0] + "</b><small>Pour un résultat plus précis, sur " + NEXT[other][1] + '.</small><span class="go">→</span></button>';
 
-    h += '<p class="warn">Le placement des candidats sur ces sept axes est le même pour tous, établi d’après leurs programmes et leurs déclarations. Ce sont des idées, pas des mesures : le résultat est un jeu, pas une consigne de vote.</p>' +
-      '<div class="ph-btns"><button class="btn btn-primary" id="share" type="button">Partager mon résultat</button><button class="btn btn-ghost" id="again" type="button">Recommencer</button></div>' + bridge(s) + "</div></article>";
+    h += bridge(s) + '<div class="reveal"><p class="warn">Le placement des candidats sur ces sept axes est le même pour tous, établi d’après leurs programmes et leurs déclarations. Ce sont des idées, pas des mesures : le résultat est un jeu, pas une consigne de vote.</p>' +
+      '<div class="ph-btns"><button class="btn btn-primary" id="share" type="button">Partager mon résultat</button><button class="btn btn-ghost" id="again" type="button">Recommencer</button></div></div></div>';
     app.innerHTML = h;
     revealSections();
     app.querySelectorAll(".ph-rrow[data-c]").forEach(function (row) {
       var go = function () {
+        var box0 = document.getElementById("cmp"), d0 = box0.querySelector("details");
+        if (row.classList.contains("sel") && d0 && d0.open) { d0.open = false; return; }
         app.querySelectorAll(".ph-rrow.sel").forEach(function (r) { r.classList.remove("sel"); });
         row.classList.add("sel");
         var box = document.getElementById("cmp"); box.innerHTML = compare(row.getAttribute("data-c"));
         box.querySelector("details").open = true; box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
       row.onclick = go; row.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+    });
+    var cmpBox = document.getElementById("cmp");
+    if (cmpBox) cmpBox.addEventListener("click", function (e) {
+      if (!e.target.closest(".cmp-close")) return;
+      var d = cmpBox.querySelector("details"); d.open = false;
+      var r = d.getBoundingClientRect(); if (r.top < 70) window.scrollBy({ top: r.top - 90, behavior: reduced() ? "auto" : "smooth" });
     });
     var m = document.getElementById("more"); if (m) m.onclick = function () { S.queue = partQs(other).map(function (q) { return q.i; }); S.pos = 0; S.tb = null; save(); question(); top(); };
     document.getElementById("again").onclick = function () { intro(); top(); };
@@ -708,11 +735,13 @@
   function bridge(s) {
     var mine = null; try { mine = JSON.parse(localStorage.getItem("p27-mon-elu") || "null"); } catch (e) {}
     var top = s.cands.filter(function (c) { return c.id !== "durif"; })[0], line;
-    if (mine && C[mine.win] && top) line = mine.win === top.id ? "Dans votre pronostic, " + C[mine.win].name + " gagne. Et ce sont aussi ses idées qui ressemblent le plus aux vôtres." : "Dans votre pronostic, " + C[mine.win].name + " gagne. Mais vos idées ressemblent plus à celles de " + C[top.id].name + ". Refaites le match ?";
-    else line = "Premier tour, reports de voix, second tour : faites votre pronostic pour mai 2027.";
+    var il = top && C[top.id].feminine ? "elle" : "il";
+    if (mine && C[mine.win] && top) line = mine.win === top.id ? "Dans votre pronostic, " + C[mine.win].name + " gagne. Et ce sont aussi ses idées qui ressemblent le plus aux vôtres. Essayez d’autres scénarios&nbsp;: tient-" + il + " à tous les coups&nbsp;?" : "Dans votre pronostic, " + C[mine.win].name + " gagne. Mais vos idées ressemblent plus à celles de " + C[top.id].name + ". Dans quel scénario peut-" + il + " gagner&nbsp;?";
+    else if (top) line = "Vous savez maintenant de qui vos idées sont les plus proches. Voyez dans quel scénario " + C[top.id].name + " peut gagner&nbsp;: premier tour, reports de voix, second tour.";
+    else line = "Premier tour, reports de voix, second tour&nbsp;: faites votre pronostic pour mai 2027.";
     var ids = (top ? [top.id] : []).concat(s.cands.filter(function (c) { return c.id !== "durif" && (!top || c.id !== top.id); }).slice(0, 2).map(function (c) { return c.id; }));
-    return '<a class="bridge" href="/"><span class="gt-faces" aria-hidden="true">' + ids.map(function (id) { return C[id].photo ? '<img src="' + esc(C[id].photo.src) + "?v=" + (U.D.assetVersion || "1") + '" alt="">' : ""; }).join("") + "</span>" +
-      '<span><small>' + (mine ? "Votre pronostic" : "Et maintenant") + "</small><b>Qui sera élu en mai 2027&nbsp;?</b><span class=\"d\">" + esc(line) + '</span></span><span class="gt-go" aria-hidden="true">→</span></a>';
+    return '<a class="bridge big blue reveal" href="/"><span class="br-top"><span class="gt-faces" aria-hidden="true">' + ids.map(function (id) { return C[id].photo ? '<img src="' + esc(C[id].photo.src) + "?v=" + (U.D.assetVersion || "1") + '" alt="">' : ""; }).join("") + "</span>" +
+      '<span><small>' + (mine ? "Votre pronostic" : "Et maintenant") + "</small><b>Qui sera élu en mai 2027&nbsp;?</b></span></span><span class=\"d\">" + line + '</span><span class="br-go">' + (mine ? "Refaire mon pronostic" : "Faire mon pronostic") + ' <span aria-hidden="true">→</span></span></a>';
   }
   /* Carte à partager (image 1080 × 1350) */
   function makeCard(s, k, mainPart) {
@@ -901,9 +930,9 @@
 
   /* Révélation animée des sections du résultat quand elles arrivent à l'écran */
   function revealSections() {
-    var secs = app.querySelectorAll(".ph-sec");
+    var secs = app.querySelectorAll(".ph-details .reveal, .ph-sec");
     function show(sec) {
-      sec.classList.add("vis");
+      sec.classList.add("vis", "in");
       sec.querySelectorAll("[data-left]").forEach(function (d) { d.style.left = d.getAttribute("data-left"); });
       sec.querySelectorAll("[data-w]").forEach(function (d) { d.style.width = d.getAttribute("data-w") + "%"; });
       sec.querySelectorAll("[data-count]").forEach(function (d) {
@@ -914,7 +943,6 @@
     if (!("IntersectionObserver" in window) || reduced()) { secs.forEach(show); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     secs.forEach(function (s) { io.observe(s); });
-    setTimeout(function () { secs.forEach(function (s) { if (!s.classList.contains("vis")) { show(s); io.unobserve(s); } }); }, 5000);
   }
   function burst() {
     var cols = ["#ffffff", "#ffd36e", "#ffe9a8", "rgba(255,255,255,.7)"], h = '<div class="burst" aria-hidden="true">';

@@ -183,6 +183,8 @@ globalThis.PHILO = {
     { who: "kant", kind: "Dilemme", title: "La fin de vie",
       ctx: "En 2026, le Parlement a adopté une loi qui autorise l’aide à mourir pour certains malades incurables qui souffrent. La Belgique et les Pays-Bas l’autorisent depuis 2002.",
       ask: "Auriez-vous voté cette loi ?",
+      /* Positions déclarées (29/11) : elles remplacent le calcul par les axes. Lisnard (Le Point, janv. 2025 : « pas favorable »), Le Pen (contre le texte, 2025), Dupont-Aignan (« nouvel eugénisme », mai 2026) : non ; Roussel (pour, à titre d’exception, juin 2026) : oui. */
+      decl: { lisnard: 2, lepen: 2, dupontaignan: 2, roussel: 0 },
       answers: [
         { t: "Oui : chacun doit pouvoir choisir sa fin, avec des garde-fous stricts.", p: "mill", ax: { SOC: -0.8 }, o: "Des personnes âgées ou handicapées pourraient demander la mort pour ne plus être un poids." },
         { t: "Pas encore : d’abord des soins palliatifs partout, une vingtaine de départements n’ont aucune unité spécialisée.", p: "jonas", ax: { SOC: 0.3 }, o: "Les soins palliatifs ne soulagent pas toutes les souffrances." },

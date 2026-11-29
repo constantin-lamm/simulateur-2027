@@ -1190,6 +1190,18 @@ html, body { overflow-x: clip; }
 .bridge b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 2px 0; }
 .bridge span.d { font-size: 14px; color: var(--muted); }
 @media (max-width: 520px) { .bridge { grid-template-columns: 1fr auto; } .bridge .gt-faces { display: none; } }
+/* Grand pont entre les deux jeux (29/11) : phrase de transition et gros bouton de la couleur du jeu visé (rouge : penseurs, bleu : pronostic) */
+.bridge.big { --c: var(--red); display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 22px; border: 2px solid var(--c); background: color-mix(in oklab, var(--c) 6%, var(--card)); box-shadow: 0 2px 6px -2px color-mix(in oklab, var(--c) 20%, transparent), 0 16px 36px -22px var(--c); margin: 22px 0; }
+.bridge.big.blue { --c: var(--blue); }
+.bridge.big:hover { border-color: var(--c); }
+.bridge.big .br-top { display: flex; align-items: center; gap: 14px; }
+.bridge.big small { color: var(--c); }
+.bridge.big b { font-size: 25px; }
+.bridge.big span.d { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.bridge.big .br-go { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 22px; border-radius: 14px; background: var(--c); color: #fff; font-weight: 600; font-size: 17px; box-shadow: 0 1px 2px color-mix(in oklab, var(--c) 30%, transparent), 0 10px 22px -12px var(--c); transition: filter .2s ease, transform .1s ease-out; }
+.bridge.big:hover .br-go { filter: brightness(1.1); }
+.bridge.big:active .br-go { transform: scale(.98); }
+@media (max-width: 520px) { .bridge.big .gt-faces { display: flex; } .bridge.big .gt-faces img { width: 36px; height: 36px; } .bridge.big b { font-size: 21px; } }
 /* Pages penseurs */
 .pz-crumbs { font-size: 13px; color: var(--muted); margin: 4px 0 18px; }
 .pz-crumbs a { color: inherit; }
@@ -1357,10 +1369,10 @@ button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inhe
 
 /* Mode sombre : contraste des boutons colorés (fonds clairs en sombre) et couleurs adoucies (29/11) */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .duo-go, :root:not([data-theme="light"]) .btn-express, :root:not([data-theme="light"]) .btn-jeu, :root:not([data-theme="light"]) .p1 .step-block, :root:not([data-theme="light"]) .final-side .winner-tag { color: var(--accent-ink); }
+  :root:not([data-theme="light"]) .bridge.big .br-go, :root:not([data-theme="light"]) .duo-go, :root:not([data-theme="light"]) .btn-express, :root:not([data-theme="light"]) .btn-jeu, :root:not([data-theme="light"]) .p1 .step-block, :root:not([data-theme="light"]) .final-side .winner-tag { color: var(--accent-ink); }
   :root:not([data-theme="light"]) .fiche-hero { filter: saturate(.85) brightness(.92); }
 }
-[data-theme="dark"] .duo-go, [data-theme="dark"] .btn-express, [data-theme="dark"] .btn-jeu, [data-theme="dark"] .p1 .step-block, [data-theme="dark"] .final-side .winner-tag { color: var(--accent-ink); }
+[data-theme="dark"] .bridge.big .br-go, [data-theme="dark"] .duo-go, [data-theme="dark"] .btn-express, [data-theme="dark"] .btn-jeu, [data-theme="dark"] .p1 .step-block, [data-theme="dark"] .final-side .winner-tag { color: var(--accent-ink); }
 [data-theme="dark"] .fiche-hero { filter: saturate(.85) brightness(.92); }
 
 /* Pied de page collé en bas de l'écran quand la page est courte (29/11) */
