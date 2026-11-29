@@ -1361,3 +1361,7 @@ button [data-cand], a [data-cand], a [data-pz], .slot [data-cand] { cursor: inhe
 }
 [data-theme="dark"] .duo-go, [data-theme="dark"] .btn-express, [data-theme="dark"] .btn-jeu, [data-theme="dark"] .p1 .step-block, [data-theme="dark"] .final-side .winner-tag { color: var(--accent-ink); }
 [data-theme="dark"] .fiche-hero { filter: saturate(.85) brightness(.92); }
+
+/* Pied de page collé en bas de l'écran quand la page est courte (29/11) */
+body { display: flex; flex-direction: column; }
+body > main, body > article { flex: 1 0 auto; width: 100%; }

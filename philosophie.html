@@ -17,12 +17,13 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="styles.css?v=39">
   <style>
     .ph-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); box-sizing: border-box; }
     .ph-intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.025em; margin: 18px 0 16px; }
     .ph-intro h1 em { font-style: italic; color: var(--accent); }
     .ph-intro .lede { opacity: 1; animation: none; max-width: 42ch; }
+    .ph-intro .eyebrow { padding-left: 12px; }
     .mosaic { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin: 24px 0 26px; }
     .mosaic span { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--c); animation: pop .6s calc(var(--i) * 30ms) var(--spring) both; }
     .mosaic img, .ph-face img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
@@ -387,7 +388,7 @@
   /* ------------------------------------------------------------ Accueil */
   function intro() {
     var keys = []; Q.forEach(function (q) { if (PH[q.who].img && keys.indexOf(q.who) === -1) keys.push(q.who); });
-    var h = '<section class="ph-intro"><div class="ph-intro-l"><span class="eyebrow"><span class="dot"></span>Le jeu · philosophie, économie, histoire</span>' +
+    var h = '<section class="ph-intro"><div class="ph-intro-l"><span class="eyebrow">Le jeu · philosophie, économie, histoire</span>' +
       "<h1>Quel penseur <em>êtes-vous</em>&nbsp;?</h1>" +
       '<p class="lede">Les débats de 2027 et les grandes décisions de l’histoire. Répondez, affrontez l’objection la plus forte à votre réponse, découvrez quel penseur pense comme vous et où vous vous situez face aux candidats.</p>' +
       '<div class="mosaic">' + keys.map(function (k, i) { return '<span style="--c:' + PH[k].color + ";--i:" + i + '" title="' + esc(PH[k].name) + '"><img src="img/philo/' + k + '.jpg?v=3" alt="' + esc(PH[k].name) + '"></span>'; }).join("") + "</div>" +
