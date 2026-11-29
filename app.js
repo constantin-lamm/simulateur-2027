@@ -325,7 +325,7 @@
   function updateDock() {
     var s = steps()[step], btn = $("#nextBtn"), ok = validAt(s);
     btn.setAttribute("aria-disabled", ok ? "false" : "true");
-    var label = "Continuer";
+    var label = { primaire: "Choisir les candidats", candidats: "Régler la participation", participation: "Passer au premier tour", tour1: "Passer aux reports de voix", tour2: "Régler la mobilisation" }[s] || "Continuer";
     if (S.mode === "express") label = "Lancer la simulation";
     else if (s === "finalistes") label = "Voir le résultat";
     else if (s === "tour1" && !ok) { var n = pendingIds().length; label = "Encore " + n + " à régler"; }
