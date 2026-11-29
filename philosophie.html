@@ -485,7 +485,17 @@
       var card = app.querySelector(".ph-card"), go = function () { question(); top(); };
       if (card && !reduced()) { card.classList.add("leaving-r"); setTimeout(go, 230); } else go();
     };
+    preloadQ(q); preloadQ(Q[S.queue[S.pos + 1]]);
   }
+
+  /* Photos chargées à l'avance : les penseurs des réponses de la question en cours (affichés après le clic)
+     et ceux de la question suivante, pour qu'ils apparaissent sans attendre le réseau. */
+  var PRE = {};
+  function preload(k) {
+    if (!k || PRE[k] || !PH[k] || !PH[k].img) return;
+    var im = new Image(); im.decoding = "async"; im.src = "img/philo/" + k + ".jpg?v=3"; PRE[k] = im;
+  }
+  function preloadQ(q) { if (!q) return; preload(q.who); q.answers.forEach(function (a) { preload(a.p); }); }
 
   /* Sens de la transition entre questions : 1 = suivante (arrive par la droite), -1 = précédente (par la gauche) */
   var dir = 0;
