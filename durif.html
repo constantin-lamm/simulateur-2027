@@ -82,10 +82,9 @@
     .f3::after { content: ""; position: absolute; left: -30px; right: -30px; top: 50%; height: 26px; margin-top: -13px; border-radius: 50%; border: 3px solid rgba(255,211,110,.55); transform: rotate(-20deg); }
     .f4 { left: 8%; bottom: 8%; width: 28px; height: 28px; opacity: .75; background: radial-gradient(circle at 30% 30%, #ffe0e0, #ff6b6b 55%, #5a0a0a); animation-duration: 9s; }
     .f5 { left: 16%; top: 7%; width: 18px; height: 18px; opacity: .8; background: radial-gradient(circle at 35% 35%, #fff, #b8bccb 60%, #6b7080); animation-duration: 12s; }
-    .halo { cursor: pointer; z-index: 2; }
-    .halo.whirl img { animation: whirl .45s linear infinite; }
-    @media (hover: hover) { .halo:hover img { animation: whirl .45s linear infinite; } }
-    @keyframes whirl { to { transform: rotate(-360deg); } }
+    .halo { cursor: grab; z-index: 2; touch-action: none; -webkit-user-select: none; user-select: none; }
+    .halo:active { cursor: grabbing; }
+    .halo img { -webkit-user-drag: none; pointer-events: none; }
     @media (max-width: 600px) { .o3 { width: 370px; height: 370px; } .f1 { width: 120px; height: 120px; left: -70px; } .f3 { width: 80px; height: 80px; right: -44px; } }
     @media (min-width: 1000px) { main { max-width: 1120px; padding: 28px 24px 64px; } .stage { height: 480px; } .card p, .card ul { max-width: 100ch; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
@@ -146,6 +145,57 @@
   try { var c = globalThis.P27.candidates.filter(function (x) { return x.id === "durif"; })[0];
     if (c && c.photo && c.photo.page) document.getElementById("credit").innerHTML = 'Photo : ' + c.photo.credit + ' · ' + c.photo.license + ' · <a href="' + c.photo.page + '">Wikimedia Commons</a>.'; } catch (e) {}
 </script>
-<script>document.querySelector(".halo").addEventListener("click", function () { this.classList.toggle("whirl"); });</script>
+<script>
+/* Tête de Durif : elle prend de la vitesse au survol, se lance au doigt (elle suit le doigt, garde son élan),
+   puis ralentit et revient droite, avec un petit rebond (ressort, amortissement 0,75). */
+(function () {
+  var halo = document.querySelector(".halo"), img = halo && halo.querySelector("img");
+  if (!img || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var ang = 0, vel = 0, target = null, hover = false, drag = null, last = 0, raf = 0;
+  var RESP = 1.1, DAMP = 0.75, K = Math.pow(2 * Math.PI / RESP, 2), C = 4 * Math.PI * DAMP / RESP;
+  function pointerAngle(e) { var r = halo.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; }
+  function frame(t) {
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
+    if (!drag) {
+      if (hover) { vel += (720 - vel) * (1 - Math.exp(-dt / 0.3)); target = null; }
+      else {
+        if (target === null) target = Math.round((ang + vel * 0.9) / 360) * 360;
+        vel += (-K * (ang - target) - C * vel) * dt;
+      }
+      ang += vel * dt;
+    }
+    img.style.transform = "rotate(" + ang + "deg)";
+    if (!drag && !hover && target !== null && Math.abs(vel) < 3 && Math.abs(ang - target) < 0.5) {
+      ang = 0; vel = 0; target = null; img.style.transform = ""; raf = 0; last = 0; return;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function run() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  halo.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = true; run(); } });
+  halo.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = false; target = null; run(); } });
+  halo.addEventListener("pointerdown", function (e) {
+    halo.setPointerCapture(e.pointerId);
+    var a = pointerAngle(e);
+    drag = { a: a, t0: e.timeStamp, moved: 0, hist: [{ ang: ang, t: e.timeStamp }] };
+    vel = 0; run();
+  });
+  halo.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var a = pointerAngle(e), d = a - drag.a;
+    if (d > 180) d -= 360; else if (d < -180) d += 360;
+    drag.a = a; drag.moved += Math.abs(d); ang += d;
+    drag.hist.push({ ang: ang, t: e.timeStamp }); if (drag.hist.length > 8) drag.hist.shift();
+  });
+  function up(e) {
+    if (!drag) return;
+    var h = drag.hist, b = h[h.length - 1], recent = h.filter(function (p) { return p.t >= b.t - 100; }), a = recent[0];
+    vel = b.t > a.t ? (b.ang - a.ang) / (b.t - a.t) * 1000 : 0;
+    if (drag.moved < 6 && e.timeStamp - drag.t0 < 350) vel += 1080;   // simple toucher : une pichenette
+    drag = null; target = null; run();
+  }
+  halo.addEventListener("pointerup", up);
+  halo.addEventListener("pointercancel", up);
+})();
+</script>
 </body>
 </html>

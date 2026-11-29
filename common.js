@@ -141,12 +141,66 @@
       sheet.className = "sheet";
       sheet.innerHTML = '<button class="sheet-close" type="button" aria-label="Fermer">×</button><div class="sheet-body"></div>';
       document.body.appendChild(sheet);
-      sheet.querySelector(".sheet-close").addEventListener("click", function () { sheet.close(); });
-      sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
+      sheet.querySelector(".sheet-close").addEventListener("click", function () { closeSheet(); });
+      sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+      sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(); });
+      dragToClose();
     }
     var more = C[id].joke ? '<a href="durif.html">Ouvrir sa page cosmique →</a>' : '<a href="candidats.html?id=' + encodeURIComponent(id) + '">Ouvrir la page de ' + esc(C[id].short) + " →</a>";
     sheet.querySelector(".sheet-body").innerHTML = ficheHTML(id) + '<p class="sheet-more">' + more + "</p>";
+    sheet.classList.remove("closing", "fading"); sheet.style.transform = ""; sheet.style.transition = ""; sheetY = 0; delete sheet.dataset.closing;
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+  }
+
+  /* Fermeture : le volet repart par où il est venu. Après un geste, il garde la vitesse du doigt. */
+  var sheetY = 0;
+  function closeSheet(fromDrag, v) {
+    if (!sheet || !sheet.open || sheet.dataset.closing) return;
+    sheet.dataset.closing = "1";
+    var done = function () { sheet.close(); sheet.classList.remove("closing", "fading"); sheet.style.transform = ""; sheet.style.transition = ""; sheetY = 0; delete sheet.dataset.closing; };
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
+    sheet.classList.add("fading");
+    if (fromDrag) {
+      var h = sheet.offsetHeight, dur = Math.max(0.14, Math.min(0.32, (h - sheetY) / Math.max(v || 0, 700)));
+      sheet.style.transition = "transform " + dur + "s cubic-bezier(.25, .6, .35, 1)";
+      sheet.style.transform = "translateY(" + h + "px)";
+      setTimeout(done, dur * 1000);
+    } else { sheet.classList.add("closing"); setTimeout(done, 260); }
+  }
+  /* Sur téléphone, on ferme la fiche en la tirant vers le bas : elle suit le doigt, résiste vers le haut,
+     et se ferme si le geste l'emmène assez loin (projection de l'élan, comme sur iPhone). */
+  function dragToClose() {
+    var mq = window.matchMedia ? matchMedia("(max-width: 699px)") : null, y0 = null, drag = null, hist = [];
+    function rubber(o, dim) { return (o * dim * 0.55) / (dim + 0.55 * Math.abs(o)); }
+    function release() {
+      if (!drag) { y0 = null; drag = null; return; }
+      var b = hist[hist.length - 1], recent = hist.filter(function (p) { return p.t >= b.t - 100; }), a = recent[0];
+      var v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) * 1000 : 0;
+      var proj = sheetY + (v / 1000) * 0.998 / (1 - 0.998);
+      y0 = null; drag = null;
+      if (proj > sheet.offsetHeight * 0.5 && v > -50) closeSheet(true, Math.max(v, 0));
+      else { sheet.style.transition = "transform .4s cubic-bezier(.2, .8, .2, 1)"; sheet.style.transform = ""; sheetY = 0; }
+    }
+    sheet.addEventListener("touchstart", function (e) {
+      if (!mq || !mq.matches || sheet.scrollTop > 0 || e.touches.length > 1 || sheet.dataset.closing) { y0 = null; return; }
+      y0 = e.touches[0].clientY; drag = null; hist = [{ y: y0, t: e.timeStamp }];
+    }, { passive: true });
+    sheet.addEventListener("touchmove", function (e) {
+      if (y0 === null) return;
+      var y = e.touches[0].clientY, d = y - y0;
+      if (drag === null) {
+        if (Math.abs(d) < 10) return;
+        drag = d > 0 && sheet.scrollTop <= 0;
+        if (!drag) { y0 = null; return; }
+        y0 += 10; d -= 10; sheet.style.transition = "none";
+      }
+      e.preventDefault();
+      sheetY = d >= 0 ? d : rubber(d, sheet.offsetHeight);
+      sheet.style.transform = "translateY(" + sheetY + "px)";
+      hist.push({ y: y, t: e.timeStamp }); if (hist.length > 8) hist.shift();
+    }, { passive: false });
+    sheet.addEventListener("touchend", release);
+    sheet.addEventListener("touchcancel", release);
   }
 
   function inSilence(now) {
@@ -170,14 +224,20 @@
     }
     function changed() { sync(); themeCbs.forEach(function (fn) { fn(); }); }
     btn.addEventListener("click", function () {
-      var next = isDark() ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
+      var next = isDark() ? "light" : "dark", root = document.documentElement;
+      if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { root.classList.add("theme-anim"); setTimeout(function () { root.classList.remove("theme-anim"); }, 400); }
+      root.setAttribute("data-theme", next);
       try { localStorage.setItem("p27-theme", next); } catch (e) { /* stockage indisponible */ }
       changed();
     });
     if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", changed);
     sync();
   }
+  /* iPhone : Safari n'affiche l'état « appuyé » (:active) que si la page écoute le toucher */
+  document.addEventListener("touchstart", function () {}, { passive: true });
+  /* Barre du haut : dégradé sous la barre dès que le contenu passe dessous (toutes les pages) */
+  window.addEventListener("scroll", function () { var tb = document.getElementById("topbar"); if (tb) tb.classList.toggle("scrolled", window.scrollY > 4); }, { passive: true });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { initTheme(); });
   else setTimeout(function () { initTheme(); }, 0);
 
