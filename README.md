@@ -1,53 +1,49 @@
-# Pronostic 2027
+# Simulateur 2027
 
-Simulateur gratuit et non partisan de la présidentielle 2027, en ligne sur https://simulateur2027.fr.
+**[simulateur2027.fr](https://simulateur2027.fr)** : un site gratuit et non partisan pour se faire une idée de l'élection présidentielle française de 2027.
 
-Le parcours compte 6 étapes : primaire de la droite, candidatures, participation, premier tour (curseurs ou saisie au clavier, total à 100 %, blancs et nuls), reports de voix des éliminés, mobilisation au second tour (électeurs des finalistes, abstentionnistes, blancs et nuls). Il se termine par un résultat animé, une carte image à partager avec tout le résultat, un lien personnel et la moyenne des participants. Une simulation express (un seul écran) est aussi proposée.
+*English summary: a free, non-partisan website about the 2027 French presidential election. Visitors build their own two-round forecast from the latest polls, then play a 24-question game that matches their views with political thinkers, economists and the candidates. Static HTML, CSS and vanilla JavaScript, deployed on Vercel with two serverless functions.*
 
-## Fichiers
+## Ce que fait le site
+
+**Le simulateur (3 min).** Le visiteur construit son scénario, de la primaire de la droite au dépouillement du second tour :
+- choix des candidats en lice et de la participation ;
+- scores du premier tour, en partant du dernier sondage publié ;
+- reports de voix des éliminés et mobilisation au second tour ;
+- résultat animé, carte image à partager, lien personnel et moyenne anonyme des pronostics des autres visiteurs.
+
+**Le jeu des penseurs (11 min).** 24 dilemmes en trois parties : philosophie, économie, histoire. Après chaque réponse, l'objection la plus forte. À la fin :
+- le penseur et l'économiste les plus proches parmi 51 (de Socrate à Piketty) ;
+- une place sur sept axes politiques ;
+- le candidat dont les positions sont les plus proches, calculé de la même façon pour tous.
+
+**Les pages d'information.** Fiches des candidats, duels de second tour, historique des sondages, fiches des 51 penseurs, méthode et sources.
+
+## Principes
+
+- **Neutralité** : les mêmes règles pour tous les candidats, présentés de la droite à la gauche comme dans les tableaux de sondages, puis classés selon les scores ; aucun candidat nommé dans les questions du jeu.
+- **Sources** : chiffres de départ tirés des sondages publiés (institut, date, échantillon) ; positions des candidats sourcées.
+- **Vie privée** : aucun compte, aucun cookie, aucun identifiant ; mesure d'audience anonyme.
+
+## Technique
+
+| | |
+|---|---|
+| Interface | HTML, CSS et JavaScript sans framework, mobile d'abord, thème clair et sombre |
+| Données | `data.js` (candidats, sondages, reports), `philo-data.js` et `eco-data.js` (questions du jeu) |
+| Pages générées | fiches candidats, duels, sondages et penseurs produites par script à partir des données, pour le référencement |
+| Serveur | deux fonctions Vercel (`api/`) avec Upstash Redis : moyenne anonyme des pronostics, classement d'un mini-jeu |
+| Appli | installable sur téléphone (manifeste et service worker) |
+| Hébergement | Vercel, déploiement automatique à chaque mise à jour de ce dépôt |
+
+## Fichiers principaux
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Le site : accueil, parcours en 6 étapes, résultat |
-| `styles.css` | Le design (clair et sombre, mobile d'abord) |
-| `app.js` | La logique du simulateur : calculs, lien partagé `?s=`, carte image |
-| `common.js` | Fonctions communes : portraits, fiches, graphique, thème |
-| `data.js` | **Toutes les données** : candidats, scores de départ, sondages, reports, participation, dates, sources. C'est le fichier à modifier pour mettre à jour les chiffres. |
-| `candidats.html` | Galerie et fiches des candidats |
-| `methode.html` | Méthode et sources (tableaux générés à partir de `data.js`) |
-| `durif.html` | Page dédiée à un candidat |
-| `mentions-legales.html` | Mentions légales et données personnelles |
-| `img/` | Portraits des candidats, hébergés sur le site |
-| `api/pronostics.js` | Fonction serveur Vercel : moyenne anonyme des participants (Upstash Redis) |
-| `robots.txt`, `sitemap.xml` | Référencement |
-| `vercel.json`, `package.json` | Configuration Vercel |
-
-## Mettre à jour le site
-
-1. Modifier les fichiers en local et vérifier avec le serveur de test.
-2. Monter le numéro de version `?v=` des scripts et feuilles de style modifiés dans les pages HTML, et `assetVersion` dans `data.js` si les portraits changent : sinon les navigateurs gardent l'ancienne version en cache.
-3. Déposer les fichiers modifiés sur ce dépôt (« Add file → Upload files ») : un fichier du même nom remplace l'ancien. Vercel redéploie tout seul en une minute environ.
-4. Ne jamais déposer ici de notes de travail : tout ce qui est dans le dépôt est servi publiquement par Vercel (sauf ce README, exclu par `.vercelignore`).
-
-## Tester sur son Mac
-
-```bash
-cd presidentielle-2027 && python3 -m http.server 4827
-```
-
-Puis ouvrir http://localhost:4827. La moyenne des participants ne s'affiche qu'en ligne.
-
-## Hébergement
-
-- Vercel (offre gratuite), relié à ce dépôt GitHub privé.
-- Base Upstash for Redis reliée au projet (variables `KV_REST_API_URL` et `KV_REST_API_TOKEN`).
-- Domaine simulateur2027.fr chez OVH. Le CNAME `www` reste à configurer.
-
-## Points encore ouverts
-
-- Demander un avis écrit à la Commission des sondages : un simulateur dont les valeurs de départ viennent de sondages peut être assimilé à une « simulation de vote » (loi n° 77-808, art. 1er).
-- Vérifier que `mentions-legales.html` est complet (éditeur, contact, directeur de la publication).
-- Héberger les polices sur le site (aujourd'hui chargées depuis Google Fonts).
-- Régler une limite de débit sur `/api/pronostics` dans le pare-feu Vercel, et vérifier que la base Upstash est en région UE.
-- Si des publicités arrivent un jour : bandeau de consentement aux cookies publicitaires.
-- Le jeu « 200 jours à l'Élysée » (`elysee.html`, `elysee.js`, `elysee-data.js`) est en préparation : il n'est pas encore sur ce dépôt.
+| `index.html`, `app.js` | Accueil et simulateur |
+| `philosophie.html` | Le jeu des penseurs |
+| `common.js`, `pages.js` | Fonctions communes, pages candidats, duels et sondages |
+| `styles.css` | Le design |
+| `candidats/`, `second-tour/`, `penseurs/` | Pages générées |
+| `api/` | Fonctions serveur |
+| `vercel.json` | Adresses, en-têtes et cache |
