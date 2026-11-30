@@ -46,4 +46,5 @@
 | `styles.css` | Le design |
 | `candidats/`, `second-tour/`, `penseurs/` | Pages générées |
 | `api/` | Fonctions serveur |
+| `sw.js`, `site.webmanifest` | Appli installable |
 | `vercel.json` | Adresses, en-têtes et cache |
