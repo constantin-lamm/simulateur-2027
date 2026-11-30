@@ -17,7 +17,7 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=42">
+  <link rel="stylesheet" href="styles.css?v=43">
   <link rel="canonical" href="https://simulateur2027.fr/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Simulateur 2027">
@@ -52,11 +52,11 @@
 
   <section class="screen active" data-screen="accueil" aria-labelledby="h-accueil">
     <div class="hero"><div class="hero-grid"><div class="hero-text">
-      <p class="eyebrow">Présidentielle 2027, les 18 avril et 2 mai</p>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Présidentielle · 18 avril et 2 mai 2027</span>
       <h1 id="h-accueil">
         <span class="line"><span>Qui entrera</span></span>
-        <span class="line"><span>à l’Élysée</span></span>
-        <span class="line"><span>en mai 2027&nbsp;?</span></span>
+        <span class="line"><span>à l’<span class="mark-red">Élysée</span></span></span>
+        <span class="line"><span><em>en mai 2027&nbsp;?</em></span></span>
       </h1>
       <p class="lede">Deux jeux pour se faire une idée de 2027&nbsp;: votre pronostic des deux tours, et le penseur, puis le candidat, dont vos idées sont les plus proches.</p>
       <p class="silence" id="silence" hidden>Silence électoral : la loi interdit toute simulation la veille et le jour du vote. Le simulateur reprend dimanche à 20&nbsp;h.</p>
@@ -506,13 +506,13 @@
 
     <div class="duo">
       <button class="duo-card duo-sim" type="button" data-start="manual">
-        <span class="duo-k">Le simulateur, 3 min</span>
+        <span class="duo-k">Le simulateur · 3 min</span>
         <span class="duo-t">Faire mon pronostic</span>
         <span class="duo-d">Votre scénario, de la primaire de la droite jusqu’au dépouillement du second tour.</span>
         <span class="duo-go" aria-hidden="true">Commencer →</span>
       </button>
       <a class="duo-card duo-jeu" href="philosophie">
-        <span class="duo-k">Le jeu, 11 min</span>
+        <span class="duo-k">Le jeu · 11 min</span>
         <span class="duo-t">Quel penseur êtes-vous&nbsp;?</span>
         <span class="duo-d">Vingt-quatre dilemmes. À la fin, votre penseur, votre économiste et le candidat le plus proche de vos idées.</span>
         <span class="duo-go" aria-hidden="true">Jouer →</span>
@@ -536,8 +536,8 @@
 
       <div class="duo-col col-jeu">
         <dl class="countdown" aria-label="Le jeu en chiffres">
-          <div><dt>Le jeu, environ 11 min</dt><dd class="num">24<small>questions</small></dd></div>
-          <div><dt>Les fiches, de Socrate à Piketty</dt><dd class="num">51<small>penseurs</small></dd></div>
+          <div><dt>Le jeu · environ 11 min</dt><dd class="num">24<small>questions</small></dd></div>
+          <div><dt>Les fiches · de Socrate à Piketty</dt><dd class="num">51<small>penseurs</small></dd></div>
         </dl>
         <section class="how reveal" aria-labelledby="h-game">
           <h2 class="section-label" id="h-game">Le jeu, en trois parties</h2>
@@ -557,13 +557,13 @@
 
 
     <section class="trust reveal" aria-label="Nos engagements">
-      <p><span>Non partisan&nbsp;: les mêmes règles pour tous. Candidats présentés de la droite à la gauche, comme dans les tableaux de sondages&nbsp;; ensuite, classés selon les scores.</span></p>
-      <p><span>Aucun compte, aucun cookie, aucun identifiant enregistré. Détails dans les <a href="mentions-legales.html">mentions légales</a>.</span></p>
-      <p><span>Ce simulateur n’est pas un sondage. Ses valeurs de départ viennent du dernier sondage publié, détaillé dans la <a href="methode.html">méthode</a>.</span></p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg><span>Non partisan&nbsp;: les mêmes règles pour tous. Candidats présentés de la droite à la gauche, comme dans les tableaux de sondages&nbsp;; ensuite, classés selon les scores.</span></p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Aucun compte, aucun cookie, aucun identifiant enregistré. Détails dans les <a href="mentions-legales.html">mentions légales</a>.</span></p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><span>Ce simulateur n’est pas un sondage. Ses valeurs de départ viennent du dernier sondage publié, détaillé dans la <a href="methode.html">méthode</a>.</span></p>
     </section>
 
     <footer class="site">
-      <span>Simulateur 2027, projet indépendant et non partisan</span>
+      <span>Simulateur 2027 · projet indépendant et non partisan</span>
       <span><a href="candidats.html">Candidats</a> · <a href="philosophie">Le jeu des penseurs</a> · <a href="penseurs">Les penseurs</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
   <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
 </footer>
