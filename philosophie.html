@@ -17,13 +17,12 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=42">
   <style>
     .ph-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); box-sizing: border-box; }
     .ph-intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.025em; margin: 18px 0 16px; }
     .ph-intro h1 em { font-style: italic; color: var(--accent); }
     .ph-intro .lede { opacity: 1; animation: none; max-width: 42ch; }
-    .ph-intro .eyebrow { padding-left: 12px; }
     .mosaic { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin: 24px 0 26px; }
     .mosaic span { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--c); animation: pop .6s calc(var(--i) * 30ms) var(--bounce) both; }
     .mosaic img, .ph-face img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
@@ -79,7 +78,7 @@
     /* Graphiques */
     .chart-box { margin: 0 0 18px; padding: 12px 16px 10px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
     .ph-reveal .chart-box { margin: 14px 0 0; background: var(--card); }
-    .ph-reveal .ph-obj { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--card); border-left: 3px solid var(--c); color: var(--ink); }
+    .ph-reveal .ph-obj { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--card); color: var(--ink); }
     .ph-more { margin-top: 12px; }
     .ph-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); list-style: none; }
     .ph-more summary::-webkit-details-marker { display: none; }
@@ -365,7 +364,7 @@
 </header>
 <main class="ph-wrap" id="app" aria-live="polite"></main>
 <footer class="site">
-  <span>Simulateur 2027 · projet indépendant et non partisan</span>
+  <span>Simulateur 2027, projet indépendant et non partisan</span>
   <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="penseurs">Les penseurs</a> · <a href="mentions-legales.html">Mentions légales</a></span>
   <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
 </footer>
@@ -406,16 +405,16 @@
   /* ------------------------------------------------------------ Accueil */
   function intro() {
     var keys = []; Q.forEach(function (q) { if (PH[q.who].img && keys.indexOf(q.who) === -1) keys.push(q.who); });
-    var h = '<section class="ph-intro"><div class="ph-intro-l"><span class="eyebrow">Le jeu · philosophie, économie, histoire</span>' +
-      "<h1>Quel penseur <em>êtes-vous</em>&nbsp;?</h1>" +
+    var h = '<section class="ph-intro"><div class="ph-intro-l"><p class="eyebrow">Le jeu des penseurs&nbsp;: philosophie, économie, histoire</p>' +
+      "<h1>Quel penseur êtes-vous&nbsp;?</h1>" +
       '<p class="lede">Les débats de 2027 et les grandes décisions de l’histoire. Répondez, affrontez l’objection la plus forte à votre réponse, découvrez quel penseur pense comme vous et où vous vous situez face aux candidats.</p>' +
       '<div class="mosaic">' + keys.map(function (k, i) { return '<span style="--c:' + PH[k].color + ";--i:" + i + '" title="' + esc(PH[k].name) + '"><img src="img/philo/' + k + '.jpg?v=3" alt="' + esc(PH[k].name) + '"></span>'; }).join("") + "</div>" +
       '</div><div class="parts">';
     ORDER.forEach(function (pt) {
       var n = partQs(pt).length, d = partDone(pt);
-      h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
+      h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + ", " + n + " questions, " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">(déjà faite)</span>' : "") + '</small><span class="go">→</span></button>';
     });
-    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois · ' + NQ + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
+    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois, ' + NQ + ' questions, 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
     var HJ = U && U.hist ? U.hist.get("jeu").filter(function (x) { return x.v === 4 && PH[x.k]; }) : [];
     if (HJ.length) h += '<div class="hist-box ph-hist"><p class="section-label">Mes résultats</p><ul class="hist-list">' + HJ.slice(0, 6).map(function (x, i) {
       return '<li><a href="#" data-h="' + i + '">' + face(x.k) + "<span><b>" + esc(PH[x.k].name) + "</b><small>" + (x.c && C[x.c] ? "Plus proche : " + esc(C[x.c].name) + " (" + x.pct + " %) · " : "") + x.n + " questions · " + esc(U.hist.when(x.t)) + '</small></span><i aria-hidden="true">→</i></a></li>';
@@ -693,7 +692,7 @@
 
     var other = ORDER.filter(function (pt) { return !partDone(pt); })[0] || null;
     var NEXT = { philo: ["la philosophie", "la sécurité, l’Europe, l’immigration, la fin de vie"], eco: ["l’économie", "la croissance, la dette, les impôts, les retraites"], histo: ["l’histoire", "les grandes décisions, de 1981 à 2015"] };
-    if (other) h += '<button class="part more reveal" type="button" id="more" style="--c:' + PARTS[other].color + '"><span class="k">' + PARTS[other].k + " · " + partQs(other).length + " questions · " + MIN[other] + ' min</span><b>Continuer avec ' + NEXT[other][0] + "</b><small>Pour un résultat plus précis, sur " + NEXT[other][1] + '.</small><span class="go">→</span></button>';
+    if (other) h += '<button class="part more reveal" type="button" id="more" style="--c:' + PARTS[other].color + '"><span class="k">' + PARTS[other].k + ", " + partQs(other).length + " questions, " + MIN[other] + ' min</span><b>Continuer avec ' + NEXT[other][0] + "</b><small>Pour un résultat plus précis, sur " + NEXT[other][1] + '.</small><span class="go">→</span></button>';
 
     h += bridge(s) + '<div class="reveal"><p class="warn">Le placement des candidats sur ces sept axes est le même pour tous, établi d’après leurs programmes et leurs déclarations. Ce sont des idées, pas des mesures : le résultat est un jeu, pas une consigne de vote.</p>' +
       '<div class="ph-btns"><button class="btn btn-primary" id="share" type="button">Partager mon résultat</button><button class="btn btn-ghost" id="again" type="button">Recommencer</button></div></div></div>';

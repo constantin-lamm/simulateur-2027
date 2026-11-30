@@ -63,6 +63,42 @@
     .stamp span { font-size: 12px; color: var(--muted); }
     .note { font-size: 12.5px; color: var(--muted); }
     .cta { display: block; text-align: center; margin: 24px auto 0; padding: 15px 22px; border-radius: 14px; background: linear-gradient(90deg, var(--violet), var(--pink)); color: #fff; font-weight: 700; text-decoration: none; max-width: 360px; box-shadow: 0 10px 30px -8px rgba(255,77,216,.6); }
+    /* Jeu : classement cosmique */
+    .game { border-color: rgba(255,211,110,.45); box-shadow: 0 0 40px -10px rgba(255,77,216,.45); }
+    .game h2 { font-size: 13px; }
+    .game .big { font-family: Newsreader, Georgia, serif; font-size: clamp(26px, 7vw, 34px); line-height: 1.1; margin: 0 0 8px; }
+    .rules { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+    .btn { display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: #fff; padding: 13px 20px; border-radius: 14px; background: linear-gradient(90deg, var(--violet), var(--pink)); box-shadow: 0 10px 30px -8px rgba(255,77,216,.6); }
+    .btn.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid rgba(255,255,255,.2); }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .progress { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .dots { display: flex; gap: 4px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.18); } .dots i.on { background: var(--gold); }
+    .quote { position: relative; padding: 18px 18px 14px; border-radius: 16px; background: linear-gradient(140deg, rgba(123,77,255,.35), rgba(255,77,216,.18)); border: 1px solid rgba(255,255,255,.2); animation: pop .45s cubic-bezier(.2,1.4,.4,1); }
+    @keyframes pop { from { transform: translateY(14px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+    .quote q { display: block; font-family: Newsreader, Georgia, serif; font-size: clamp(19px, 5vw, 23px); line-height: 1.35; quotes: none; }
+    .quote .who, .final .who { display: block; font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 13px; font-style: italic; color: var(--muted); margin: 6px 0 2px; }
+    .quote .him, .final .him { display: block; }
+    .quote .src { display: block; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--gold); margin: 16px 2px 6px; letter-spacing: .04em; }
+    .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .slot { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; min-height: 46px; padding: 6px 10px 6px 6px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.28); background: rgba(255,255,255,.04); color: var(--ink); font: inherit; text-align: left; width: 100%; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+    .slot:hover:not(:disabled), .slot:focus-visible { background: rgba(255,211,110,.14); border-color: var(--gold); transform: translateX(3px); outline: none; }
+    .slot .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,211,110,.16); color: var(--gold); font-family: Newsreader, Georgia, serif; font-size: 20px; }
+    .slot .free { color: var(--muted); font-size: 14px; }
+    .slot:disabled { cursor: default; border-style: solid; border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.07); }
+    .slot:disabled .n { background: linear-gradient(140deg, var(--violet), var(--pink)); color: #fff; }
+    .slot .txt { font-size: 13.5px; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .slot.just { animation: land .5s ease; }
+    @keyframes land { 0% { box-shadow: 0 0 0 0 rgba(255,211,110,.8); } 100% { box-shadow: 0 0 0 14px rgba(255,211,110,0); } }
+    .final { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+    .final li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+    .final .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(140deg, var(--violet), var(--pink)); font-family: Newsreader, Georgia, serif; font-size: 20px; }
+    .final .txt { font-family: Newsreader, Georgia, serif; font-size: 16px; line-height: 1.35; }
+    .final .meta { display: block; margin-top: 4px; font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+    .final .meta b { color: var(--gold); font-weight: 600; }
+    .panth h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); margin: 26px 0 4px; }
+    @media (max-width: 520px) { .slots { gap: 5px; } .slot { min-height: 40px; padding: 4px 8px 4px 4px; } .slot .n { width: 30px; height: 30px; font-size: 18px; } .slot .txt { font-size: 12.5px; } .quote { padding: 14px 14px 12px; } }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #fff; color: #110d30; padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 5; }
     /* 29/11 : plus de planètes et de vaisseaux, tête qui tourne, pleine largeur sur ordinateur */
     .o3 { width: 460px; height: 460px; animation: spin 52s linear infinite; }
     .o3 .planet { width: 20px; height: 20px; top: 50%; left: -10px; margin-top: -10px; background: radial-gradient(circle at 30% 30%, #ffb3a1, #d9483b 55%, #5a1010); box-shadow: 0 0 14px rgba(255,90,70,.6); }
@@ -117,6 +153,11 @@
     <div><b>∞</b><span>années-lumière d’avance</span></div>
   </div>
 
+  <section class="card game" id="jeu" aria-live="polite">
+    <h2>Le classement cosmique</h2>
+    <noscript><p>Le jeu a besoin de JavaScript.</p></noscript>
+  </section>
+
   <section class="card">
     <h2>Qui est-il ?</h2>
     <p>Vidéaste connu sur Internet, Sylvain Durif s’est proclamé « Christ cosmique » et « Grand Monarque ». Il est candidat depuis fin août 2026. Il s’était déjà présenté en 2017, sans réunir les 500 parrainages d’élus. Il a écarté toute alliance avec Francis Lalanne.</p>
@@ -138,9 +179,98 @@
     <a class="cta" href="./">Faire un pronostic cosmique</a>
   </section>
 
-  <p class="note">Page humoristique. Les faits cités viennent de Sud Radio, du Tribunal du Net et d’ÉlyséeScope (novembre 2026) ; les vaisseaux spatiaux, non. <span id="credit"></span></p>
+  <p class="note">Page humoristique. Les faits cités viennent de Sud Radio, du Tribunal du Net, d’ÉlyséeScope et de Géopolitique Profonde (novembre 2026) ; les vaisseaux spatiaux, non. Les citations du jeu sont celles de Sylvain Durif, tirées de ses interviews publiques (source et minutage sous chaque citation) ; les coupures sont signalées par [...]. <span id="credit"></span></p>
 </main>
 <script src="data.js?v=23"></script>
+<script src="durif-quotes.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+  var Q = globalThis.P27D, box = document.getElementById("jeu"), H2 = box.querySelector("h2").outerHTML;
+  var BY = {}; Q.quotes.forEach(function (q) { BY[q.id] = q; });
+  var LOCAL = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);
+  var f1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var deck, i, slots, last;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+  function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+  function fmt(t) {
+    if (t.indexOf("— ") === -1) return "« " + esc(t) + " »";
+    return t.split(/\s*— /).filter(Boolean).map(function (p) {
+      var m = /^\[([^\]]+?)\s*:\]\s*(.*)$/.exec(p);
+      return m ? '<span class="who">' + esc(m[1]) + " : " + esc(m[2]) + "</span>" : '<span class="him">« ' + esc(p) + " »</span>";
+    }).join("");
+  }
+  function src(q) { return esc(Q.sources[q.s]) + " · " + esc(q.at); }
+  function short(t, n) { t = t.replace(/^(— )?\[[^\]]*\]\s*/, ""); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t; }
+  function toast(m) { var d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+
+  function intro() {
+    box.innerHTML = H2 + '<p class="big">Classez Durif à l’aveugle.</p>' +
+      '<p class="rules">Dix citations, une par une, sans savoir lesquelles arrivent après. Placez chacune entre 1 (la plus cosmique) et 10 (la moins perchée). Une place prise ne se libère plus : à la fin, ça se corse. Puis comparez avec les autres joueurs.</p>' +
+      '<div class="row-btns"><button class="btn" id="go">Lancer la partie</button></div>' +
+      '<p class="note" style="margin-top:14px">' + Q.quotes.length + ' citations authentiques, 10 tirées au hasard à chaque partie.</p>';
+    document.getElementById("go").onclick = start;
+  }
+  function start() { deck = shuffle(Q.quotes).slice(0, 10); i = 0; slots = [null, null, null, null, null, null, null, null, null, null, null]; last = 0; turn(); }
+  function turn() {
+    var q = deck[i], h = H2 + '<div class="progress"><span>Citation ' + (i + 1) + ' sur 10</span><span class="dots">';
+    for (var k = 0; k < 10; k++) h += '<i class="' + (k < i ? "on" : "") + '"></i>';
+    h += '</span></div><div class="quote"><q>' + fmt(q.t) + '</q><span class="src">' + src(q) + '</span></div>' +
+      '<div class="scale"><span>↑ 1 = la plus cosmique</span><span>10 = la moins perchée ↓</span></div><ol class="slots">';
+    for (var r = 1; r <= 10; r++) {
+      var s = slots[r];
+      h += '<li><button class="slot' + (r === last ? " just" : "") + '" data-r="' + r + '"' + (s ? " disabled" : "") + ' aria-label="' + (s ? "Place " + r + " prise" : "Mettre en place " + r) + '"><span class="n">' + r + '</span>' +
+        (s ? '<span class="txt">' + esc(short(BY[s].t, 90)) + '</span>' : '<span class="free">Placer ici</span>') + '</button></li>';
+    }
+    box.innerHTML = h + "</ol>";
+    box.querySelectorAll(".slot:not([disabled])").forEach(function (b) {
+      b.onclick = function () { place(+b.getAttribute("data-r")); };
+    });
+    if (i > 0) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function place(r) {
+    slots[r] = deck[i].id; last = r; i++;
+    if (i < 10) turn(); else finish();
+  }
+  function finish() {
+    var ranks = {}; for (var r = 1; r <= 10; r++) ranks[slots[r]] = r;
+    if (!LOCAL) fetch("/api/durif", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ranks: ranks }) }).then(load, load);
+    render(null);
+    if (LOCAL) msg("Le classement des autres joueurs s’affichera ici une fois le site en ligne.");
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function load() { setTimeout(function () { fetch("/api/durif").then(function (x) { return x.json(); }).then(render).catch(function () { msg("Classement des joueurs indisponible pour le moment."); }); }, 400); }
+  function msg(t) { var m = document.getElementById("others"); if (m) m.textContent = t; }
+  function render(d) {
+    var avg = (d && d.avg) || {}, n = (d && d.n) || {};
+    var h = H2 + '<p class="big">Votre classement cosmique</p><ol class="final">';
+    for (var r = 1; r <= 10; r++) {
+      var q = BY[slots[r]], a = avg[q.id];
+      h += '<li><span class="n">' + r + '</span><span class="txt">' + fmt(q.t) + '<span class="meta">' + src(q) +
+        (a != null && n[q.id] > 1 ? ' · Les autres joueurs : <b>' + f1.format(a) + '</b> en moyenne' : '') + '</span></span></li>';
+    }
+    h += '</ol><p class="note" id="others">' + (d ? (d.games || 0).toLocaleString("fr-FR") + " parties jouées au total." : "") + '</p>' +
+      '<div class="row-btns"><button class="btn" id="share">Partager mon top 3</button><button class="btn ghost" id="again">Rejouer</button></div>';
+    var top = Object.keys(avg).filter(function (id) { return n[id] >= 5; }).sort(function (x, y) { return avg[x] - avg[y]; }).slice(0, 5);
+    if (top.length >= 3) {
+      h += '<div class="panth"><h3>Le panthéon des joueurs</h3><ol class="final">' + top.map(function (id, k) {
+        return '<li><span class="n">' + (k + 1) + '</span><span class="txt">' + fmt(BY[id].t) + '<span class="meta">Classée <b>' + f1.format(avg[id]) + '</b> en moyenne sur ' + n[id] + ' parties</span></span></li>';
+      }).join("") + "</ol></div>";
+    }
+    box.innerHTML = h;
+    document.getElementById("again").onclick = start;
+    document.getElementById("share").onclick = share;
+  }
+  function share() {
+    var t = "Mon top 3 Durif :\n" + [1, 2, 3].map(function (r) { return r + ". « " + short(BY[slots[r]].t, 110) + " »"; }).join("\n") + "\n\nClassez-le à votre tour :";
+    var url = "https://simulateur2027.fr/durif";
+    if (navigator.share) { navigator.share({ title: "Le classement cosmique", text: t, url: url }).catch(function () {}); return; }
+    var all = t + " " + url;
+    (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(function () { toast("Copié, il n’y a plus qu’à coller."); }, function () { prompt("Copiez ce texte :", all); });
+  }
+  intro();
+})();
+</script>
 <script>
   try { var c = globalThis.P27.candidates.filter(function (x) { return x.id === "durif"; })[0];
     if (c && c.photo && c.photo.page) document.getElementById("credit").innerHTML = 'Photo : ' + c.photo.credit + ' · ' + c.photo.license + ' · <a href="' + c.photo.page + '">Wikimedia Commons</a>.'; } catch (e) {}
