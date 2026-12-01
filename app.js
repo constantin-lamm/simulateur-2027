@@ -55,10 +55,25 @@
     return r;
   }
 
-  /* Scores de départ : dernier sondage publié, puis redistribution des absents (voir la méthode) */
+  /* Hypothèse du dernier sondage la plus proche des candidats en lice : coût = intentions à redistribuer (testés mais absents)
+     + scores à ajouter (en lice mais non testés, pris dans l'hypothèse 0). À égalité, l'hypothèse 0 (la plus large). */
+  function pickHyp(ids) {
+    var H = D.lastPoll.hyps, best = 0, bc = Infinity;
+    H.forEach(function (h, i) {
+      var c = 0;
+      Object.keys(h.scores).forEach(function (id) { if (ids.indexOf(id) === -1) c += h.scores[id]; });
+      ids.forEach(function (id) { if (h.scores[id] == null) c += C[id].baseline || 0; });
+      if (c < bc - 1e-9) { bc = c; best = i; }
+    });
+    return best;
+  }
+  function pollRef(id) { var h = D.lastPoll.hyps[S.hypI || 0], v = h.scores[id]; return v != null ? v : C[id].baseline > 0 ? C[id].baseline : null; }
+
+  /* Scores de départ : hypothèse la plus proche du dernier sondage publié, puis redistribution des absents (voir la méthode) */
   function defaultR1() {
     var ids = runningIds(), base = {}, out = {};
-    U.ORDER.forEach(function (id) { base[id] = C[id].baseline || 0; });
+    var hi = pickHyp(ids), hs = D.lastPoll.hyps[hi].scores; S.hypI = hi;
+    U.ORDER.forEach(function (id) { base[id] = hs[id] != null ? hs[id] : (hi && ids.indexOf(id) === -1 ? 0 : C[id].baseline || 0); });
     ids.forEach(function (id) { out[id] = base[id]; });
     function prorata(amount, pool, w) {
       var ws = pool.map(w), tot = ws.reduce(function (s, x) { return s + x; }, 0);
@@ -863,13 +878,13 @@
     h += '<section class="block reveal"><h3>Premier tour</h3><div class="bars">';
     var maxv = S.r1[rk[0]] || 1;
     rk.forEach(function (id, i) {
-      var q = id === r.a || id === r.b, tr = C[id].baseline > 0 ? C[id].baseline : null, dv = tr != null ? S.r1[id] - tr : null;
+      var q = id === r.a || id === r.b, tr = pollRef(id), dv = tr != null ? S.r1[id] - tr : null;
       h += '<div class="bar-row' + (q ? "" : " out") + '"><span class="lbl">' + U.face(id, "sm") + "<span>" + esc(C[id].name) + "</span></span>" +
         '<span class="v num">' + pct1(S.r1[id]) + " %" + (dv != null && Math.abs(dv) >= 0.5 ? ' <small class="' + (dv > 0 ? "up" : "down") + '">' + (dv > 0 ? "+" : "−") + pct1(Math.abs(dv)) + "</small>" : "") + "</span>" +
         '<span class="track"><i data-w="' + (S.r1[id] / maxv * 100) + '" style="background:' + U.col(id) + '"></i></span></div>';
       if (i === 1 && rk.length > 2) h += '<div class="cut"><span>qualifiés</span></div>';
     });
-    h += '</div><p class="note">Les petits chiffres comparent votre score au dernier sondage publié (' + esc(D.lastPoll.org) + ', ' + esc(D.lastPoll.field) + ').</p></section>';
+    h += '</div><p class="note">Les petits chiffres comparent votre score au dernier sondage publié (' + esc(D.lastPoll.org) + ', ' + esc(D.lastPoll.field) + (S.hypI ? ", " + esc(D.lastPoll.hyps[S.hypI].label.replace(/^./, function (x) { return x.toLowerCase(); })) : "") + ').</p></section>';
     h += '<section class="block reveal"><h3>Votre premier tour face à la tendance des sondages</h3><div id="resChart"></div></section>';
 
     if (r.rows.length) {

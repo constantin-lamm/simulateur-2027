@@ -114,7 +114,7 @@
     var h = '<div class="fiche" style="--cc:' + col(id) + '">' +
       '<div class="fiche-hero">' + face(id, "xl", true) +
       '<div><p class="fiche-party">' + esc(c.party) + '</p><h2 class="fiche-name">' + esc(c.name) + "</h2>" +
-      (c.main && D.lastPoll && D.lastPoll.hyps[0].scores[id] != null ? '<p class="fiche-poll"><b class="num">' + f0.format(D.lastPoll.hyps[0].scores[id]) + " %</b> au dernier sondage</p>" : "") + "</div></div>";
+      (c.main && D.lastPoll && D.lastPoll.hyps[0].scores[id] != null ? '<p class="fiche-poll"><b class="num">' + new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(D.lastPoll.hyps[0].scores[id]) + " %</b> au dernier sondage</p>" : "") + "</div></div>";
     if (c.bio) h += '<p class="fiche-bio">' + esc(c.bio) + "</p>";
     h += '<section class="fiche-sec"><h3>Mesures phares</h3>';
     if (c.measures && c.measures.length) {

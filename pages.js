@@ -6,7 +6,8 @@
   "use strict";
   var U = globalThis.P27U, D = U.D, C = U.C, esc = U.esc, pct1 = U.pct1;
   var LP = D.lastPoll, LPH = LP.hyps[0];
-  function pp(x) { return U.f0.format(x); }
+  var fp = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+  function pp(x) { return fp.format(x); }
   var lpSrc = LP.org + " pour " + LP.for + ", " + LP.field;
   var SITE = "https://simulateur2027.fr";
 
