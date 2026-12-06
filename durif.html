@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sylvain Durif, le « Christ cosmique » — Simulateur 2027</title>
-  <meta name="description" content="Sylvain Durif, autoproclamé « Christ cosmique », est candidat à la présidentielle 2027. Une page parodique, des faits sourcés.">
+  <meta name="description" content="Sylvain Durif, autoproclamé « Christ cosmique », est candidat à la présidentielle 2027. Son programme « Zéro Défaut » en 72 mesures, un jeu, des faits sourcés.">
   <meta name="theme-color" content="#07051a">
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -97,6 +97,24 @@
     .final .meta { display: block; margin-top: 4px; font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 12px; color: var(--muted); }
     .final .meta b { color: var(--gold); font-weight: 600; }
     .panth h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); margin: 26px 0 4px; }
+    /* 06/12 : programme « Zéro Défaut » */
+    .prog .lead { font-family: Newsreader, Georgia, serif; font-size: clamp(22px, 5.6vw, 28px); line-height: 1.2; margin: 0 0 10px; }
+    .card .zd { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; max-width: none; }
+    .card .zd li { padding: 12px 14px; border-radius: 14px; background: linear-gradient(140deg, rgba(123,77,255,.28), rgba(255,77,216,.1)); border: 1px solid rgba(255,255,255,.16); font-size: 14.5px; line-height: 1.4; }
+    .card .zd b { display: block; margin-bottom: 2px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 20px; color: var(--gold); }
+    .all { margin-top: 16px; }
+    .all summary { display: inline-block; cursor: pointer; list-style: none; padding: 11px 16px; border-radius: 12px; border: 1px solid rgba(255,211,110,.45); color: var(--gold); font-weight: 700; font-size: 15px; }
+    .all summary::-webkit-details-marker { display: none; }
+    .all summary::after { content: " +"; }
+    .all[open] summary::after { content: " −"; }
+    .all summary:hover, .all summary:focus-visible { background: rgba(255,211,110,.12); outline: none; }
+    .zt { columns: 2 260px; column-gap: 28px; margin-top: 18px; }
+    .zt section { break-inside: avoid; margin: 0 0 18px; }
+    .zt h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 6px; }
+    .card .zt ul { list-style: none; padding: 0; margin: 0; }
+    .card .zt li { font-size: 14.5px; line-height: 1.4; padding: 3px 0; }
+    .zt li b { color: var(--gold); font-weight: 600; }
+    .prog .src { margin: 16px 0 0; }
     @media (max-width: 520px) { .slots { gap: 5px; } .slot { min-height: 40px; padding: 4px 8px 4px 4px; } .slot .n { width: 30px; height: 30px; font-size: 18px; } .slot .txt { font-size: 12.5px; } .quote { padding: 14px 14px 12px; } }
     .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #fff; color: #110d30; padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 5; }
     /* 29/11 : plus de planètes et de vaisseaux, tête qui tourne, pleine largeur sur ordinateur */
@@ -163,14 +181,115 @@
     <p>Vidéaste connu sur Internet, Sylvain Durif s’est proclamé « Christ cosmique » et « Grand Monarque ». Il est candidat depuis fin août 2026. Il s’était déjà présenté en 2017, sans réunir les 500 parrainages d’élus. Il a écarté toute alliance avec Francis Lalanne.</p>
   </section>
 
-  <section class="card">
-    <h2>Programme <span class="lunar">lunaire</span></h2>
-    <p>Aucun programme détaillé n’a été publié à ce jour. D’après ce qu’il en dit, son message est spirituel et écologique : l’harmonie entre l’humain et la nature.</p>
-    <ul>
-      <li>Une campagne menée en vidéo, depuis le cosmos (ou presque).</li>
-      <li>Des alliances terrestres : non merci.</li>
-      <li>Le chiffrage : en attente de transmission interstellaire.</li>
+  <section class="card prog" id="programme">
+    <h2>Programme <span class="lunar">Zéro Défaut</span></h2>
+    <p class="lead">72 mesures, toutes sur le même moule : « Zéro », un surnom, puis la promesse.</p>
+    <p>Aucune n’est chiffrée ni datée. Le document fait 14 pages : deux pour le programme, le reste pour son parcours (« abducté sur Aldebaran » en 1974), ses 40 « expertises », d’avatar à nageur en apnée, et un manifeste de 2013.</p>
+    <ul class="zd">
+      <li><b>Zéro Impôt</b>La fiscalité, supprimée.</li>
+      <li><b>Zéro Agio</b>Les dettes, effacées.</li>
+      <li><b>Zéro Esso</b>Le pétrole, remplacé par le « Vril », une énergie inventée par un roman de 1871.</li>
+      <li><b>Zéro Wifio</b>Le wifi, interdit.</li>
+      <li><b>Zéro Fungo</b>Les chaussures standard trop serrées, interdites.</li>
+      <li><b>Zéro Geno(cide)</b>Le désarmement total.</li>
     </ul>
+    <details class="all">
+      <summary>Voir les 72 mesures, rangées par thème</summary>
+      <div class="zt">
+        <section><h3>Argent et État</h3><ul>
+          <li><b>Zéro Impôt</b> fiscalité supprimée</li>
+          <li><b>Zéro Agio</b> dettes effacées</li>
+          <li><b>Zéro Pot (de vin)</b> « abondance généralisée »</li>
+          <li><b>Zéro Surconso</b> décroissance organisée</li>
+          <li><b>Zéro Problemo</b> administration simplifiée</li>
+          <li><b>Zéro Mafioso</b> immunité retirée</li>
+          <li><b>Zéro …</b> précarité « annihilée »</li>
+        </ul></section>
+        <section><h3>Paix et frontières</h3><ul>
+          <li><b>Zéro Geno(cide)</b> désarmement total</li>
+          <li><b>Zéro Embargo</b> frontières effacées</li>
+          <li><b>Zéro Poto</b> barrières démantelées</li>
+          <li><b>Zéro Parano</b> « médiation universelle »</li>
+          <li><b>Zéro Facho</b> « plan d’éradication » démantelé</li>
+        </ul></section>
+        <section><h3>Justice et ordre</h3><ul>
+          <li><b>Zéro Ghetto</b> prisons supprimées</li>
+          <li><b>Zéro Escroc</b> criminalité « régénérée »</li>
+          <li><b>Zéro Pedo</b> pédophilie « neutralisée »</li>
+          <li><b>Zéro Maquero</b> prostitution interdite</li>
+          <li><b>Zéro Salaud</b> prostitution interdite (bis)</li>
+          <li><b>Zéro Bedo</b> stupéfiants retirés</li>
+          <li><b>Zéro Alcoolo</b> alcool retiré et « désalcoolisé »</li>
+          <li><b>Zéro Accro</b> addictions « désamorcées »</li>
+          <li><b>Zéro Kompro</b> kompromats interdits</li>
+          <li><b>Zéro Usurpo</b> usurpation d’identité interdite</li>
+          <li><b>Zéro Faux Drapeau</b> falsification d’identité interdite</li>
+          <li><b>Zéro Niveaux</b> sectes démantelées</li>
+          <li><b>Zéro Diabolo</b> satanistes « régénérés »</li>
+          <li><b>Zéro Vampiro</b> rituels de sacrifice interdits</li>
+        </ul></section>
+        <section><h3>Mœurs et société</h3><ul>
+          <li><b>Zéro Zombio</b> éducation « consciente »</li>
+          <li><b>Zéro Idiot</b> « science cosmique » enseignée</li>
+          <li><b>Zéro Solo</b> sexualité « sacralisée et organisée »</li>
+          <li><b>Zéro Macho</b> publicité machiste interdite</li>
+          <li><b>Zéro Sublimino</b> médias « purifiés »</li>
+          <li><b>Zéro Pano</b> panneaux interdits</li>
+          <li><b>Zéro …</b> racisme interdit</li>
+          <li><b>Zéro …</b> transidentité interdite</li>
+          <li><b>Zéro …</b> homosexualité interdite</li>
+        </ul></section>
+        <section><h3>Santé et corps</h3><ul>
+          <li><b>Zéro Bobo</b> santé naturelle et gratuite</li>
+          <li><b>Zéro Pharmaco</b> médicaments « naturalisés »</li>
+          <li><b>Zéro Vaccino</b> vaccins, qu’il dit « tueurs », « désactivés »</li>
+          <li><b>Zéro Vieillot</b> « régénération activée »</li>
+          <li><b>Zéro Sumo</b> alimentation « conscientisée »</li>
+          <li><b>Zéro Gluteno</b> pain sans gluten</li>
+          <li><b>Zéro Sucro</b> sucre raffiné remplacé par du sucre naturel</li>
+          <li><b>Zéro Maldodo</b> horaires de sommeil réglés et « prise de terre »</li>
+          <li><b>Zéro Chaufftro</b> chauffage « cellulaire » enseigné</li>
+          <li><b>Zéro Ventilo</b> refroidissement « cellulaire » enseigné</li>
+          <li><b>Zéro Tuto</b> « reliance akashique » déployée</li>
+        </ul></section>
+        <section><h3>Nature et pollution</h3><ul>
+          <li><b>Zéro Sale Eau</b> eau purifiée</li>
+          <li><b>Zéro Air Chimio</b> air purifié</li>
+          <li><b>Zéro Traces Chemio</b> pollution aérienne interdite</li>
+          <li><b>Zéro Air crado</b> incinérateurs à déchets</li>
+          <li><b>Zéro Cacapipo</b> incinérateurs « pipicaca »</li>
+          <li><b>Zéro Pollution Animaux</b> crottes « aspirées »</li>
+          <li><b>Zéro Dechetto</b> emballages polluants interdits</li>
+          <li><b>Zéro GeMO</b> OGM interdits</li>
+          <li><b>Zéro Incendio</b> feux de forêt interdits</li>
+          <li><b>Zéro Deforesto</b> déforestation interdite</li>
+          <li><b>Zéro Pollution radio</b> dénucléarisation</li>
+          <li><b>Zéro Torture électro</b> HAARP, un site américain de recherche sur l’ionosphère, démantelé</li>
+        </ul></section>
+        <section><h3>Énergie et technologie</h3><ul>
+          <li><b>Zéro Esso</b> pétrole remplacé par le « Vril »</li>
+          <li><b>Zéro Taco</b> voitures écologiques, thermiques dépolluées</li>
+          <li><b>Zéro Electro</b> électricité domestique et automobile « nocive » interdite</li>
+          <li><b>Zéro Wifio</b> wifi interdit</li>
+          <li><b>Zéro Ampulo</b> ampoules LED et « nocives » interdites</li>
+          <li><b>Zéro Alumtro</b> extinction automatique des lumières et des appareils</li>
+          <li><b>Zéro Bouchone</b> ubiquité et téléconférence</li>
+        </ul></section>
+        <section><h3>Vie quotidienne</h3><ul>
+          <li><b>Zéro Raso</b> rasoirs à lames jetables interdits</li>
+          <li><b>Zéro Dentifo</b> dentifrices non naturels interdits</li>
+          <li><b>Zéro Cosmetico</b> cosmétiques non naturels interdits</li>
+          <li><b>Zéro Mal de Peau</b> tissus allergènes et étouffants interdits</li>
+          <li><b>Zéro Lessivo</b> lessives chimiques interdites</li>
+          <li><b>Zéro Fungo</b> chaussures standard trop serrées interdites</li>
+        </ul></section>
+        <section><h3>Inclassable</h3><ul>
+          <li><b>Zéro Suppot</b> « chiante éliminée », sans autre précision</li>
+        </ul></section>
+      </div>
+      <p class="note">Les thèmes sont les nôtres : le programme donne les 72 mesures en deux listes, sans ordre. Quatre surnoms ne sont pas reproduits (« Zéro … ») : trois visent des groupes de personnes, le quatrième une autre candidate.</p>
+    </details>
+    <p class="note src">Le chiffrage : toujours en attente de transmission interstellaire. Source : <a href="https://2027presidentielle.fr/uploads/candidates/documents/Programme_Sylvain_Pierre_Durif_2027Presidentielle.pdf" target="_blank" rel="noopener">son programme (PDF, 14 pages)</a>, publié sur 2027presidentielle.fr.</p>
   </section>
 
   <section class="card">
@@ -179,7 +298,7 @@
     <a class="cta" href="./">Faire un pronostic cosmique</a>
   </section>
 
-  <p class="note">Page humoristique. Les faits cités viennent de Sud Radio, du Tribunal du Net, d’ÉlyséeScope et de Géopolitique Profonde (novembre 2026) ; les vaisseaux spatiaux, non. Les citations du jeu sont celles de Sylvain Durif, tirées de ses interviews publiques (source et minutage sous chaque citation) ; les coupures sont signalées par [...]. <span id="credit"></span></p>
+  <p class="note">Page humoristique. Les faits cités viennent de Sud Radio, du Tribunal du Net, d’ÉlyséeScope et de Géopolitique Profonde (novembre 2026), le programme de son PDF publié sur 2027presidentielle.fr (lu le 6 décembre 2026) ; les vaisseaux spatiaux, non. Les citations du jeu sont celles de Sylvain Durif, tirées de ses interviews publiques (source et minutage sous chaque citation) ; les coupures sont signalées par [...]. <span id="credit"></span></p>
 </main>
 <script src="data.js?v=24"></script>
 <script src="durif-quotes.js?v=2"></script>
