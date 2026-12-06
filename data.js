@@ -670,7 +670,7 @@ globalThis.P27.candidates = [
 ],
 [
 "Instagram",
-"https://www.instagram.com/thegreatmonarch666999/"
+"https://www.instagram.com/sylvainpierredurif369/"
 ],
 [
 "TikTok",
@@ -679,6 +679,10 @@ globalThis.P27.candidates = [
 [
 "YouTube",
 "https://www.youtube.com/@TheGreatMonarch"
+],
+[
+"Facebook",
+"https://www.facebook.com/SylvainPierreDurifLeGrandMonarqueLeChristCosmique"
 ]
 ],
 "program": [
