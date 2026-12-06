@@ -1,50 +1,48 @@
 # Simulateur 2027
 
-**[simulateur2027.fr](https://simulateur2027.fr)** : un site gratuit et non partisan pour se faire une idée de l'élection présidentielle française de 2027.
+**[simulateur2027.fr](https://simulateur2027.fr)**: a free, non-partisan website about the 2027 French presidential election. The website itself is in French.
 
-*English summary: a free, non-partisan website about the 2027 French presidential election. Visitors build their own two-round forecast from the latest polls, then play a 24-question game that matches their views with political thinkers, economists and the candidates. Static HTML, CSS and vanilla JavaScript, deployed on Vercel with two serverless functions.*
+## What the website does
 
-## Ce que fait le site
+**The forecast (3 min).** The visitor builds a scenario, from the right-wing primary to the second-round count:
+- which candidates run, and turnout;
+- first-round scores, starting from the latest published poll;
+- vote transfers from eliminated candidates, and turnout in the second round;
+- animated result, an image to share, a personal link, and the anonymous average of other visitors' forecasts.
 
-**Le simulateur (3 min).** Le visiteur construit son scénario, de la primaire de la droite au dépouillement du second tour :
-- choix des candidats en lice et de la participation ;
-- scores du premier tour, en partant du dernier sondage publié ;
-- reports de voix des éliminés et mobilisation au second tour ;
-- résultat animé, carte image à partager, lien personnel et moyenne anonyme des pronostics des autres visiteurs.
+**The thinkers game (11 min).** 24 questions in three parts: philosophy, economics, history. After each answer, the strongest objection to it. At the end:
+- the closest thinker and the closest economist among 51 (from Socrates to Piketty);
+- a position on seven political axes;
+- the candidate with the closest positions, calculated the same way for every candidate.
 
-**Le jeu des penseurs (11 min).** 24 dilemmes en trois parties : philosophie, économie, histoire. Après chaque réponse, l'objection la plus forte. À la fin :
-- le penseur et l'économiste les plus proches parmi 51 (de Socrate à Piketty) ;
-- une place sur sept axes politiques ;
-- le candidat dont les positions sont les plus proches, calculé de la même façon pour tous.
+**Information pages.** Candidate profiles, second-round match-ups, poll history, profiles of the 51 thinkers, method and sources.
 
-**Les pages d'information.** Fiches des candidats, duels de second tour, historique des sondages, fiches des 51 penseurs, méthode et sources.
+## Principles
 
-## Principes
+- **Neutrality**: the same rules for every candidate. Candidates are listed from right to left, as in poll tables, then ranked by score. No candidate is named in the game's questions.
+- **Sources**: starting figures come from published polls (pollster, date, sample size); candidates' positions are sourced.
+- **Privacy**: no account, no cookies, no identifier; anonymous audience measurement.
 
-- **Neutralité** : les mêmes règles pour tous les candidats, présentés de la droite à la gauche comme dans les tableaux de sondages, puis classés selon les scores ; aucun candidat nommé dans les questions du jeu.
-- **Sources** : chiffres de départ tirés des sondages publiés (institut, date, échantillon) ; positions des candidats sourcées.
-- **Vie privée** : aucun compte, aucun cookie, aucun identifiant ; mesure d'audience anonyme.
-
-## Technique
+## Technical overview
 
 | | |
 |---|---|
-| Interface | HTML, CSS et JavaScript sans framework, mobile d'abord, thème clair et sombre |
-| Données | `data.js` (candidats, sondages, reports), `philo-data.js` et `eco-data.js` (questions du jeu) |
-| Pages générées | fiches candidats, duels, sondages et penseurs produites par script à partir des données, pour le référencement |
-| Serveur | deux fonctions Vercel (`api/`) avec Upstash Redis : moyenne anonyme des pronostics, classement d'un mini-jeu |
-| Appli | installable sur téléphone (manifeste et service worker) |
-| Hébergement | Vercel, déploiement automatique à chaque mise à jour de ce dépôt |
+| Interface | HTML, CSS and JavaScript without a framework, mobile first, light and dark themes |
+| Data | `data.js` (candidates, polls, vote transfers), `philo-data.js` and `eco-data.js` (game questions) |
+| Generated pages | candidate, match-up, poll and thinker pages produced by a script from the data, for search engines |
+| Server | two Vercel functions (`api/`) with Upstash Redis: anonymous average of forecasts, leaderboard of a mini-game |
+| App | installable on a phone (manifest and service worker) |
+| Hosting | Vercel, deployed automatically on every update of this repository |
 
-## Fichiers principaux
+## Main files
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `index.html`, `app.js` | Accueil et simulateur |
-| `philosophie.html` | Le jeu des penseurs |
-| `common.js`, `pages.js` | Fonctions communes, pages candidats, duels et sondages |
-| `styles.css` | Le design |
-| `candidats/`, `second-tour/`, `penseurs/` | Pages générées |
-| `api/` | Fonctions serveur |
-| `sw.js`, `site.webmanifest` | Appli installable |
-| `vercel.json` | Adresses, en-têtes et cache |
+| `index.html`, `app.js` | Home page and forecast |
+| `philosophie.html` | Thinkers game |
+| `common.js`, `pages.js` | Shared functions; candidate, match-up and poll pages |
+| `styles.css` | Design |
+| `candidats/`, `second-tour/`, `penseurs/` | Generated pages |
+| `api/` | Server functions |
+| `sw.js`, `site.webmanifest` | Installable app |
+| `vercel.json` | Routes, headers and caching |
