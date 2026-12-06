@@ -659,13 +659,28 @@ globalThis.P27.candidates = [
 },
 "measures": [
 "Fiscalité supprimée et dettes effacées",
-"Désarmement total et prisons supprimées",
-"Pétrole remplacé par le « Vril », une énergie inventée par un roman de 1871",
-"Wifi, ampoules LED et rasoirs jetables interdits",
-"Homosexualité et transidentité interdites"
+"Désarmement total",
+"Wifi interdit et pétrole remplacé par le « Vril », une énergie inventée par un roman de 1871"
 ],
-"site": null,
-"socials": [],
+"site": "https://elvita2027.com/",
+"socials": [
+[
+"X",
+"https://x.com/GreatMonarch369"
+],
+[
+"Instagram",
+"https://www.instagram.com/thegreatmonarch666999/"
+],
+[
+"TikTok",
+"https://www.tiktok.com/@sylvainpierredurif369"
+],
+[
+"YouTube",
+"https://www.youtube.com/@TheGreatMonarch"
+]
+],
 "program": [
 "Programme « Zéro Défaut » (PDF, 14 pages, 72 mesures)",
 "https://2027presidentielle.fr/uploads/candidates/documents/Programme_Sylvain_Pierre_Durif_2027Presidentielle.pdf"
