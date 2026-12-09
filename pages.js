@@ -195,7 +195,7 @@
     h += '<section class="seo-sec"><h2>Ce que disent les sondages de second tour</h2>';
     if (polls.length) h += '<div class="table-scroll"><table><thead><tr><th>Institut</th><th>Terrain</th><th class="num">' + esc(A.short) + '</th><th class="num">' + esc(B.short) + "</th></tr></thead><tbody>" + polls.map(function (p) {
       var pa = p.a === a ? p.pa : p.pb, pb = 100 - pa;
-      return '<tr><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.org) + "</a> pour " + esc(p.for) + "</td><td>" + esc(p.field) + '</td><td class="num">' + pa + ' %</td><td class="num">' + pb + " %</td></tr>";
+      return '<tr><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.org) + "</a> pour " + esc(p.for) + "</td><td>" + esc(p.field) + '</td><td class="num">' + pp(pa) + ' %</td><td class="num">' + pp(pb) + " %</td></tr>";
     }).join("") + "</tbody></table></div>";
     else h += "<p>Aucun institut n’a encore publié d’hypothèse de second tour " + esc(A.short) + " – " + esc(B.short) + " parmi les sondages suivis par le site. Le simulateur extrapole à partir des reports mesurés sur d’autres duels.</p>";
     h += "</section>";
@@ -230,7 +230,7 @@
     function nm(o) { return esc(C[o.id].name) + " (" + pp(o.v) + " %)"; }
     var bref = "Dans le dernier sondage publié (" + esc(LP.org) + ", terrain du " + esc(LP.field).replace(/^(\d+)-(\d+)/, "$1 au $2") + "), <b>" + esc(C[top[0].id].name) + "</b> arrive en tête du premier tour avec <b>" + pp(top[0].v) + " %</b>, devant " + nm(top[1]) + ". " +
       "Suivent " + top.slice(2).map(nm).join(", ").replace(/, ([^,]*)$/, " et $1") + "." +
-      (r2a ? " Au second tour, l’institut mesure " + esc(C[r2a.a].name) + " à " + r2a.pa + " % face à " + esc(C[r2a.b].name) + " (" + r2a.pb + " %)." : "") +
+      (r2a ? " Au second tour, l’institut mesure " + esc(C[r2a.a].name) + " à " + pp(r2a.pa) + " % face à " + esc(C[r2a.b].name) + " (" + pp(r2a.pb) + " %)." : "") +
       " Le premier tour aura lieu le 18 avril 2027, le second le 2 mai.";
     var h = '<p class="section-label">Publié le ' + esc(LP.published) + " · mis à jour le " + esc(dateMaj) + '</p><h1 class="seo-h1">Le dernier sondage de la présidentielle 2027</h1>' +
       '<section class="seo-sec"><h2>En bref</h2><p>' + bref + "</p></section>" +
@@ -244,7 +244,7 @@
       '<p class="muted">Évolution : par rapport à la vague précédente du même institut' + (LP.evoRef ? ", la " + esc(LP.evoRef) : "") + ' (— : pas testé alors). Marge d’erreur : ' + esc(LP.margin) + '. <a href="' + esc(LP.url) + '" target="_blank" rel="noopener">Rapport complet de l’institut</a>.</p>';
     var r2 = D.r2Polls || [];
     if (r2.length) h += '<section class="seo-sec"><h2>Second tour</h2><ul class="seo-links">' + r2.map(function (p) {
-      return '<li><a href="' + duelURL(p.a, p.b) + '">' + esc(C[p.a].name) + " " + p.pa + " % – " + p.pb + " % " + esc(C[p.b].name) + '</a> <span class="muted">(' + esc(p.org) + ", " + esc(p.field) + ")</span></li>";
+      return '<li><a href="' + duelURL(p.a, p.b) + '">' + esc(C[p.a].name) + " " + pp(p.pa) + " % – " + pp(p.pb) + " % " + esc(C[p.b].name) + '</a> <span class="muted">(' + esc(p.org) + ", " + esc(p.field) + ")</span></li>";
     }).join("") + "</ul></section>";
     h += '<section class="seo-sec"><h2>L’évolution depuis l’été, tous instituts</h2><div class="chart-card"><div id="seoChart"></div></div><p class="muted">Moyenne glissante sur trois semaines des sondages publiés par tous les instituts.</p></section>' +
       (D.pollsNote ? '<p class="muted">' + esc(D.pollsNote) + "</p>" : "") +
