@@ -2,7 +2,7 @@
    Simulateur 2027 — données. Seul fichier à modifier pour mettre à jour les chiffres.
    ========================================================================== */
 globalThis.P27 = {
-  updated: "2026-12-09",
+  updated: "2026-12-11",
   assetVersion: "20261124a",
   // Dates officialisées en Conseil des ministres le 1er juillet 2026 (décret attendu au plus tard le 7 février 2027)
   countdown: [
@@ -60,27 +60,29 @@ globalThis.P27 = {
     retailleau: { lisnard: 39, lepen: 33, philippe: 28 }
   },
 
-  /* Dernier sondage publié : Toluna-Harris Interactive, vague 11 (rapport daté du 7 décembre, en ligne le 6). hyps[0] (14 candidatures, la plus large) = scores de départ.
-     Pas d'hypothèse « candidat unique » de la droite : Lisnard et Retailleau sont dans les 6 hypothèses ; seuls Attal, Philippe et Tondelier varient.
-     Chiffres : rapport Toluna (p. 12-27), recoupés avec le tableau Wikipédia. Marge donnée par l'institut : 1,4 à 2,9 points.
-     evo : évolution par rapport à la vague Harris du 18-19 novembre, même hypothèse (chiffres du rapport, p. 13). */
+  /* Dernier sondage publié : Ifop-Fiducial pour LCI et Sud Radio (10 décembre). hyps[0] (15 candidatures, la plus large, Polony comprise) = scores de départ.
+     Chiffres : rapport Ifop (p. 8-14), concordants avec la notice 10423 de la Commission des sondages. Arthaud : « - » (moins de 0,5 %) dans l’hypothèse large.
+     evo : évolution par rapport à la vague Ifop du 27-30 novembre, même hypothèse (rapport p. 9). */
   lastPoll: {
-    org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "2-3 décembre 2026", published: "7 décembre 2026", n: "2 103 inscrits",
-    margin: "1,4 à 2,9 points",
-    evoRef: "vague du 18-19 novembre 2026",
-    url: "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf",
+    org: "Ifop-Fiducial", for: "LCI et Sud Radio", field: "7-9 décembre 2026", published: "10 décembre 2026", n: "1 884 inscrits",
+    margin: "0,4 à 2,8 points",
+    evoRef: "vague du 27-30 novembre 2026",
+    url: "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
     hyps: [
-      { label: "Attal, Philippe et Tondelier (14 candidatures)", scores: {"arthaud": 1, "melenchon": 17, "roussel": 1, "tondelier": 1, "glucksmann": 9, "attal": 5, "philippe": 6, "villepin": 2, "retailleau": 4, "lisnard": 16, "dupontaignan": 1, "lepen": 31, "zemmour": 5, "riner": 1}, evo: {"arthaud": 0, "melenchon": -1, "roussel": 0, "tondelier": 0, "glucksmann": -2, "attal": 1, "philippe": -3, "villepin": 1, "retailleau": 0, "lisnard": 5, "dupontaignan": 0, "lepen": 0, "zemmour": 2, "riner": -3} },
-      { label: "Attal et Philippe, sans Tondelier (13 candidatures)", scores: {"arthaud": 1, "melenchon": 17, "roussel": 1, "glucksmann": 10, "attal": 5, "philippe": 6, "villepin": 2, "retailleau": 4, "lisnard": 16, "dupontaignan": 1, "lepen": 31, "zemmour": 5, "riner": 1} },
-      { label: "Philippe et Tondelier, sans Attal (13 candidatures)", scores: {"arthaud": 1, "melenchon": 18, "roussel": 1, "tondelier": 1, "glucksmann": 10, "philippe": 8, "villepin": 2, "retailleau": 3, "lisnard": 18, "dupontaignan": 1, "lepen": 32, "zemmour": 4, "riner": 1} },
-      { label: "Philippe, sans Attal ni Tondelier (12 candidatures)", scores: {"arthaud": 1, "melenchon": 18, "roussel": 2, "glucksmann": 10, "philippe": 8, "villepin": 2, "retailleau": 4, "lisnard": 17, "dupontaignan": 1, "lepen": 32, "zemmour": 4, "riner": 1} },
-      { label: "Attal et Tondelier, sans Philippe (13 candidatures)", scores: {"arthaud": 1, "melenchon": 17, "roussel": 2, "tondelier": 1, "glucksmann": 11, "attal": 6, "villepin": 2, "retailleau": 5, "lisnard": 16, "dupontaignan": 1, "lepen": 33, "zemmour": 4, "riner": 1} },
-      { label: "Attal, sans Philippe ni Tondelier (12 candidatures)", scores: {"arthaud": 1, "melenchon": 18, "roussel": 2, "glucksmann": 11, "attal": 6, "villepin": 2, "retailleau": 4, "lisnard": 17, "dupontaignan": 1, "lepen": 33, "zemmour": 4, "riner": 1} }
+      { label: "Hypothèse large (15 candidatures)", scores: {"arthaud": 0, "melenchon": 18, "roussel": 2, "tondelier": 1.5, "glucksmann": 10, "attal": 3, "philippe": 7, "villepin": 1.5, "retailleau": 2, "lisnard": 17, "dupontaignan": 1.5, "lepen": 31, "zemmour": 3, "riner": 1.5}, evo: {"arthaud": -0.5, "melenchon": 1, "roussel": 0.5, "tondelier": -0.5, "glucksmann": 2, "attal": 0, "philippe": -1, "villepin": -0.5, "retailleau": -1, "lisnard": 2, "dupontaignan": 0, "lepen": -3, "zemmour": 1, "riner": 0} },
+      { label: "Quatre candidats de la droite et du centre (12 candidatures)", scores: {"arthaud": 0.5, "melenchon": 18.5, "roussel": 2, "glucksmann": 11, "attal": 3, "philippe": 7, "villepin": 2, "retailleau": 2, "lisnard": 18, "dupontaignan": 1, "lepen": 32, "zemmour": 3} },
+      { label: "Philippe et Lisnard (10 candidatures)", scores: {"arthaud": 0.5, "melenchon": 18.5, "roussel": 2, "glucksmann": 12, "philippe": 9, "villepin": 3, "lisnard": 19, "dupontaignan": 1, "lepen": 32, "zemmour": 3} },
+      { label: "Philippe seul à droite et au centre (8 candidatures)", scores: {"arthaud": 1, "melenchon": 20, "roussel": 3.5, "glucksmann": 15.5, "philippe": 17, "dupontaignan": 3, "lepen": 35, "zemmour": 5} },
+      { label: "Lisnard seul à droite et au centre (8 candidatures)", scores: {"arthaud": 0.5, "melenchon": 21, "roussel": 3, "glucksmann": 15, "lisnard": 23, "dupontaignan": 2, "lepen": 32, "zemmour": 3.5} }
     ]
   },
   // Mentions de la loi n° 77-808 (art. 2) pour les sondages utilisés
   /* Sondages de second tour publiés (pa : score du candidat a, en % des exprimés) */
   r2Polls: [
+    { a: "lepen", b: "melenchon", pa: 67, pb: 33, org: "Ifop-Fiducial", for: "LCI et Sud Radio", field: "7-9 décembre 2026", url: "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf" },
+    { a: "lepen", b: "philippe", pa: 57, pb: 43, org: "Ifop-Fiducial", for: "LCI et Sud Radio", field: "7-9 décembre 2026", url: "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf" },
+    { a: "lepen", b: "glucksmann", pa: 56, pb: 44, org: "Ifop-Fiducial", for: "LCI et Sud Radio", field: "7-9 décembre 2026", url: "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf" },
+    { a: "lepen", b: "lisnard", pa: 50, pb: 50, org: "Ifop-Fiducial", for: "LCI et Sud Radio", field: "7-9 décembre 2026", url: "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf" },
     { a: "lepen", b: "melenchon", pa: 69, pb: 31, org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "2-3 décembre 2026", url: "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf" },
     { a: "lepen", b: "lisnard", pa: 50, pb: 50, org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "2-3 décembre 2026", url: "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf" },
     { a: "lepen", b: "melenchon", pa: 64, pb: 36, org: "Odoxa", for: "la Presse régionale, Public Sénat et Le Nouvel Obs", field: "2-3 décembre 2026", url: "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf" },
@@ -100,7 +102,9 @@ globalThis.P27 = {
     { a: "lepen", b: "melenchon", pa: 65, pb: 35, org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "18-19 novembre 2026", url: "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf" }
   ],
   polls: [
-    { org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "2-3 décembre 2026", n: "2 103 inscrits", use: "scores de départ (dernier sondage), courbes d’évolution, second tour", url: "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf" },
+    { org: "Ifop-Fiducial", for: "LCI et Sud Radio", field: "7-9 décembre 2026", n: "1 884 inscrits", use: "scores de départ (dernier sondage), courbes d’évolution, second tour", url: "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf" },
+    { org: "OpinionWay", for: "Les Echos et Radio Classique", field: "8-9 décembre 2026", n: "944 inscrits", use: "courbes d’évolution", url: "https://www.commission-des-sondages.fr/medias/fichiers/add/2455" },
+    { org: "Toluna-Harris Interactive", for: "M6, RTL et L’Express", field: "2-3 décembre 2026", n: "2 103 inscrits", use: "courbes d’évolution, second tour", url: "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf" },
     { org: "Odoxa", for: "la Presse régionale, Public Sénat et Le Nouvel Obs", field: "2-3 décembre 2026", n: "1 202 inscrits", use: "courbes d’évolution, second tour", url: "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf" },
     { org: "Ipsos bva-Cesi", for: "Cevipof, Fondation Jean-Jaurès, Institut Montaigne et Le Monde", field: "26 novembre-3 décembre 2026", n: "12 490 inscrits", use: "courbes d’évolution", url: "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf" },
     { org: "Ifop-Fiducial", for: "TF1-LCI, Le Figaro et Sud Radio", field: "27-30 novembre 2026", n: "1 694 inscrits", use: "courbes d’évolution, second tour", url: "https://www.sudradio.fr/sud-radio/exclusif-presidentielle-2027-lisnard-au-second-tour-en-cas-de-candidature-unique-droite-centre" },
@@ -136,7 +140,7 @@ globalThis.P27.candidates = [
 "family": "ED",
 "color": "#4A4E57",
 "colorDark": "#A7ADB8",
-"baseline": 5,
+"baseline": 3,
 "status": "Déclaré le 10 novembre 2026. Veut participer à la primaire de la droite, ce que refusent Retailleau et Attal.",
 "bio": "Essayiste et ancien journaliste politique, il a fondé Reconquête en 2021. Candidat en 2022, il a obtenu 7 % des voix au premier tour.",
 "site": "https://www.parti-reconquete.fr/",
@@ -170,7 +174,7 @@ globalThis.P27.candidates = [
 "family": "ED",
 "color": "#6B4FA0",
 "colorDark": "#A48BDA",
-"baseline": 1,
+"baseline": 1.5,
 "main": true,
 "status": "Déclaré le 19 septembre 2026, quatrième candidature. Cité par David Lisnard parmi les participants possibles d’une primaire élargie.",
 "bio": "Maire d’Yerres et président de Debout la France, parti souverainiste qu’il a fondé. Il a été candidat en 2012, 2017 et 2022.",
@@ -251,7 +255,7 @@ globalThis.P27.candidates = [
 "family": "D",
 "color": "#B0AD85",
 "colorDark": "#CFCB9E",
-"baseline": 16,
+"baseline": 17,
 "status": "Déclaré le 31 mars 2026, jour de son départ des Républicains. Favorable à une primaire ouverte à Édouard Philippe et à Éric Zemmour.",
 "bio": "Maire de Cannes depuis 2014 et président de l’Association des maires de France depuis 2021, il préside Nouvelle Énergie, un parti à la ligne économique libérale.",
 "site": "https://unenouvelleenergie.fr/",
@@ -285,7 +289,7 @@ globalThis.P27.candidates = [
 "family": "D",
 "color": "#0B6FB8",
 "colorDark": "#5BA6E0",
-"baseline": 4,
+"baseline": 2,
 "status": "Déclaré le 12 février 2026, investi par LR le 19 avril 2026. À l’origine de la proposition de primaire.",
 "bio": "Sénateur de la Vendée et président des Républicains depuis mai 2025, il a été ministre de l’Intérieur de septembre 2024 à octobre 2025.",
 "site": "https://republicains.fr/",
@@ -319,7 +323,7 @@ globalThis.P27.candidates = [
 "family": "C",
 "color": "#4FB3DE",
 "colorDark": "#7CCBEE",
-"baseline": 6,
+"baseline": 7,
 "status": "Déclaré le 3 septembre 2024. Refuse de participer à une primaire.",
 "bio": "Premier ministre de 2017 à 2020, il a fondé Horizons en 2021. Il est maire du Havre.",
 "site": "https://www.edouardphilippe.fr/",
@@ -369,7 +373,7 @@ globalThis.P27.candidates = [
 "family": "C",
 "color": "#3A4FD6",
 "colorDark": "#8C9BF2",
-"baseline": 5,
+"baseline": 3,
 "status": "Déclaré le 22 mai 2026. Participe aux discussions sur la primaire.",
 "bio": "Premier ministre de janvier à septembre 2024, après avoir été ministre de l’Éducation nationale. Député des Hauts-de-Seine, il est secrétaire général de Renaissance.",
 "site": "https://parti-renaissance.fr/",
@@ -403,7 +407,7 @@ globalThis.P27.candidates = [
 "family": "C",
 "color": "#8A7360",
 "colorDark": "#B8A08C",
-"baseline": 2,
+"baseline": 1.5,
 "status": "Déclaré le 20 novembre 2026.",
 "bio": "Premier ministre de 2005 à 2007 sous Jacques Chirac, après avoir été ministre des Affaires étrangères puis de l’Intérieur. Il a fondé La France humaniste en 2025.",
 "site": "https://parti-humaniste.fr/",
@@ -439,7 +443,7 @@ globalThis.P27.candidates = [
 "family": "IND",
 "color": "#E0712C",
 "colorDark": "#F0945A",
-"baseline": 1,
+"baseline": 1.5,
 "status": "Déclaré le 9 novembre 2026. Se dit « ni de droite, ni de gauche ».",
 "bio": "Judoka, quintuple champion olympique et onze fois champion du monde. Il n’a jamais exercé de mandat électif.",
 "site": null,
@@ -473,7 +477,7 @@ globalThis.P27.candidates = [
 "family": "GM",
 "color": "#F0168A",
 "colorDark": "#FF5CAD",
-"baseline": 9,
+"baseline": 10,
 "status": "Vainqueur de la primaire du PS, de Place publique et de la GRS le 11 octobre 2026 (66 %).",
 "bio": "Député européen depuis 2019, il a cofondé Place publique en 2018 et conduit la liste PS-Place publique aux européennes de 2024.",
 "site": "https://glucks2027.fr/",
@@ -506,7 +510,7 @@ globalThis.P27.candidates = [
 "family": "GR",
 "color": "#C8372D",
 "colorDark": "#E8685F",
-"baseline": 17,
+"baseline": 18,
 "status": "Déclaré le 3 mai 2026.",
 "bio": "Fondateur de La France insoumise, il se présente pour la quatrième fois après 2012, 2017 et 2022, où il était arrivé troisième.",
 "site": "https://melenchon2027.fr/",
@@ -556,7 +560,7 @@ globalThis.P27.candidates = [
 "family": "GM",
 "color": "#2E9654",
 "colorDark": "#5CC283",
-"baseline": 1,
+"baseline": 1.5,
 "feminine": true,
 "status": "Investie en décembre 2025. A annoncé le 30 novembre 2026 un accord avec LFI pour faire gagner Jean-Luc Mélenchon ; les adhérents écologistes votent du 10 au 13 décembre sur cet accord et le maintien de sa candidature.",
 "bio": "Secrétaire nationale des Écologistes depuis décembre 2022, elle a été conseillère municipale d’opposition à Hénin-Beaumont.",
@@ -589,7 +593,7 @@ globalThis.P27.candidates = [
 "family": "GR",
 "color": "#9B1C1C",
 "colorDark": "#E0605A",
-"baseline": 1,
+"baseline": 2,
 "status": "Investi par les adhérents du PCF en septembre 2026 (72 %).",
 "bio": "Secrétaire national du PCF depuis 2018 et maire de Saint-Amand-les-Eaux, il avait obtenu 2,3 % à la présidentielle de 2022.",
 "site": "https://www.pcf.fr/",
@@ -622,7 +626,7 @@ globalThis.P27.candidates = [
 "family": "GR",
 "color": "#B5174D",
 "colorDark": "#E0577F",
-"baseline": 1,
+"baseline": 0,
 "main": true,
 "feminine": true,
 "status": "Déclarée le 8 décembre 2025, quatrième candidature.",
@@ -697,4 +701,4 @@ globalThis.P27.candidates = [
 ]
 }
 ];
-globalThis.P27.series = [["Ifop","2026-07-08",{"arthaud":0.5,"melenchon":15.0,"roussel":2.5,"tondelier":3.8,"glucksmann":10.5,"attal":15.0,"retailleau":9.0,"dupontaignan":2.0,"lepen":36.0,"zemmour":3.8,"philippe":19.0}],["Harris","2026-07-08",{"arthaud":1.0,"melenchon":16.0,"roussel":2.6,"tondelier":3.4,"attal":13.3,"retailleau":8.0,"dupontaignan":1.2,"lepen":35.2,"zemmour":4.2,"philippe":18.0,"glucksmann":10.7}],["OpinionWay","2026-07-09",{"arthaud":0.8,"melenchon":14.3,"roussel":2.0,"tondelier":4.7,"glucksmann":9.3,"attal":11.5,"philippe":20.0,"retailleau":9.7,"lepen":35.0,"zemmour":3.3}],["Verian","2026-07-10",{"melenchon":15.0,"roussel":2.0,"glucksmann":11.0,"attal":8.0,"philippe":17.0,"retailleau":7.0,"lepen":37.0,"zemmour":3.0}],["Elabe","2026-07-11",{"arthaud":1.4,"melenchon":14.9,"roussel":2.5,"tondelier":3.8,"glucksmann":10.0,"philippe":16.9,"retailleau":9.2,"dupontaignan":1.5,"lepen":34.8,"zemmour":3.1,"villepin":3.0,"attal":12.2}],["Harris","2026-08-24",{"arthaud":1.0,"melenchon":16.8,"roussel":2.6,"tondelier":3.4,"attal":12.3,"retailleau":7.6,"dupontaignan":2.2,"lepen":36.0,"zemmour":3.6,"philippe":16.7,"glucksmann":10.3}],["Ifop","2026-08-26",{"arthaud":1.0,"melenchon":17.5,"roussel":3.0,"tondelier":3.0,"glucksmann":14.7,"attal":12.3,"philippe":18.1,"retailleau":8.6,"dupontaignan":1.9,"lepen":33.7,"zemmour":3.1}],["Elabe","2026-08-29",{"arthaud":1.6,"melenchon":14.2,"roussel":3.5,"tondelier":3.6,"glucksmann":12.7,"philippe":17.9,"retailleau":7.5,"dupontaignan":2.5,"lepen":34.4,"zemmour":4.1,"villepin":2.3,"attal":10.3,"lisnard":3.2}],["Cluster17","2026-08-31",{"arthaud":1.0,"melenchon":18.0,"roussel":2.0,"tondelier":3.0,"glucksmann":10.0,"philippe":18.0,"retailleau":9.0,"dupontaignan":3.5,"lepen":30.0,"zemmour":4.0,"villepin":3.5,"attal":14.0}],["Ipsos","2026-09-05",{"arthaud":0.8,"melenchon":15.8,"roussel":2.9,"tondelier":4.5,"glucksmann":12.5,"attal":11.4,"philippe":18.1,"retailleau":7.8,"dupontaignan":2.2,"lepen":34.8,"zemmour":3.1}],["Cluster17","2026-09-05",{"arthaud":1.0,"melenchon":17.7,"roussel":2.0,"tondelier":2.2,"glucksmann":11.3,"philippe":17.5,"retailleau":7.7,"dupontaignan":2.7,"lepen":30.2,"zemmour":3.5,"villepin":3.7,"attal":13.5,"lisnard":4.0}],["OpinionWay","2026-09-07",{"arthaud":1.0,"melenchon":16.7,"roussel":2.7,"tondelier":3.7,"glucksmann":12.0,"attal":10.0,"retailleau":8.7,"lepen":34.0,"zemmour":3.0,"philippe":17.5}],["OpinionWay","2026-09-10",{"arthaud":0.8,"melenchon":15.0,"roussel":1.7,"tondelier":3.3,"glucksmann":10.3,"attal":11.0,"philippe":17.0,"retailleau":10.0,"dupontaignan":2.3,"lepen":34.0,"zemmour":4.0}],["OpinionWay","2026-09-11",{"arthaud":0.8,"melenchon":16.7,"roussel":3.0,"tondelier":3.0,"attal":7.7,"philippe":15.7,"retailleau":7.0,"dupontaignan":2.3,"lepen":33.0,"zemmour":2.0,"lisnard":2.0,"glucksmann":9.0}],["Ipsos","2026-09-13",{"arthaud":0.5,"melenchon":16.1,"roussel":2.9,"tondelier":4.8,"glucksmann":12.5,"attal":10.5,"philippe":17.1,"retailleau":8.3,"dupontaignan":2.1,"lepen":34.0,"zemmour":4.2}],["Harris","2026-09-14",{"arthaud":1.0,"melenchon":16.8,"roussel":2.6,"tondelier":3.4,"attal":12.3,"retailleau":8.4,"dupontaignan":2.2,"lepen":34.2,"zemmour":5.0,"philippe":16.7,"glucksmann":10.3}],["OpinionWay","2026-09-15",{"arthaud":1.0,"melenchon":16.0,"roussel":2.0,"tondelier":3.0,"glucksmann":12.0,"attal":7.0,"philippe":15.0,"retailleau":7.0,"lepen":34.0,"zemmour":3.0}],["YouGov","2026-09-23",{"arthaud":1.0,"melenchon":16.7,"roussel":2.2,"tondelier":3.7,"glucksmann":7.8,"attal":10.0,"philippe":12.8,"retailleau":8.2,"dupontaignan":2.0,"lepen":34.8,"zemmour":5.5,"lisnard":2.0,"villepin":2.0}],["Cluster17","2026-09-24",{"arthaud":0.7,"melenchon":19.5,"roussel":2.5,"tondelier":2.7,"glucksmann":13.0,"philippe":19.2,"retailleau":8.2,"dupontaignan":3.3,"lepen":30.7,"zemmour":3.5,"attal":13.5,"lisnard":5.0}],["Harris","2026-09-28",{"arthaud":1.0,"melenchon":17.4,"roussel":2.4,"tondelier":3.6,"attal":10.0,"retailleau":8.8,"dupontaignan":2.0,"lepen":35.4,"zemmour":5.2,"philippe":15.0,"glucksmann":10.3}],["Ifop","2026-09-30",{"arthaud":0.8,"melenchon":15.8,"roussel":2.9,"tondelier":4.6,"glucksmann":11.0,"attal":11.8,"philippe":20.9,"retailleau":8.1,"dupontaignan":1.3,"lepen":34.0,"zemmour":3.8,"lisnard":3.5,"villepin":2.0}],["Ifop","2026-10-06",{"arthaud":0.5,"melenchon":17.0,"roussel":2.0,"tondelier":3.0,"glucksmann":9.0,"attal":7.0,"philippe":14.0,"retailleau":6.5,"dupontaignan":2.0,"lepen":35.0,"zemmour":4.0}],["Harris","2026-10-12",{"arthaud":1.0,"melenchon":18.2,"roussel":2.2,"tondelier":3.4,"attal":9.7,"retailleau":8.4,"dupontaignan":2.0,"lepen":36.0,"zemmour":4.6,"philippe":15.7,"glucksmann":10.3}],["Ifop","2026-10-14",{"arthaud":0.2,"melenchon":16.2,"roussel":2.5,"tondelier":2.1,"glucksmann":13.8,"attal":8.0,"philippe":15.0,"retailleau":6.5,"lisnard":6.0,"dupontaignan":1.8,"lepen":34.2,"zemmour":3.0,"villepin":1.5}],["Odoxa","2026-10-14",{"arthaud":0.8,"melenchon":18.2,"roussel":2.0,"tondelier":3.2,"glucksmann":10.0,"philippe":17.0,"retailleau":7.8,"dupontaignan":2.0,"lepen":37.5,"zemmour":4.5,"attal":11.0}],["OpinionWay","2026-10-15",{"arthaud":0.9,"melenchon":14.8,"roussel":2.0,"tondelier":2.8,"glucksmann":14.2,"attal":7.7,"philippe":13.0,"retailleau":7.5,"lisnard":4.0,"dupontaignan":1.8,"lepen":35.5,"zemmour":4.2}],["Elabe","2026-10-17",{"arthaud":0.8,"melenchon":15.5,"roussel":1.5,"tondelier":2.6,"glucksmann":15.8,"philippe":15.5,"retailleau":7.8,"dupontaignan":2.6,"lepen":32.4,"zemmour":3.3,"villepin":2.5,"attal":8.2,"lisnard":6.0,"polony":1.5}],["Cluster17","2026-10-18",{"arthaud":0.8,"melenchon":19.7,"roussel":1.9,"tondelier":2.0,"glucksmann":13.7,"philippe":18.5,"retailleau":12.2,"lisnard":12.0,"dupontaignan":2.7,"lepen":34.4,"zemmour":4.3,"attal":17.0}],["YouGov","2026-10-18",{"arthaud":0.2,"melenchon":14.8,"roussel":2.8,"tondelier":5.8,"glucksmann":12.8,"attal":7.3,"philippe":11.5,"retailleau":6.8,"dupontaignan":2.8,"lepen":36.2,"zemmour":3.6,"lisnard":4.0,"villepin":1.0}],["Ifop","2026-10-20",{"arthaud":0.4,"melenchon":16.6,"roussel":2.2,"tondelier":2.9,"glucksmann":13.8,"attal":6.6,"philippe":13.4,"retailleau":6.2,"dupontaignan":1.9,"lepen":36.2,"zemmour":3.2,"lisnard":6.2,"villepin":1.5,"polony":1.0}],["OpinionWay","2026-10-22",{"arthaud":0.5,"melenchon":16.0,"roussel":1.0,"tondelier":1.0,"glucksmann":13.0,"attal":4.0,"philippe":12.0,"retailleau":6.0,"lisnard":6.0,"dupontaignan":1.0,"lepen":36.0,"zemmour":4.0}],["Harris","2026-10-23",{"arthaud":1.0,"melenchon":17.4,"roussel":1.8,"tondelier":2.0,"glucksmann":12.8,"philippe":14.7,"retailleau":6.2,"lisnard":7.5,"dupontaignan":1.6,"lepen":34.2,"zemmour":5.4,"villepin":1.5,"attal":8.7}],["Ipsos","2026-10-24",{"arthaud":0.5,"melenchon":17.0,"roussel":2.2,"tondelier":3.5,"glucksmann":13.9,"attal":6.8,"philippe":14.0,"retailleau":8.1,"dupontaignan":1.8,"lepen":33.1,"zemmour":4.4,"lisnard":6.5}],["Cluster17","2026-10-26",{"arthaud":0.5,"melenchon":19.2,"roussel":2.0,"tondelier":2.2,"glucksmann":13.5,"philippe":16.5,"retailleau":8.3,"dupontaignan":3.2,"lepen":32.0,"zemmour":3.8,"attal":12.0,"lisnard":8.0}],["Ifop","2026-11-03",{"arthaud":0.6,"melenchon":17.6,"roussel":1.9,"tondelier":3.1,"glucksmann":11.4,"attal":7.0,"philippe":13.2,"retailleau":5.3,"lisnard":7.8,"dupontaignan":1.9,"lepen":36.0,"zemmour":4.2}],["Harris","2026-11-09",{"arthaud":1.0,"melenchon":18.8,"roussel":1.6,"tondelier":2.2,"glucksmann":11.8,"philippe":12.3,"retailleau":7.2,"lisnard":9.0,"dupontaignan":1.6,"lepen":35.4,"zemmour":3.6,"villepin":2.0,"attal":8.3}],["Cluster17","2026-11-11",{"arthaud":0.5,"melenchon":20.0,"roussel":2.0,"tondelier":1.4,"glucksmann":10.1,"philippe":10.8,"retailleau":5.4,"lisnard":9.5,"dupontaignan":2.5,"lepen":29.8,"zemmour":2.8,"attal":6.5,"polony":2.5,"riner":2.0,"villepin":1.0}],["OpinionWay","2026-11-12",{"arthaud":1.0,"melenchon":16.0,"roussel":1.5,"tondelier":3.0,"glucksmann":10.5,"attal":3.5,"philippe":12.0,"retailleau":4.5,"lisnard":9.5,"dupontaignan":2.0,"lepen":31.5,"zemmour":2.5,"riner":4.0}],["OpinionWay","2026-11-13",{"arthaud":1.0,"melenchon":16.3,"roussel":1.3,"tondelier":3.0,"glucksmann":12.0,"attal":7.0,"philippe":11.5,"retailleau":4.7,"lisnard":11.0,"dupontaignan":1.3,"lepen":34.0,"zemmour":3.0}],["Elabe","2026-11-14",{"arthaud":0.6,"melenchon":17.5,"roussel":2.0,"tondelier":3.1,"glucksmann":13.1,"philippe":12.4,"retailleau":5.8,"dupontaignan":2.7,"lepen":32.4,"zemmour":3.9,"villepin":2.8,"attal":7.0,"lisnard":9.2,"polony":1.5,"riner":4.5}],["Ifop","2026-11-18",{"arthaud":0.3,"melenchon":18.8,"roussel":2.0,"tondelier":2.5,"glucksmann":10.2,"attal":5.8,"philippe":12.4,"retailleau":4.8,"lisnard":10.0,"dupontaignan":1.8,"lepen":34.3,"zemmour":3.1,"polony":1.0,"riner":4.0,"villepin":1.5}],["YouGov","2026-11-19",{"arthaud":1.0,"melenchon":19.2,"roussel":2.4,"tondelier":4.8,"glucksmann":10.0,"attal":5.3,"philippe":10.0,"retailleau":6.8,"lisnard":9.5,"dupontaignan":1.8,"lepen":34.2,"zemmour":3.2,"riner":3.0,"villepin":2.0}],["Harris","2026-11-19",{"arthaud":1.0,"melenchon":18.7,"roussel":1.0,"tondelier":1.3,"glucksmann":11.0,"attal":5.5,"philippe":9.5,"villepin":1.7,"lisnard":11.3,"retailleau":4.3,"dupontaignan":1.0,"lepen":30.7,"zemmour":3.7,"riner":4.3}],["OpinionWay","2026-11-26",{"arthaud":1.0,"melenchon":16.0,"roussel":2.0,"tondelier":1.0,"glucksmann":10.0,"attal":4.0,"philippe":8.0,"villepin":2.0,"lisnard":12.0,"retailleau":4.0,"dupontaignan":2.0,"lepen":33.0,"zemmour":3.0,"riner":2.0}],["Cluster17","2026-11-26",{"arthaud":0.6,"melenchon":21.2,"roussel":2.2,"tondelier":2.3,"glucksmann":11.6,"attal":2.5,"philippe":11.0,"villepin":3.0,"lisnard":13.3,"retailleau":5.3,"dupontaignan":2.8,"lepen":31.3,"zemmour":3.2,"polony":2.0,"riner":2.0}],["Ifop","2026-11-30",{"arthaud":0.9,"melenchon":19.0,"roussel":2.6,"tondelier":2.2,"glucksmann":12.2,"attal":6.5,"philippe":11.2,"villepin":2.0,"retailleau":6.3,"lisnard":17.1,"dupontaignan":2.4,"lepen":35.9,"zemmour":3.1,"riner":1.5}],["Ipsos","2026-12-03",{"arthaud":0.5,"melenchon":17.5,"roussel":2.0,"tondelier":2.9,"glucksmann":12.6,"attal":5.5,"philippe":9.7,"villepin":3.3,"retailleau":6.3,"lisnard":15.3,"dupontaignan":2.0,"lepen":31.5,"zemmour":3.2,"polony":1.0,"riner":2.2}],["Harris","2026-12-03",{"arthaud":1.0,"melenchon":17.5,"roussel":1.5,"tondelier":1.0,"glucksmann":10.2,"attal":5.5,"philippe":7.0,"villepin":2.0,"retailleau":4.0,"lisnard":16.7,"dupontaignan":1.0,"lepen":32.0,"zemmour":4.3,"riner":1.0}],["Odoxa","2026-12-03",{"arthaud":0.8,"melenchon":20.5,"roussel":1.0,"tondelier":1.7,"glucksmann":12.8,"philippe":12.3,"lisnard":18.8,"dupontaignan":2.0,"lepen":33.0,"zemmour":4.3,"riner":3.2}]];
+globalThis.P27.series = [["Ifop","2026-07-08",{"arthaud":0.5,"melenchon":15.0,"roussel":2.5,"tondelier":3.8,"glucksmann":10.5,"attal":15.0,"retailleau":9.0,"dupontaignan":2.0,"lepen":36.0,"zemmour":3.8,"philippe":19.0}],["Harris","2026-07-08",{"arthaud":1.0,"melenchon":16.0,"roussel":2.6,"tondelier":3.4,"attal":13.3,"retailleau":8.0,"dupontaignan":1.2,"lepen":35.2,"zemmour":4.2,"philippe":18.0,"glucksmann":10.7}],["OpinionWay","2026-07-09",{"arthaud":0.8,"melenchon":14.3,"roussel":2.0,"tondelier":4.7,"glucksmann":9.3,"attal":11.5,"philippe":20.0,"retailleau":9.7,"lepen":35.0,"zemmour":3.3}],["Verian","2026-07-10",{"melenchon":15.0,"roussel":2.0,"glucksmann":11.0,"attal":8.0,"philippe":17.0,"retailleau":7.0,"lepen":37.0,"zemmour":3.0}],["Elabe","2026-07-11",{"arthaud":1.4,"melenchon":14.9,"roussel":2.5,"tondelier":3.8,"glucksmann":10.0,"philippe":16.9,"retailleau":9.2,"dupontaignan":1.5,"lepen":34.8,"zemmour":3.1,"villepin":3.0,"attal":12.2}],["Harris","2026-08-24",{"arthaud":1.0,"melenchon":16.8,"roussel":2.6,"tondelier":3.4,"attal":12.3,"retailleau":7.6,"dupontaignan":2.2,"lepen":36.0,"zemmour":3.6,"philippe":16.7,"glucksmann":10.3}],["Ifop","2026-08-26",{"arthaud":1.0,"melenchon":17.5,"roussel":3.0,"tondelier":3.0,"glucksmann":14.7,"attal":12.3,"philippe":18.1,"retailleau":8.6,"dupontaignan":1.9,"lepen":33.7,"zemmour":3.1}],["Elabe","2026-08-29",{"arthaud":1.6,"melenchon":14.2,"roussel":3.5,"tondelier":3.6,"glucksmann":12.7,"philippe":17.9,"retailleau":7.5,"dupontaignan":2.5,"lepen":34.4,"zemmour":4.1,"villepin":2.3,"attal":10.3,"lisnard":3.2}],["Cluster17","2026-08-31",{"arthaud":1.0,"melenchon":18.0,"roussel":2.0,"tondelier":3.0,"glucksmann":10.0,"philippe":18.0,"retailleau":9.0,"dupontaignan":3.5,"lepen":30.0,"zemmour":4.0,"villepin":3.5,"attal":14.0}],["Ipsos","2026-09-05",{"arthaud":0.8,"melenchon":15.8,"roussel":2.9,"tondelier":4.5,"glucksmann":12.5,"attal":11.4,"philippe":18.1,"retailleau":7.8,"dupontaignan":2.2,"lepen":34.8,"zemmour":3.1}],["Cluster17","2026-09-05",{"arthaud":1.0,"melenchon":17.7,"roussel":2.0,"tondelier":2.2,"glucksmann":11.3,"philippe":17.5,"retailleau":7.7,"dupontaignan":2.7,"lepen":30.2,"zemmour":3.5,"villepin":3.7,"attal":13.5,"lisnard":4.0}],["OpinionWay","2026-09-07",{"arthaud":1.0,"melenchon":16.7,"roussel":2.7,"tondelier":3.7,"glucksmann":12.0,"attal":10.0,"retailleau":8.7,"lepen":34.0,"zemmour":3.0,"philippe":17.5}],["OpinionWay","2026-09-10",{"arthaud":0.8,"melenchon":15.0,"roussel":1.7,"tondelier":3.3,"glucksmann":10.3,"attal":11.0,"philippe":17.0,"retailleau":10.0,"dupontaignan":2.3,"lepen":34.0,"zemmour":4.0}],["OpinionWay","2026-09-11",{"arthaud":0.8,"melenchon":16.7,"roussel":3.0,"tondelier":3.0,"attal":7.7,"philippe":15.7,"retailleau":7.0,"dupontaignan":2.3,"lepen":33.0,"zemmour":2.0,"lisnard":2.0,"glucksmann":9.0}],["Ipsos","2026-09-13",{"arthaud":0.5,"melenchon":16.1,"roussel":2.9,"tondelier":4.8,"glucksmann":12.5,"attal":10.5,"philippe":17.1,"retailleau":8.3,"dupontaignan":2.1,"lepen":34.0,"zemmour":4.2}],["Harris","2026-09-14",{"arthaud":1.0,"melenchon":16.8,"roussel":2.6,"tondelier":3.4,"attal":12.3,"retailleau":8.4,"dupontaignan":2.2,"lepen":34.2,"zemmour":5.0,"philippe":16.7,"glucksmann":10.3}],["OpinionWay","2026-09-15",{"arthaud":1.0,"melenchon":16.0,"roussel":2.0,"tondelier":3.0,"glucksmann":12.0,"attal":7.0,"philippe":15.0,"retailleau":7.0,"lepen":34.0,"zemmour":3.0}],["YouGov","2026-09-23",{"arthaud":1.0,"melenchon":16.7,"roussel":2.2,"tondelier":3.7,"glucksmann":7.8,"attal":10.0,"philippe":12.8,"retailleau":8.2,"dupontaignan":2.0,"lepen":34.8,"zemmour":5.5,"lisnard":2.0,"villepin":2.0}],["Cluster17","2026-09-24",{"arthaud":0.7,"melenchon":19.5,"roussel":2.5,"tondelier":2.7,"glucksmann":13.0,"philippe":19.2,"retailleau":8.2,"dupontaignan":3.3,"lepen":30.7,"zemmour":3.5,"attal":13.5,"lisnard":5.0}],["Harris","2026-09-28",{"arthaud":1.0,"melenchon":17.4,"roussel":2.4,"tondelier":3.6,"attal":10.0,"retailleau":8.8,"dupontaignan":2.0,"lepen":35.4,"zemmour":5.2,"philippe":15.0,"glucksmann":10.3}],["Ifop","2026-09-30",{"arthaud":0.8,"melenchon":15.8,"roussel":2.9,"tondelier":4.6,"glucksmann":11.0,"attal":11.8,"philippe":20.9,"retailleau":8.1,"dupontaignan":1.3,"lepen":34.0,"zemmour":3.8,"lisnard":3.5,"villepin":2.0}],["Ifop","2026-10-06",{"arthaud":0.5,"melenchon":17.0,"roussel":2.0,"tondelier":3.0,"glucksmann":9.0,"attal":7.0,"philippe":14.0,"retailleau":6.5,"dupontaignan":2.0,"lepen":35.0,"zemmour":4.0}],["Harris","2026-10-12",{"arthaud":1.0,"melenchon":18.2,"roussel":2.2,"tondelier":3.4,"attal":9.7,"retailleau":8.4,"dupontaignan":2.0,"lepen":36.0,"zemmour":4.6,"philippe":15.7,"glucksmann":10.3}],["Ifop","2026-10-14",{"arthaud":0.2,"melenchon":16.2,"roussel":2.5,"tondelier":2.1,"glucksmann":13.8,"attal":8.0,"philippe":15.0,"retailleau":6.5,"lisnard":6.0,"dupontaignan":1.8,"lepen":34.2,"zemmour":3.0,"villepin":1.5}],["Odoxa","2026-10-14",{"arthaud":0.8,"melenchon":18.2,"roussel":2.0,"tondelier":3.2,"glucksmann":10.0,"philippe":17.0,"retailleau":7.8,"dupontaignan":2.0,"lepen":37.5,"zemmour":4.5,"attal":11.0}],["OpinionWay","2026-10-15",{"arthaud":0.9,"melenchon":14.8,"roussel":2.0,"tondelier":2.8,"glucksmann":14.2,"attal":7.7,"philippe":13.0,"retailleau":7.5,"lisnard":4.0,"dupontaignan":1.8,"lepen":35.5,"zemmour":4.2}],["Elabe","2026-10-17",{"arthaud":0.8,"melenchon":15.5,"roussel":1.5,"tondelier":2.6,"glucksmann":15.8,"philippe":15.5,"retailleau":7.8,"dupontaignan":2.6,"lepen":32.4,"zemmour":3.3,"villepin":2.5,"attal":8.2,"lisnard":6.0,"polony":1.5}],["Cluster17","2026-10-18",{"arthaud":0.8,"melenchon":19.7,"roussel":1.9,"tondelier":2.0,"glucksmann":13.7,"philippe":18.5,"retailleau":12.2,"lisnard":12.0,"dupontaignan":2.7,"lepen":34.4,"zemmour":4.3,"attal":17.0}],["YouGov","2026-10-18",{"arthaud":0.2,"melenchon":14.8,"roussel":2.8,"tondelier":5.8,"glucksmann":12.8,"attal":7.3,"philippe":11.5,"retailleau":6.8,"dupontaignan":2.8,"lepen":36.2,"zemmour":3.6,"lisnard":4.0,"villepin":1.0}],["Ifop","2026-10-20",{"arthaud":0.4,"melenchon":16.6,"roussel":2.2,"tondelier":2.9,"glucksmann":13.8,"attal":6.6,"philippe":13.4,"retailleau":6.2,"dupontaignan":1.9,"lepen":36.2,"zemmour":3.2,"lisnard":6.2,"villepin":1.5,"polony":1.0}],["OpinionWay","2026-10-22",{"arthaud":0.5,"melenchon":16.0,"roussel":1.0,"tondelier":1.0,"glucksmann":13.0,"attal":4.0,"philippe":12.0,"retailleau":6.0,"lisnard":6.0,"dupontaignan":1.0,"lepen":36.0,"zemmour":4.0}],["Harris","2026-10-23",{"arthaud":1.0,"melenchon":17.4,"roussel":1.8,"tondelier":2.0,"glucksmann":12.8,"philippe":14.7,"retailleau":6.2,"lisnard":7.5,"dupontaignan":1.6,"lepen":34.2,"zemmour":5.4,"villepin":1.5,"attal":8.7}],["Ipsos","2026-10-24",{"arthaud":0.5,"melenchon":17.0,"roussel":2.2,"tondelier":3.5,"glucksmann":13.9,"attal":6.8,"philippe":14.0,"retailleau":8.1,"dupontaignan":1.8,"lepen":33.1,"zemmour":4.4,"lisnard":6.5}],["Cluster17","2026-10-26",{"arthaud":0.5,"melenchon":19.2,"roussel":2.0,"tondelier":2.2,"glucksmann":13.5,"philippe":16.5,"retailleau":8.3,"dupontaignan":3.2,"lepen":32.0,"zemmour":3.8,"attal":12.0,"lisnard":8.0}],["Ifop","2026-11-03",{"arthaud":0.6,"melenchon":17.6,"roussel":1.9,"tondelier":3.1,"glucksmann":11.4,"attal":7.0,"philippe":13.2,"retailleau":5.3,"lisnard":7.8,"dupontaignan":1.9,"lepen":36.0,"zemmour":4.2}],["Harris","2026-11-09",{"arthaud":1.0,"melenchon":18.8,"roussel":1.6,"tondelier":2.2,"glucksmann":11.8,"philippe":12.3,"retailleau":7.2,"lisnard":9.0,"dupontaignan":1.6,"lepen":35.4,"zemmour":3.6,"villepin":2.0,"attal":8.3}],["Cluster17","2026-11-11",{"arthaud":0.5,"melenchon":20.0,"roussel":2.0,"tondelier":1.4,"glucksmann":10.1,"philippe":10.8,"retailleau":5.4,"lisnard":9.5,"dupontaignan":2.5,"lepen":29.8,"zemmour":2.8,"attal":6.5,"polony":2.5,"riner":2.0,"villepin":1.0}],["OpinionWay","2026-11-12",{"arthaud":1.0,"melenchon":16.0,"roussel":1.5,"tondelier":3.0,"glucksmann":10.5,"attal":3.5,"philippe":12.0,"retailleau":4.5,"lisnard":9.5,"dupontaignan":2.0,"lepen":31.5,"zemmour":2.5,"riner":4.0}],["OpinionWay","2026-11-13",{"arthaud":1.0,"melenchon":16.3,"roussel":1.3,"tondelier":3.0,"glucksmann":12.0,"attal":7.0,"philippe":11.5,"retailleau":4.7,"lisnard":11.0,"dupontaignan":1.3,"lepen":34.0,"zemmour":3.0}],["Elabe","2026-11-14",{"arthaud":0.6,"melenchon":17.5,"roussel":2.0,"tondelier":3.1,"glucksmann":13.1,"philippe":12.4,"retailleau":5.8,"dupontaignan":2.7,"lepen":32.4,"zemmour":3.9,"villepin":2.8,"attal":7.0,"lisnard":9.2,"polony":1.5,"riner":4.5}],["Ifop","2026-11-18",{"arthaud":0.3,"melenchon":18.8,"roussel":2.0,"tondelier":2.5,"glucksmann":10.2,"attal":5.8,"philippe":12.4,"retailleau":4.8,"lisnard":10.0,"dupontaignan":1.8,"lepen":34.3,"zemmour":3.1,"polony":1.0,"riner":4.0,"villepin":1.5}],["YouGov","2026-11-19",{"arthaud":1.0,"melenchon":19.2,"roussel":2.4,"tondelier":4.8,"glucksmann":10.0,"attal":5.3,"philippe":10.0,"retailleau":6.8,"lisnard":9.5,"dupontaignan":1.8,"lepen":34.2,"zemmour":3.2,"riner":3.0,"villepin":2.0}],["Harris","2026-11-19",{"arthaud":1.0,"melenchon":18.7,"roussel":1.0,"tondelier":1.3,"glucksmann":11.0,"attal":5.5,"philippe":9.5,"villepin":1.7,"lisnard":11.3,"retailleau":4.3,"dupontaignan":1.0,"lepen":30.7,"zemmour":3.7,"riner":4.3}],["OpinionWay","2026-11-26",{"arthaud":1.0,"melenchon":16.0,"roussel":2.0,"tondelier":1.0,"glucksmann":10.0,"attal":4.0,"philippe":8.0,"villepin":2.0,"lisnard":12.0,"retailleau":4.0,"dupontaignan":2.0,"lepen":33.0,"zemmour":3.0,"riner":2.0}],["Cluster17","2026-11-26",{"arthaud":0.6,"melenchon":21.2,"roussel":2.2,"tondelier":2.3,"glucksmann":11.6,"attal":2.5,"philippe":11.0,"villepin":3.0,"lisnard":13.3,"retailleau":5.3,"dupontaignan":2.8,"lepen":31.3,"zemmour":3.2,"polony":2.0,"riner":2.0}],["Ifop","2026-11-30",{"arthaud":0.9,"melenchon":19.0,"roussel":2.6,"tondelier":2.2,"glucksmann":12.2,"attal":6.5,"philippe":11.2,"villepin":2.0,"retailleau":6.3,"lisnard":17.1,"dupontaignan":2.4,"lepen":35.9,"zemmour":3.1,"riner":1.5}],["Ipsos","2026-12-03",{"arthaud":0.5,"melenchon":17.5,"roussel":2.0,"tondelier":2.9,"glucksmann":12.6,"attal":5.5,"philippe":9.7,"villepin":3.3,"retailleau":6.3,"lisnard":15.3,"dupontaignan":2.0,"lepen":31.5,"zemmour":3.2,"polony":1.0,"riner":2.2}],["Harris","2026-12-03",{"arthaud":1.0,"melenchon":17.5,"roussel":1.5,"tondelier":1.0,"glucksmann":10.2,"attal":5.5,"philippe":7.0,"villepin":2.0,"retailleau":4.0,"lisnard":16.7,"dupontaignan":1.0,"lepen":32.0,"zemmour":4.3,"riner":1.0}],["Odoxa","2026-12-03",{"arthaud":0.8,"melenchon":20.5,"roussel":1.0,"tondelier":1.7,"glucksmann":12.8,"philippe":12.3,"lisnard":18.8,"dupontaignan":2.0,"lepen":33.0,"zemmour":4.3,"riner":3.2}],["Ifop","2026-12-09",{"arthaud":0.5,"melenchon":19.2,"roussel":2.5,"tondelier":1.5,"glucksmann":12.7,"attal":3.0,"philippe":10.0,"villepin":2.2,"retailleau":2.0,"lisnard":19.3,"dupontaignan":1.7,"lepen":32.4,"zemmour":3.5,"polony":1.0,"riner":1.5}],["OpinionWay","2026-12-09",{"arthaud":1.0,"melenchon":17.7,"roussel":1.3,"tondelier":1.0,"glucksmann":12.0,"attal":2.0,"philippe":8.0,"villepin":1.7,"retailleau":3.0,"lisnard":16.7,"dupontaignan":1.0,"lepen":34.3,"zemmour":3.0}]];
