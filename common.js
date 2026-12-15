@@ -125,6 +125,7 @@
     h += '<section class="fiche-sec"><h3>Programme</h3><p class="fiche-text">' + (c.program ? '<a class="prog-link" href="' + esc(c.program[1]) + '" target="_blank" rel="noopener">' + esc(c.program[0]) + " ↗</a>" : "Pas encore publié au " + date + ".") + "</p></section>";
     if (trend != null) h += '<section class="fiche-sec"><h3>Dans les sondages depuis juillet</h3>' + sparkline(id) + '<p class="credit">Moyenne glissante des hypothèses testées par chaque sondage.</p></section>';
     h += '<section class="fiche-sec"><h3>Candidature</h3><p class="fiche-text">' + esc(c.status) + "</p></section>";
+    if (c.meetings && c.meetings.length) h += '<section class="fiche-sec"><h3>Meetings</h3>' + c.meetings.map(function (m) { return '<p class="fiche-text">' + esc(m.lieu) + ", " + esc(m.date) + " : " + esc(m.n) + " personnes" + (m.note ? " (" + esc(m.note) + ")" : "") + ' · <a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.src) + "</a></p>"; }).join("") + "</section>";
     var links = [];
     if (c.site) links.push('<a href="' + esc(c.site) + '" target="_blank" rel="noopener">Site officiel ↗</a>');
     (c.socials || []).forEach(function (s) { links.push('<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + " ↗</a>"); });

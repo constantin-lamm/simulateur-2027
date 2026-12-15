@@ -3,7 +3,7 @@
    ========================================================================== */
 globalThis.P27 = {
   updated: "2026-12-13",
-  assetVersion: "20261124a",
+  assetVersion: "20261215a",
   // Dates officialisées en Conseil des ministres le 1er juillet 2026 (décret attendu au plus tard le 7 février 2027)
   countdown: [
     { label: "Premier tour · 18 avril", date: "2027-04-18" },
@@ -214,6 +214,7 @@ globalThis.P27.candidates = [
 "baseline": 30,
 "feminine": true,
 "status": "Déclarée le 7 juillet 2026. Éligibilité contestée : la Cour de cassation examine son pourvoi (audience sur les QPC le 16 décembre 2026).",
+"meetings": [{"lieu": "Orléans", "date": "25 octobre 2026", "n": "8 500", "note": "", "url": "https://fr.euronews.com/2026/10/25/orleans-marine-le-pen-lance-sa-campagne-au-lendemain-de-lacte-ii-de-la-mobilisation-social", "src": "Euronews"}],
 "bio": "Députée du Pas-de-Calais et présidente du groupe RN à l’Assemblée nationale, elle a présidé le FN, devenu RN, de 2011 à 2021. Elle a atteint le second tour en 2017 et en 2022.",
 "site": "https://www.marinelepen.com/",
 "socials": [
@@ -261,6 +262,7 @@ globalThis.P27.candidates = [
 "colorDark": "#CFCB9E",
 "baseline": 14.5,
 "status": "Déclaré le 31 mars 2026, jour de son départ des Républicains. Favorable à une primaire ouverte à Édouard Philippe et à Éric Zemmour.",
+"meetings": [{"lieu": "Lyon, Eurexpo", "date": "13 décembre 2026", "n": "15 000", "note": "selon les organisateurs", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-devant-15-000-personnes-reunies-a-lyon-david-lisnard-denonce-la-violence-et-le-neoracisme-de-lextreme-gauche-et-se-pose-en-candidat-du-bon-sens", "src": "Public Sénat"}],
 "bio": "Maire de Cannes depuis 2014 et président de l’Association des maires de France depuis 2021, il préside Nouvelle Énergie, un parti à la ligne économique libérale.",
 "site": "https://unenouvelleenergie.fr/",
 "socials": [],
@@ -295,6 +297,7 @@ globalThis.P27.candidates = [
 "colorDark": "#5BA6E0",
 "baseline": 2.5,
 "status": "Déclaré le 12 février 2026, investi par LR le 19 avril 2026. À l’origine de la proposition de primaire.",
+"meetings": [{"lieu": "Paris, Parc floral", "date": "juin 2026", "n": "6 000", "note": "selon les organisateurs (environ 3 000 selon L’Essentiel de l’Éco)", "url": "https://lcp.fr/actualites/une-premiere-etape-en-quete-d-une-dynamique-a-droite-bruno-retailleau-en-meeting-a-paris", "src": "LCP"}],
 "bio": "Sénateur de la Vendée et président des Républicains depuis mai 2025, il a été ministre de l’Intérieur de septembre 2024 à octobre 2025.",
 "site": "https://republicains.fr/",
 "socials": [],
@@ -329,6 +332,7 @@ globalThis.P27.candidates = [
 "colorDark": "#7CCBEE",
 "baseline": 6.5,
 "status": "Déclaré le 3 septembre 2024. Refuse de participer à une primaire.",
+"meetings": [{"lieu": "Paris, Adidas Arena", "date": "5 juillet 2026", "n": "environ 5 000", "note": "", "url": "https://www.europe1.fr/politique/presidentielle-2026-pour-son-premier-grand-meeting-a-paris-edouard-philippe-veut-briser-la-glace-966417", "src": "Europe 1"}],
 "bio": "Premier ministre de 2017 à 2020, il a fondé Horizons en 2021. Il est maire du Havre.",
 "site": "https://www.edouardphilippe.fr/",
 "socials": [
@@ -378,7 +382,8 @@ globalThis.P27.candidates = [
 "color": "#3A4FD6",
 "colorDark": "#8C9BF2",
 "baseline": 3,
-"status": "Déclaré le 22 mai 2026. Participe aux discussions sur la primaire.",
+"status": "Déclaré le 22 mai 2026. Le 14 décembre 2026, dans Le Figaro, il a acté l’échec de la primaire de la droite et du centre et maintient sa candidature jusqu’au premier tour.",
+"meetings": [{"lieu": "Paris, Parc des expositions de la porte de Versailles", "date": "30 mai 2026", "n": "environ 5 000", "note": "selon son équipe", "url": "https://www.publicsenat.fr/actualites/politique/un-an-pour-convaincre-pour-son-premier-grand-meeting-gabriel-attal-mise-sur-lespoir-et-joue-sa-difference-avec-edouard-philippe", "src": "Public Sénat"}],
 "bio": "Premier ministre de janvier à septembre 2024, après avoir été ministre de l’Éducation nationale. Député des Hauts-de-Seine, il est secrétaire général de Renaissance.",
 "site": "https://parti-renaissance.fr/",
 "socials": [],
@@ -483,6 +488,7 @@ globalThis.P27.candidates = [
 "colorDark": "#FF5CAD",
 "baseline": 11.5,
 "status": "Vainqueur de la primaire du PS, de Place publique et de la GRS le 11 octobre 2026 (66 %).",
+"meetings": [{"lieu": "Paris, La Villette", "date": "6 décembre 2026", "n": "plus de 12 000", "note": "selon les organisateurs", "url": "https://fr.headtopics.com/news/presidentielle-2027-lors-de-son-premier-meeting-a-paris-90505889", "src": "Orange et HeadTopics"}],
 "bio": "Député européen depuis 2019, il a cofondé Place publique en 2018 et conduit la liste PS-Place publique aux européennes de 2024.",
 "site": "https://glucks2027.fr/",
 "socials": [],
@@ -516,6 +522,7 @@ globalThis.P27.candidates = [
 "colorDark": "#E8685F",
 "baseline": 17,
 "status": "Déclaré le 3 mai 2026.",
+"meetings": [{"lieu": "Saint-Denis", "date": "7 juin 2026", "n": "26 000", "note": "selon LFI", "url": "https://info.fr/meeting-melenchon-saint-denis-affluence-campagne-presidentielle-2027-2026-06/", "src": "info.fr"}],
 "bio": "Fondateur de La France insoumise, il se présente pour la quatrième fois après 2012, 2017 et 2022, où il était arrivé troisième.",
 "site": "https://melenchon2027.fr/",
 "socials": [
