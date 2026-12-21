@@ -14,7 +14,6 @@
     }
   ],
   "redirects": [
-    { "source": "/candidats/marine-tondelier", "destination": "/candidats", "permanent": false },
     {
       "source": "/:path*",
       "has": [

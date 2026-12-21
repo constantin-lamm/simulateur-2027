@@ -101,7 +101,7 @@
   function il(id) { return C[id].feminine ? "elle" : "il"; }
   function e(id, m, f) { return C[id].feminine ? f : m; }
   function pos(id) { return PX && PX.cands[id]; }
-  function others() { return Object.keys(C).filter(function (k) { return k !== "durif" && C[k].main && pos(k); }); }
+  function others() { return Object.keys(C).filter(function (k) { return k !== "durif" && (C[k].main || C[k].withdrawn) && pos(k); }); }
   function candDist(a, b) { var d = 0; AXK.forEach(function (x) { d += Math.pow(pos(a)[x] - pos(b)[x], 2); }); return Math.sqrt(d); }
   function thinkers() {
     if (!PX) return {};

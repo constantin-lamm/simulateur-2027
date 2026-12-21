@@ -74,6 +74,9 @@
       var c = C[k], peek = c.measures && c.measures.length ? c.measures[0] : (c.themes ? "Pas encore de mesures détaillées." : "");
       h += '<a class="g-card" href="' + P27P.candURL(k) + '" style="--cc:' + U.col(k) + '">' + U.face(k, "xl", true) + "<b>" + esc(c.name) + "</b><span>" + esc(c.party) + "</span></a>";
     });
+    U.D.candidates.filter(function (c) { return c.withdrawn; }).forEach(function (c) {
+      h += '<a class="g-card" href="' + P27P.candURL(c.id) + '" style="--cc:' + U.col(c.id) + '">' + U.face(c.id, "xl", true) + "<b>" + esc(c.name) + "</b><span>Candidature retirée</span></a>";
+    });
     h += "</div>";
     U.OTHERS.forEach(function (k) {
       h += '<div class="durif-card"><a class="dc-main" href="durif.html">' + U.face(k, "xl") + "<div><b>Et aussi : " + esc(C[k].name) + "</b><span>Le « Christ cosmique » est candidat. Sa page est hors de ce monde, son jeu aussi.</span></div></a><a class=\"dc-go\" href=\"durif.html#jeu\">Jouer</a></div>";

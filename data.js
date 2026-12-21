@@ -36,7 +36,7 @@ globalThis.P27 = {
   spectrum: ["zemmour", "dupontaignan", "lepen", "lisnard", "retailleau", "philippe", "attal", "riner", "villepin", "glucksmann", "melenchon", "roussel", "arthaud"],
   primaryPool: ["zemmour", "dupontaignan", "lisnard", "retailleau", "philippe", "attal"],
   alpha: ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "villepin", "zemmour"],
-  primaryContext: "Les équipes d’Attal, Lisnard et Retailleau discutent d’une primaire en janvier 2027, mais rien n’est signé. Édouard Philippe refuse d’y participer ; Lisnard la voudrait ouverte à Philippe et à Éric Zemmour.",
+  primaryContext: "Le 14 décembre 2026, Gabriel Attal a acté l’échec de la primaire de la droite et du centre ; Édouard Philippe refusait d’y participer. Vous pouvez tout de même en imaginer une.",
 
   families: { ED: "RN, Reconquête, souverainistes", D: "LR, Nouvelle Énergie, droite", C: "Renaissance, Horizons, centre", IND: "Indépendants", GM: "PS, Place publique, écologistes", GR: "LFI, PCF, extrême gauche" },
 
@@ -152,7 +152,7 @@ globalThis.P27.candidates = [
 "color": "#4A4E57",
 "colorDark": "#A7ADB8",
 "baseline": 3,
-"status": "Déclaré le 10 novembre 2026. Veut participer à la primaire de la droite, ce que refusent Retailleau et Attal.",
+"status": "Déclaré le 10 novembre 2026. Souhaitait participer à la primaire de la droite, qui n’a pas abouti ; Retailleau et Attal refusaient sa participation.",
 "bio": "Essayiste et ancien journaliste politique, il a fondé Reconquête en 2021. Candidat en 2022, il a obtenu 7 % des voix au premier tour.",
 "site": "https://www.parti-reconquete.fr/",
 "socials": [],
@@ -187,7 +187,7 @@ globalThis.P27.candidates = [
 "colorDark": "#A48BDA",
 "baseline": 1,
 "main": true,
-"status": "Déclaré le 19 septembre 2026, quatrième candidature. Cité par David Lisnard parmi les participants possibles d’une primaire élargie.",
+"status": "Déclaré le 19 septembre 2026, quatrième candidature. David Lisnard l’avait cité parmi les participants possibles d’une primaire élargie, qui n’a pas abouti.",
 "bio": "Maire d’Yerres et président de Debout la France, parti souverainiste qu’il a fondé. Il a été candidat en 2012, 2017 et 2022.",
 "site": "https://www.debout-la-france.fr/",
 "socials": [],
@@ -268,7 +268,7 @@ globalThis.P27.candidates = [
 "color": "#B0AD85",
 "colorDark": "#CFCB9E",
 "baseline": 17,
-"status": "Déclaré le 31 mars 2026, jour de son départ des Républicains. Favorable à une primaire ouverte à Édouard Philippe et à Éric Zemmour.",
+"status": "Déclaré le 31 mars 2026, jour de son départ des Républicains. Était favorable à une primaire ouverte à Édouard Philippe et à Éric Zemmour, qui n’a pas abouti.",
 "meetings": [{"lieu": "Lyon, Eurexpo", "date": "13 décembre 2026", "n": "15 000", "note": "selon les organisateurs", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-devant-15-000-personnes-reunies-a-lyon-david-lisnard-denonce-la-violence-et-le-neoracisme-de-lextreme-gauche-et-se-pose-en-candidat-du-bon-sens", "src": "Public Sénat"}],
 "bio": "Maire de Cannes depuis 2014 et président de l’Association des maires de France depuis 2021, il préside Nouvelle Énergie, un parti à la ligne économique libérale.",
 "site": "https://unenouvelleenergie.fr/",
@@ -303,7 +303,7 @@ globalThis.P27.candidates = [
 "color": "#0B6FB8",
 "colorDark": "#5BA6E0",
 "baseline": 3,
-"status": "Déclaré le 12 février 2026, investi par LR le 19 avril 2026. À l’origine de la proposition de primaire.",
+"status": "Déclaré le 12 février 2026, investi par LR le 19 avril 2026. À l’origine de la proposition de primaire, qui n’a pas abouti.",
 "meetings": [{"lieu": "Paris, Parc floral", "date": "juin 2026", "n": "6 000", "note": "selon les organisateurs (environ 3 000 selon L’Essentiel de l’Éco)", "url": "https://lcp.fr/actualites/une-premiere-etape-en-quete-d-une-dynamique-a-droite-bruno-retailleau-en-meeting-a-paris", "src": "LCP"}],
 "bio": "Sénateur de la Vendée et président des Républicains depuis mai 2025, il a été ministre de l’Intérieur de septembre 2024 à octobre 2025.",
 "site": "https://republicains.fr/",
@@ -338,7 +338,7 @@ globalThis.P27.candidates = [
 "color": "#4FB3DE",
 "colorDark": "#7CCBEE",
 "baseline": 6,
-"status": "Déclaré le 3 septembre 2024. Refuse de participer à une primaire.",
+"status": "Déclaré le 3 septembre 2024. A refusé de participer à une primaire.",
 "meetings": [{"lieu": "Paris, Adidas Arena", "date": "5 juillet 2026", "n": "environ 5 000", "note": "", "url": "https://www.europe1.fr/politique/presidentielle-2026-pour-son-premier-grand-meeting-a-paris-edouard-philippe-veut-briser-la-glace-966417", "src": "Europe 1"}],
 "bio": "Premier ministre de 2017 à 2020, il a fondé Horizons en 2021. Il est maire du Havre.",
 "site": "https://www.edouardphilippe.fr/",
@@ -567,6 +567,40 @@ globalThis.P27.candidates = [
 "measuresSource": [
 "LCP, 6/11/2026",
 "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+]
+},
+{
+"id": "tondelier",
+"name": "Marine Tondelier",
+"short": "Tondelier",
+"de": "de Marine Tondelier",
+"party": "Les Écologistes",
+"family": "GM",
+"color": "#2E9654",
+"colorDark": "#5CC283",
+"baseline": 1.5,
+"feminine": true,
+"status": "Candidature retirée : le 13 décembre 2026, les adhérents écologistes ont approuvé à 67 % l’accord de soutien à Jean-Luc Mélenchon.",
+"bio": "Secrétaire nationale des Écologistes depuis décembre 2022, elle a été conseillère municipale d’opposition à Hénin-Beaumont.",
+"site": "https://lesecologistes.fr/",
+"socials": [],
+"program": null,
+"main": false,
+"withdrawn": true,
+"photo": {
+"src": "img/tondelier.jpg",
+"credit": "photo provisoire (droits à vérifier avant la mise en ligne)",
+"license": "",
+"page": ""
+},
+"measures": [
+"Une « République écologique et citoyenne »",
+"La santé environnementale comme droit fondamental",
+"Régies publiques de l’eau généralisées, « école dehors »"
+],
+"measuresSource": [
+"Terre-net, 2026",
+"https://www.terre-net.fr/politique/article/899196/tondelier-devoile-ses-mesures-pour-la-sante-environnementale"
 ]
 },
 {
