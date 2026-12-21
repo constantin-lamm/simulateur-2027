@@ -301,7 +301,7 @@
   };
 
   // Un clic sur un portrait ouvre la page de la personne (nouvel onglet pendant un jeu, pour ne pas perdre la partie)
-  var PAGES = ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "tondelier", "villepin", "zemmour"];
+  var PAGES = ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "villepin", "zemmour"];
   function slugOf(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   document.addEventListener("click", function (e) {
     var f = e.target.closest ? e.target.closest("[data-cand], [data-pz]") : null;

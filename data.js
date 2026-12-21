@@ -33,9 +33,9 @@ globalThis.P27 = {
   turnoutHelp: "73,7 % au premier tour de 2022. Le record date de 1965 : 84,8 %.",
 
   // Ordre d'affichage : de la droite nationale à la gauche, comme dans les tableaux de sondages
-  spectrum: ["zemmour", "dupontaignan", "lepen", "lisnard", "retailleau", "philippe", "attal", "riner", "villepin", "glucksmann", "melenchon", "tondelier", "roussel", "arthaud"],
+  spectrum: ["zemmour", "dupontaignan", "lepen", "lisnard", "retailleau", "philippe", "attal", "riner", "villepin", "glucksmann", "melenchon", "roussel", "arthaud"],
   primaryPool: ["zemmour", "dupontaignan", "lisnard", "retailleau", "philippe", "attal"],
-  alpha: ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "tondelier", "villepin", "zemmour"],
+  alpha: ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "villepin", "zemmour"],
   primaryContext: "Les équipes d’Attal, Lisnard et Retailleau discutent d’une primaire en janvier 2027, mais rien n’est signé. Édouard Philippe refuse d’y participer ; Lisnard la voudrait ouverte à Philippe et à Éric Zemmour.",
 
   families: { ED: "RN, Reconquête, souverainistes", D: "LR, Nouvelle Énergie, droite", C: "Renaissance, Horizons, centre", IND: "Indépendants", GM: "PS, Place publique, écologistes", GR: "LFI, PCF, extrême gauche" },
@@ -494,7 +494,7 @@ globalThis.P27.candidates = [
 "color": "#F0168A",
 "colorDark": "#FF5CAD",
 "baseline": 10,
-"status": "Vainqueur de la primaire du PS, de Place publique et de la GRS le 11 octobre 2026 (66 %).",
+"status": "Vainqueur de la primaire du PS, de Place publique et de la GRS le 11 octobre 2026 (66 %). Soutenu par Karim Bouamrane depuis le 3 décembre 2026.",
 "meetings": [{"lieu": "Paris, La Villette", "date": "6 décembre 2026", "n": "plus de 12 000", "note": "selon les organisateurs", "url": "https://fr.headtopics.com/news/presidentielle-2027-lors-de-son-premier-meeting-a-paris-90505889", "src": "Orange et HeadTopics"}],
 "bio": "Député européen depuis 2019, il a cofondé Place publique en 2018 et conduit la liste PS-Place publique aux européennes de 2024.",
 "site": "https://glucks2027.fr/",
@@ -528,7 +528,7 @@ globalThis.P27.candidates = [
 "color": "#C8372D",
 "colorDark": "#E8685F",
 "baseline": 19,
-"status": "Déclaré le 3 mai 2026.",
+"status": "Déclaré le 3 mai 2026. Soutenu par Les Écologistes depuis le 13 décembre 2026.",
 "meetings": [{"lieu": "Saint-Denis", "date": "7 juin 2026", "n": "26 000", "note": "selon LFI", "url": "https://info.fr/meeting-melenchon-saint-denis-affluence-campagne-presidentielle-2027-2026-06/", "src": "info.fr"}],
 "bio": "Fondateur de La France insoumise, il se présente pour la quatrième fois après 2012, 2017 et 2022, où il était arrivé troisième.",
 "site": "https://melenchon2027.fr/",
@@ -567,39 +567,6 @@ globalThis.P27.candidates = [
 "measuresSource": [
 "LCP, 6/11/2026",
 "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
-]
-},
-{
-"id": "tondelier",
-"name": "Marine Tondelier",
-"short": "Tondelier",
-"de": "de Marine Tondelier",
-"party": "Les Écologistes",
-"family": "GM",
-"color": "#2E9654",
-"colorDark": "#5CC283",
-"baseline": 1.5,
-"feminine": true,
-"status": "Investie en décembre 2025. A annoncé le 30 novembre 2026 un accord avec LFI pour faire gagner Jean-Luc Mélenchon ; les adhérents écologistes votent du 10 au 13 décembre sur cet accord et le maintien de sa candidature.",
-"bio": "Secrétaire nationale des Écologistes depuis décembre 2022, elle a été conseillère municipale d’opposition à Hénin-Beaumont.",
-"site": "https://lesecologistes.fr/",
-"socials": [],
-"program": null,
-"main": true,
-"photo": {
-"src": "img/tondelier.jpg",
-"credit": "photo provisoire (droits à vérifier avant la mise en ligne)",
-"license": "",
-"page": ""
-},
-"measures": [
-"Une « République écologique et citoyenne »",
-"La santé environnementale comme droit fondamental",
-"Régies publiques de l’eau généralisées, « école dehors »"
-],
-"measuresSource": [
-"Terre-net, 2026",
-"https://www.terre-net.fr/politique/article/899196/tondelier-devoile-ses-mesures-pour-la-sante-environnementale"
 ]
 },
 {
