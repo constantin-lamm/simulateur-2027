@@ -10,7 +10,6 @@ globalThis.P27 = {
     { label: "Second tour · 25 avril", date: "2027-04-25" }
   ],
   electionDay: "2027-04-11",
-  primaryWindow: "2027-01-24",
   // Loi n° 77-808, art. 11 : aucune publication de sondage ni de simulation la veille et le jour du scrutin
   silence: [
     { from: "2027-04-10T00:00:00+02:00", to: "2027-04-11T20:00:00+02:00" },
@@ -34,9 +33,7 @@ globalThis.P27 = {
 
   // Ordre d'affichage : de la droite nationale à la gauche, comme dans les tableaux de sondages
   spectrum: ["zemmour", "dupontaignan", "lepen", "lisnard", "retailleau", "philippe", "attal", "riner", "villepin", "glucksmann", "melenchon", "roussel", "arthaud"],
-  primaryPool: ["zemmour", "dupontaignan", "lisnard", "retailleau", "philippe", "attal"],
   alpha: ["arthaud", "attal", "dupontaignan", "glucksmann", "lepen", "lisnard", "melenchon", "philippe", "retailleau", "riner", "roussel", "villepin", "zemmour"],
-  primaryContext: "Le 14 décembre 2026, Gabriel Attal a acté l’échec de la primaire de la droite et du centre ; Édouard Philippe refusait d’y participer. Vous pouvez tout de même en imaginer une.",
 
   families: { ED: "RN, Reconquête, souverainistes", D: "LR, Nouvelle Énergie, droite", C: "Renaissance, Horizons, centre", IND: "Indépendants", GM: "PS, Place publique, écologistes", GR: "LFI, PCF, extrême gauche" },
 

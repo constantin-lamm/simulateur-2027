@@ -26,7 +26,7 @@
     U.ORDER.forEach(function (id) { running[id] = !!C[id].main; });
     return {
       v: 2, mode: mode || "manual",
-      prim: { on: null, parts: ["lisnard", "retailleau", "attal"], winner: null },
+      prim: { on: false, parts: [], winner: null } /* seulement pour relire les anciens liens */,
       running: running, turnout: D.turnoutDefault,
       r1: {}, r1x: {}, set: {}, order: [], def: {}, key: "", locks: {}, active: null, hl: null,
       tr: {}, b1: D.blank1Default, b2: D.blank2Default, showSmall: false, showOthers: false, chartOpen: true
@@ -34,7 +34,16 @@
   }
   var S = fresh();
   var step = 0;
-  function steps() { return S.mode === "express" ? ["candidats"] : ["primaire", "candidats", "participation", "tour1", "tour2", "finalistes"]; }
+  function steps() { return S.mode === "express" ? ["candidats"] : ["candidats", "participation", "tour1", "tour2", "finalistes"]; }
+  /* La primaire a échoué le 14 décembre 2026 : un ancien scénario qui en contenait une devient une simple liste de candidats */
+  function sansPrimaire() {
+    if (S.prim.on && S.prim.winner) {
+      var ids = runningIds(), k = "|" + S.prim.winner;
+      U.ORDER.forEach(function (id) { S.running[id] = ids.indexOf(id) !== -1; });
+      if (S.key && S.key.slice(-k.length) === k) S.key = S.key.slice(0, -k.length) + "|null";
+    }
+    S.prim = { on: false, parts: [], winner: null };
+  }
   function primParts() { return S.prim.on ? U.ORDER.filter(function (id) { return S.prim.parts.indexOf(id) !== -1; }) : []; }
   function runningIds() {
     var parts = primParts();
@@ -261,7 +270,7 @@
       if (!Object.keys(o.running || {}).every(has)) return false;
       var st = fresh(o.mode);
       Object.keys(st).forEach(function (k) { if (o[k] !== undefined) st[k] = o[k]; });
-      S = st; return true;
+      S = st; sansPrimaire(); return true;
     } catch (e) { return false; }
   }
 
@@ -273,7 +282,6 @@
     window.scrollTo(0, 0);
   }
   function validAt(name) {
-    if (name === "primaire") return S.prim.on === false || (S.prim.on === true && primParts().length >= 2 && primParts().indexOf(S.prim.winner) !== -1);
     if (name === "candidats") return runningIds().length >= 2;
     if (name === "tour1") { ensureR1(); return allSet(); }
     return true;
@@ -326,11 +334,7 @@
     else go("resultat");
   });
   function nudge(s) {
-    if (s === "primaire") {
-      if (S.prim.on == null) toast("Répondez d’abord : primaire ou pas ?");
-      else if (primParts().length < 2) toast("Il faut au moins deux participants.");
-      else { toast("Choisissez le vainqueur de la primaire."); var w = $("#optWin"); if (w) w.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); }
-    } else if (s === "candidats") toast("Il faut au moins deux candidats.");
+    if (s === "candidats") toast("Il faut au moins deux candidats.");
     else if (s === "tour1") {
       var n = pendingIds().length;
       toast(n === 1 ? "Il reste un candidat à régler." : "Il reste " + n + " candidats à régler.");
@@ -340,7 +344,7 @@
   function updateDock() {
     var s = steps()[step], btn = $("#nextBtn"), ok = validAt(s);
     btn.setAttribute("aria-disabled", ok ? "false" : "true");
-    var label = { primaire: "Choisir les candidats", candidats: "Régler la participation", participation: "Passer au premier tour", tour1: "Passer aux reports de voix", tour2: "Régler la mobilisation" }[s] || "Continuer";
+    var label = { candidats: "Régler la participation", participation: "Passer au premier tour", tour1: "Passer aux reports de voix", tour2: "Régler la mobilisation" }[s] || "Continuer";
     if (S.mode === "express") label = "Lancer la simulation";
     else if (s === "finalistes") label = "Voir le résultat";
     else if (s === "tour1" && !ok) { var n = pendingIds().length; label = "Encore " + n + " à régler"; }
@@ -364,7 +368,6 @@
   }
   function renderStep() {
     var s = steps()[step];
-    if (s === "primaire") renderPrimaire();
     if (s === "candidats") renderCandidats();
     if (s === "participation") renderParticipation();
     if (s === "tour1") renderTour1();
@@ -390,71 +393,6 @@
     });
   }
 
-  function renderPrimaire() {
-    var on = S.prim.on;
-    var h = '<p class="step-kicker">Étape 1 · La droite et le centre</p>' +
-      '<h2 class="step-title">Une primaire de la droite et du centre&nbsp;?</h2>' +
-      '<p class="step-help">' + esc(D.primaryContext) + "</p>" +
-      '<div class="options two" role="radiogroup" aria-label="Primaire de la droite et du centre" id="optOn">' +
-      opt("yes", "Oui, une primaire", "Vous choisissez qui y participe.", on === true) +
-      opt("no", "Non, pas de primaire", "Chacun décide seul.", on === false) + "</div>";
-    if (on) {
-      h += '<div class="subq"><h3>Qui y participe&nbsp;?</h3><div class="chips" id="parts">';
-      D.primaryPool.forEach(function (id) {
-        var p = S.prim.parts.indexOf(id) !== -1;
-        h += '<button type="button" class="chip" aria-pressed="' + p + '" data-id="' + id + '">' + U.face(id, "sm") + "<span>" + esc(C[id].short) + "</span></button>";
-      });
-      h += "</div></div>";
-      var parts = primParts();
-      h += '<div class="subq"><h3>Qui la gagne&nbsp;?</h3>';
-      if (parts.length < 2) h += '<p class="hint">' + ICON.info + "<span>Choisissez au moins deux participants.</span></p>";
-      else {
-        h += '<div class="options faces" role="radiogroup" aria-label="Vainqueur de la primaire" id="optWin">';
-        parts.forEach(function (id) {
-          h += '<button type="button" class="option face-opt" role="radio" aria-checked="' + (S.prim.winner === id) + '" data-value="' + id + '">' +
-            U.face(id, "lg", true) + '<span class="t">' + esc(C[id].name) + '</span><span class="d">' + esc(C[id].party) + '</span><span class="check">' + ICON.check + "</span></button>";
-        });
-        h += "</div>";
-      }
-      h += "</div>";
-    }
-    host.innerHTML = h; wrapHead();
-    radios($("#optOn"));
-    $$("#optOn .option").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var v = b.getAttribute("data-value") === "yes";
-        if (S.prim.on === v) return;
-        S.prim.on = v; renderPrimaire(); updateDock(); save();
-        var f = $('#optOn .option[data-value="' + (v ? "yes" : "no") + '"]'); if (f) f.focus({ preventScroll: true });
-        if (v) { var sq = $(".subq"); if (sq) sq.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" }); }
-      });
-    });
-    $$("#parts .chip").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var id = b.getAttribute("data-id"), i = S.prim.parts.indexOf(id);
-        if (i === -1) S.prim.parts.push(id); else S.prim.parts.splice(i, 1);
-        if (S.prim.parts.indexOf(S.prim.winner) === -1) S.prim.winner = null;
-        var y = window.scrollY; renderPrimaire(); window.scrollTo(0, y); updateDock(); save();
-        var f = $('#parts .chip[data-id="' + id + '"]'); if (f) f.focus({ preventScroll: true });
-      });
-    });
-    var ow = $("#optWin");
-    if (ow) {
-      radios(ow);
-      $$("#optWin .option").forEach(function (b) {
-        b.addEventListener("click", function () {
-          S.prim.winner = b.getAttribute("data-value");
-          $$("#optWin .option").forEach(function (o) { o.setAttribute("aria-checked", o === b ? "true" : "false"); o.setAttribute("tabindex", o === b ? "0" : "-1"); });
-          updateDock(); save();
-        });
-      });
-    }
-  }
-  function opt(value, title, desc, checked) {
-    return '<button type="button" class="option" role="radio" aria-checked="' + (checked ? "true" : "false") + '" data-value="' + value + '">' +
-      '<span><span class="t">' + title + '</span><span class="d">' + desc + '</span></span><span class="check">' + ICON.check + "</span></button>";
-  }
-
   function tileState(id) {
     var parts = primParts();
     if (parts.indexOf(id) !== -1) return id === S.prim.winner ? { on: true, lock: true, label: "Primaire" } : { on: false, lock: true, label: fem(id, "Battu", "Battue") };
@@ -462,7 +400,7 @@
   }
   function renderCandidats() {
     var express = S.mode === "express";
-    var h = '<p class="step-kicker">' + (express ? "Simulation express" : "Étape 2 · Les candidatures") + "</p>" +
+    var h = '<p class="step-kicker">' + (express ? "Simulation express" : "Étape 1 · Les candidatures") + "</p>" +
       '<h2 class="step-title">Qui se présente au premier tour&nbsp;?</h2>' +
       (express ? '<p class="step-help">Le simulateur estime les deux tours à partir du dernier sondage publié. Ce n’est pas un sondage.</p>' : "") +
       '<div class="cand-grid" id="grid">';
@@ -495,7 +433,7 @@
   function renderParticipation() {
     var v = Math.round(S.turnout * 1000) / 10;
     function at(x) { return ((x - 50) / 40 * 100).toFixed(2) + "%"; }
-    var h = '<p class="step-kicker">Étape 3 · La participation</p>' +
+    var h = '<p class="step-kicker">Étape 2 · La participation</p>' +
       '<h2 class="step-title">Combien de Français iront voter au premier tour&nbsp;?</h2>' +
       '<p class="step-help">' + esc(D.turnoutHelp) + "</p>" +
       '<div class="slider-wrap"><p class="big-value num"><span id="tv">' + pct1(v) + '</span><small>&nbsp;%</small></p>' +
@@ -519,7 +457,7 @@
     if (color2) r.style.setProperty("--track2", color2);
   }
 
-  /* --------------------------------------------- Étape 4 : premier tour */
+  /* --------------------------------------------- Étape 3 : premier tour */
   function r1Max() {
     var m = 0; runningIds().forEach(function (id) { m = Math.max(m, S.r1[id] || 0, S.def[id] || 0); });
     return Math.max(60, Math.ceil(m / 10) * 10);
@@ -527,7 +465,7 @@
   function renderTour1() {
     ensureR1();
     if (!S.active || S.set[S.active]) S.active = pendingIds()[0] || null;
-    var h = '<p class="step-kicker">Étape 4 · Le premier tour</p>' +
+    var h = '<p class="step-kicker">Étape 3 · Le premier tour</p>' +
       '<h2 class="step-title">Classez-les, du premier au dernier.</h2>' +
       '<div class="podium" id="podium" aria-hidden="true"></div>' +
       '<div class="total-bar" id="totalBar"></div>' +
@@ -744,13 +682,13 @@
     hostEl.innerHTML = U.chart(ids, { proj: proj, width: hostEl.clientWidth, hl: focus });
   }
 
-  /* --------------------------------------------- Étape 5 : reports */
+  /* --------------------------------------------- Étape 4 : reports */
   function renderTour2() {
     ensureR1();
     var f = finalists(), a = f[0], b = f[1];
     var others = runningIds().filter(function (id) { return id !== a && id !== b && S.r1[id] > 0; }).sort(function (x, y) { return S.r1[y] - S.r1[x]; });
     var big = others.filter(function (id) { return S.r1[id] >= 3; }), small = others.filter(function (id) { return S.r1[id] < 3; });
-    var h = '<p class="step-kicker">Étape 5 · Les reports</p>' +
+    var h = '<p class="step-kicker">Étape 4 · Les reports</p>' +
       '<h2 class="step-title">Où vont les voix des éliminés&nbsp;?</h2>' +
       '<p class="step-help">Le résultat reste secret jusqu’au dépouillement.</p>' +
       '<div class="duel">' + side(a) + '<span class="vs">contre</span>' + side(b) + "</div>";
@@ -781,11 +719,11 @@
     });
   }
 
-  /* --------------------------------------------- Étape 6 : mobilisation */
+  /* --------------------------------------------- Étape 5 : mobilisation */
   function renderFinalistes() {
     ensureR1();
     var f = finalists(), a = f[0], b = f[1];
-    var h = '<p class="step-kicker">Étape 6 · La mobilisation</p>' +
+    var h = '<p class="step-kicker">Étape 5 · La mobilisation</p>' +
       '<h2 class="step-title">Qui se déplace au second tour&nbsp;?</h2>' +
       '<div class="duel">' + side(a) + '<span class="vs">contre</span>' + side(b) + "</div>" +
       transferHTML(a, a, b) + transferHTML(b, a, b) + transferHTML(ABST, a, b) +
@@ -906,7 +844,7 @@
     }
 
     h += '<section class="block reveal"><h3>Votre scénario</h3><dl class="facts">';
-    h += "<div><dt>Primaire</dt><dd>" + (S.mode === "express" ? "—" : S.prim.on ? esc(C[S.prim.winner].short) + '<small class="muted">parmi ' + primParts().map(function (id) { return esc(C[id].short); }).join(", ") + "</span>" : "Aucune") + "</dd></div>";
+    if (S.prim.on) h += "<div><dt>Primaire</dt><dd>" + esc(C[S.prim.winner].short) + '<small class="muted">parmi ' + primParts().map(function (id) { return esc(C[id].short); }).join(", ") + "</small></dd></div>";
     h += '<div><dt>Participation au 1er tour</dt><dd class="num">' + pct1(S.turnout * 100) + " %</dd></div>";
     h += '<div><dt>Participation au 2nd tour</dt><dd class="num">' + pct1(r.turnout2 * 100) + " %</dd></div>";
     h += '<div><dt>Candidats</dt><dd class="num">' + runningIds().length + "</dd></div>";
@@ -947,8 +885,8 @@
     var lb = $("#linkBtn"); if (lb) lb.addEventListener("click", copyLink);
     var ab = $("#againBtn"); if (ab) ab.addEventListener("click", function () { go(S.mode === "express" ? "candidats" : "tour1"); });
     $("#resetBtn").addEventListener("click", function () { var m = S.mode; S = fresh(m); go(steps()[0]); });
-    var ob = $("#ownBtn"); if (ob) ob.addEventListener("click", function () { S = fresh("manual"); try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("primaire"); });
-    var fb = $("#forkBtn"); if (fb) fb.addEventListener("click", function () { S.mode = "manual"; try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("tour1"); });
+    var ob = $("#ownBtn"); if (ob) ob.addEventListener("click", function () { S = fresh("manual"); try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go(steps()[0]); });
+    var fb = $("#forkBtn"); if (fb) fb.addEventListener("click", function () { S.mode = "manual"; sansPrimaire(); try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ } go("tour1"); });
     if (!sharedView) {
       submitPronostic(r, win); try { localStorage.setItem("p27-mon-elu", JSON.stringify({ win: win, a: r.a, b: r.b, pa: Math.round(r.pa * 10) / 10 })); } catch (e) { /* */ }
       var code = encodeState();
@@ -1103,7 +1041,7 @@
     });
     y += 106 + rows2.length * 60 + 50; section("MON SCÉNARIO", y);
     var facts = [["Participation au 1er tour", pct1(S.turnout * 100) + " %"], ["Participation au 2nd tour", pct1(r.turnout2 * 100) + " %"],
-      ["Primaire", S.prim.on ? C[S.prim.winner].short : "Aucune"], ["Écart au second tour", (function (m) { return m < 1 ? f0.format(Math.abs(r.votesA - r.votesB) / 1000) + " 000 voix" : f1.format(m) + (m >= 2 ? " millions" : " million") + " de voix"; })(Math.round(Math.abs(r.votesA - r.votesB) / 1e5) / 10)]];
+      ["Écart au second tour", (function (m) { return m < 1 ? f0.format(Math.abs(r.votesA - r.votesB) / 1000) + " 000 voix" : f1.format(m) + (m >= 2 ? " millions" : " million") + " de voix"; })(Math.round(Math.abs(r.votesA - r.votesB) / 1e5) / 10)]];
     facts.forEach(function (f, i) {
       var yy = y + 56 + i * 52;
       g.fillStyle = muted; g.font = "500 28px 'Schibsted Grotesk', Arial"; g.fillText(f[0], 80, yy);
