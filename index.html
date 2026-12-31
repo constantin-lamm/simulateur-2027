@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Simulateur présidentielle 2027 : faites votre pronostic | Simulateur 2027</title>
   <meta name="description" content="Simulateur de l’élection présidentielle 2027 : choisissez les candidats, réglez le premier tour et les reports de voix, découvrez qui gagne. Gratuit, non partisan, basé sur les sondages.">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#f1f3f8">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" type="image/png" href="/img/favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -17,19 +17,21 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="/scene3d.css?v=1">
+  <link rel="stylesheet" href="/accueil.css?v=1">
   <link rel="canonical" href="https://simulateur2027.fr/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Simulateur 2027">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Simulateur 2027 — Qui sera élu en mai 2027 ?">
+  <meta property="og:title" content="Simulateur 2027 — Qui sera élu en avril 2027 ?">
   <meta property="og:description" content="Primaire, premier tour, reports de voix : faites votre pronostic pour la présidentielle 2027 et partagez-le.">
   <meta property="og:url" content="https://simulateur2027.fr/">
-  <meta property="og:image" content="https://simulateur2027.fr/img/og-home.jpg?v=2">
+  <meta property="og:image" content="https://simulateur2027.fr/img/og-home.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-home.jpg?v=2">
+  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-home.jpg?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Simulateur 2027","alternateName":"Simulateur présidentielle 2027","url":"https://simulateur2027.fr/","inLanguage":"fr-FR"},{"@type":"WebApplication","name":"Simulateur de la présidentielle 2027","url":"https://simulateur2027.fr/","applicationCategory":"GameApplication","operatingSystem":"Tous","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Choisissez les candidats, réglez le premier tour et les reports de voix, découvrez qui gagne la présidentielle 2027."}]}</script>
 </head>
 <body>
@@ -51,18 +53,11 @@
 <main id="app">
 
   <section class="screen active" data-screen="accueil" aria-labelledby="h-accueil">
-    <div class="hero"><div class="hero-grid"><div class="hero-text">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Présidentielle · 18 avril et 2 mai 2027</span>
-      <h1 id="h-accueil">
-        <span class="line"><span>Qui entrera</span></span>
-        <span class="line"><span>à l’<span class="mark-red">Élysée</span></span></span>
-        <span class="line"><span><em>en mai 2027&nbsp;?</em></span></span>
-      </h1>
-      <p class="lede">Deux jeux pour se faire une idée de 2027&nbsp;: votre pronostic des deux tours, et le penseur, puis le candidat, dont vos idées sont les plus proches.</p>
-      <p class="silence" id="silence" hidden>Silence électoral : la loi interdit toute simulation la veille et le jour du vote. Le simulateur reprend dimanche à 20&nbsp;h.</p>
-    </div>
-<div class="hero-art" aria-hidden="true">
-<svg viewBox="0 30 640 452" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <script>if (window.WebGL2RenderingContext) document.documentElement.classList.add("is-3d");</script>
+    <div class="stage" id="stage">
+      <div class="stage-pin">
+        <div class="bands" aria-hidden="true"><div class="band b-bleu"><div class="trait" id="trait"><svg viewBox="0 30 640 452" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g data-p="sol">
 <path d="M87.2 456.5 L185.6 272.0" stroke-width="0.45" stroke-dasharray="1.2 3"/>
 <path d="M120.2 456.5 L204.6 272.0" stroke-width="0.45" stroke-dasharray="1.2 3"/>
 <path d="M153.2 456.5 L223.7 272.0" stroke-width="0.45" stroke-dasharray="1.2 3"/>
@@ -87,14 +82,20 @@
 <path d="M80.3 434.8 L559.7 434.8" stroke-width="0.45" stroke-dasharray="1.2 3"/>
 <path d="M290.9 456.5 L303.2 272.0" stroke-width="0.7"/>
 <path d="M349.1 456.5 L336.8 272.0" stroke-width="0.7"/>
+</g>
+<g data-p="aileG">
 <path d="M174.4 168.4 L78.2 266.5 L78.2 438.5 L174.4 272.0 Z" stroke-width="1.0"/>
 <path d="M174.4 172.9 L78.2 273.9" stroke-width="0.6"/>
+</g>
+<g data-p="toitG">
 <path d="M174.4 168.4 L78.2 266.5 L110.8 229.2 L194.0 146.0 Z" stroke-width="0.9"/>
 <path d="M174.2 171.0 V166.4 a2.3 2.3 0 0 1 4.7 0 V171.0" stroke-width="0.6"/>
 <path d="M161.0 184.7 V179.6 a2.5 2.5 0 0 1 5.1 0 V184.7" stroke-width="0.6"/>
 <path d="M145.2 201.1 V195.5 a2.8 2.8 0 0 1 5.6 0 V201.1" stroke-width="0.6"/>
 <path d="M126.0 221.0 V214.8 a3.1 3.1 0 0 1 6.2 0 V221.0" stroke-width="0.6"/>
 <path d="M101.9 245.9 V239.0 a3.5 3.5 0 0 1 7.0 0 V245.9" stroke-width="0.6"/>
+</g>
+<g data-p="aileG">
 <path d="M173.6 180.5 L165.2 189.6 L165.2 222.4 L173.6 211.5 Z" stroke-width="0.7"/>
 <path d="M169.4 185.1 L169.4 216.9" stroke-width="0.4"/>
 <path d="M173.6 190.7 L165.2 200.4" stroke-width="0.35"/>
@@ -155,14 +156,20 @@
 <path d="M95.6 353.5 L86.0 367.8" stroke-width="0.35"/>
 <path d="M95.6 372.0 L86.0 387.1" stroke-width="0.35"/>
 <path d="M96.6 392.8 L85.0 412.3" stroke-width="0.5"/>
+</g>
+<g data-p="aileD">
 <path d="M465.6 168.4 L561.8 266.5 L561.8 438.5 L465.6 272.0 Z" stroke-width="1.0"/>
 <path d="M465.6 172.9 L561.8 273.9" stroke-width="0.6"/>
+</g>
+<g data-p="toitD">
 <path d="M465.6 168.4 L561.8 266.5 L529.2 229.2 L446.0 146.0 Z" stroke-width="0.9"/>
 <path d="M461.1 171.0 V166.4 a2.3 2.3 0 0 1 4.7 0 V171.0" stroke-width="0.6"/>
 <path d="M473.9 184.7 V179.6 a2.5 2.5 0 0 1 5.1 0 V184.7" stroke-width="0.6"/>
 <path d="M489.2 201.1 V195.5 a2.8 2.8 0 0 1 5.6 0 V201.1" stroke-width="0.6"/>
 <path d="M507.8 221.0 V214.8 a3.1 3.1 0 0 1 6.2 0 V221.0" stroke-width="0.6"/>
 <path d="M531.1 245.9 V239.0 a3.5 3.5 0 0 1 7.0 0 V245.9" stroke-width="0.6"/>
+</g>
+<g data-p="aileD">
 <path d="M466.4 180.5 L474.8 189.6 L474.8 222.4 L466.4 211.5 Z" stroke-width="0.7"/>
 <path d="M470.6 185.1 L470.6 216.9" stroke-width="0.4"/>
 <path d="M466.4 190.7 L474.8 200.4" stroke-width="0.35"/>
@@ -223,6 +230,8 @@
 <path d="M544.4 353.5 L554.0 367.8" stroke-width="0.35"/>
 <path d="M544.4 372.0 L554.0 387.1" stroke-width="0.35"/>
 <path d="M543.4 392.8 L555.0 412.3" stroke-width="0.5"/>
+</g>
+<g data-p="fond">
 <path d="M157.6 148.8 L482.4 148.8 L482.4 272.0 L157.6 272.0 Z" stroke-width="1.1"/>
 <path d="M153.1 148.8 L486.9 148.8" stroke-width="1.2"/>
 <path d="M154.2 153.3 L485.8 153.3" stroke-width="0.7"/>
@@ -310,6 +319,8 @@
 <path d="M456.9 163.6 L464.5 159.6 L472.1 163.6" stroke-width="0.5"/>
 <path d="M458.3 263.6 V230.6 a6.2 6.2 0 0 1 12.3 0 V263.6" stroke-width="0.6"/>
 <path d="M464.5 230.6 V263.6 M458.3 245.4 H470.6" stroke-width="0.35"/>
+</g>
+<g data-p="avant">
 <path d="M287.5 142.1 L352.5 142.1 L352.5 272.0 L287.5 272.0 Z" stroke-width="1.1"/>
 <path d="M284.2 142.1 L355.8 142.1" stroke-width="1.0"/>
 <path d="M289.8 136.5 c-1.6 1.6 -1.6 3.6 0 5 c1.6 -1.4 1.6 -3.4 0 -5" stroke-width="0.45"/>
@@ -350,10 +361,14 @@
 <path d="M311.6 272.0 V230.0 a8.4 8.4 0 0 1 16.8 0 V272.0" stroke-width="0.6"/>
 <path d="M320.0 230.0 V272.0 M311.6 248.9 H328.4" stroke-width="0.35"/>
 <path d="M320.0 134.2 V88.2" stroke-width="1.1"/>
-<rect x="320.5" y="89.2" width="7" height="12" fill="var(--blue)" stroke="none"/><rect x="327.5" y="89.2" width="7" height="12" fill="var(--paper)" stroke="none"/><rect x="334.5" y="89.2" width="7" height="12" fill="var(--red)" stroke="none"/>
+<rect x="320.5" y="89.2" width="7" height="12" fill="#2945cc" stroke="none"/><rect x="327.5" y="89.2" width="7" height="12" fill="#f2f4fa" stroke="none"/><rect x="334.5" y="89.2" width="7" height="12" fill="#d92a40" stroke="none"/>
 <path d="M320.5 89.2 h21 v12 h-21" stroke-width="0.5"/>
-<path d="M-60.0 392.0 L214.0 392.0 L216.7 382.7 L-50.5 382.7 Z" stroke-width="0.9" fill="var(--paper)"/>
-<path d="M-60.0 392.0 L214.0 392.0 L214.0 470.0 L-60.0 470.0 Z" stroke-width="1.1" fill="var(--paper)"/>
+</g>
+<g data-p="dessus">
+<path d="M-60.0 392.0 L214.0 392.0 L216.7 382.7 L-50.5 382.7 Z" stroke-width="0.9" fill="var(--f-bleu)"/>
+</g>
+<g data-p="mur">
+<path d="M-60.0 392.0 L214.0 392.0 L214.0 470.0 L-60.0 470.0 Z" stroke-width="1.1" fill="var(--f-bleu)"/>
 <path d="M-60.0 412.0 L214.0 412.0" stroke-width="0.45"/>
 <path d="M-60.0 432.0 L214.0 432.0" stroke-width="0.45"/>
 <path d="M-60.0 452.0 L214.0 452.0" stroke-width="0.45"/>
@@ -383,8 +398,12 @@
 <path d="M116.0 452.0 L116.0 472.0" stroke-width="0.4"/>
 <path d="M160.0 452.0 L160.0 472.0" stroke-width="0.4"/>
 <path d="M204.0 452.0 L204.0 472.0" stroke-width="0.4"/>
-<path d="M426.0 392.0 L700.0 392.0 L690.5 382.7 L423.4 382.7 Z" stroke-width="0.9" fill="var(--paper)"/>
-<path d="M426.0 392.0 L700.0 392.0 L700.0 470.0 L426.0 470.0 Z" stroke-width="1.1" fill="var(--paper)"/>
+</g>
+<g data-p="dessus">
+<path d="M426.0 392.0 L700.0 392.0 L690.5 382.7 L423.4 382.7 Z" stroke-width="0.9" fill="var(--f-bleu)"/>
+</g>
+<g data-p="mur">
+<path d="M426.0 392.0 L700.0 392.0 L700.0 470.0 L426.0 470.0 Z" stroke-width="1.1" fill="var(--f-bleu)"/>
 <path d="M426.0 412.0 L700.0 412.0" stroke-width="0.45"/>
 <path d="M426.0 432.0 L700.0 432.0" stroke-width="0.45"/>
 <path d="M426.0 452.0 L700.0 452.0" stroke-width="0.45"/>
@@ -414,8 +433,12 @@
 <path d="M602.0 452.0 L602.0 472.0" stroke-width="0.4"/>
 <path d="M646.0 452.0 L646.0 472.0" stroke-width="0.4"/>
 <path d="M690.0 452.0 L690.0 472.0" stroke-width="0.4"/>
-<path d="M206.0 214.0 L434.0 214.0 L425.1 205.3 L214.9 205.3 Z" stroke-width="0.9" fill="var(--paper)"/>
-<path d="M214.0 470.0 V214.0 H426.0 V470.0 H372.0 V300.0 A52.0 52.0 0 0 0 268.0 300.0 V470.0 Z" stroke-width="1.4" fill="var(--paper)" fill-rule="evenodd"/>
+</g>
+<g data-p="corniche">
+<path d="M206.0 214.0 L434.0 214.0 L425.1 205.3 L214.9 205.3 Z" stroke-width="0.9" fill="var(--f-bleu)"/>
+</g>
+<g data-p="mur">
+<path d="M214.0 470.0 V214.0 H426.0 V470.0 H372.0 V300.0 A52.0 52.0 0 0 0 268.0 300.0 V470.0 Z" stroke-width="1.4" fill="var(--f-bleu)" fill-rule="evenodd"/>
 <path d="M206.0 236.0 L434.0 236.0" stroke-width="1.1"/>
 <path d="M206.0 244.0 L434.0 244.0" stroke-width="0.8"/>
 <path d="M206.0 256.0 L434.0 256.0" stroke-width="1.2"/>
@@ -457,6 +480,8 @@
 <path d="M402 262 c-3 -3 -3 -6 1 -6 M414 262 c3 -3 3 -6 -1 -6" stroke-width="0.5"/>
 <path d="M260.0 470.0 V300.0 A60.0 60.0 0 0 1 380.0 300.0 V470.0" stroke-width="0.6"/>
 <path d="M314 239.0 h12 l-2 14 h-8 Z" stroke-width="0.7"/>
+</g>
+<g data-p="grille">
 <path d="M275.0 470.0 V279.9" stroke-width="0.8"/>
 <path d="M272.8 283.9 L275.0 277.9 L277.2 283.9" stroke-width="0.6"/>
 <path d="M284.0 470.0 V268.5" stroke-width="0.8"/>
@@ -483,90 +508,99 @@
 <path d="M268.0 400.0 L372.0 400.0" stroke-width="0.8"/>
 <path d="M268.0 452.0 L372.0 452.0" stroke-width="0.8"/>
 <path d="M268.0 470.0 V300.0 A52.0 52.0 0 0 1 372.0 300.0" stroke-width="0.6"/>
-<circle cx="320" cy="365" r="13" stroke="var(--red)" stroke-width="1.1"/>
-<circle cx="320" cy="365" r="6" stroke="var(--red)" stroke-width="0.7"/>
+<circle cx="320" cy="365" r="13" stroke="#d92a40" stroke-width="1.1"/>
+<circle cx="320" cy="365" r="6" stroke="#d92a40" stroke-width="0.7"/>
 <path d="M290 365 c10 -9 18 -9 17 0 c-1 9 -9 9 -17 0 M350 365 c-10 -9 -18 -9 -17 0 c1 9 9 9 17 0" stroke-width="0.6"/>
-<circle cx="320" cy="426" r="13" stroke="var(--red)" stroke-width="1.1"/>
-<circle cx="320" cy="426" r="6" stroke="var(--red)" stroke-width="0.7"/>
+<circle cx="320" cy="426" r="13" stroke="#d92a40" stroke-width="1.1"/>
+<circle cx="320" cy="426" r="6" stroke="#d92a40" stroke-width="0.7"/>
 <path d="M290 426 c10 -9 18 -9 17 0 c-1 9 -9 9 -17 0 M350 426 c-10 -9 -18 -9 -17 0 c1 9 9 9 17 0" stroke-width="0.6"/>
 <path d="M320.0 252.0 L320.0 470.0" stroke-width="0.9"/>
+</g>
+<g data-p="mur">
 <path d="M204 300 v-10 M198 290 h12 l-2 -14 h-8 Z M201 276 l3 -5 l3 5" stroke-width="0.7"/>
 <path d="M436 300 v-10 M430 290 h12 l-2 -14 h-8 Z M433 276 l3 -5 l3 5" stroke-width="0.7"/>
-<path d="M150 470.0 V420 L162 404 L174 420 V470.0 Z" stroke-width="0.9" fill="var(--paper)"/>
+</g>
+<g data-p="guerite">
+<path d="M150 470.0 V420 L162 404 L174 420 V470.0 Z" stroke-width="0.9" fill="var(--f-bleu)"/>
 <path d="M155 470.0 V428 h14 V470.0 M162 404 V398" stroke-width="0.6"/>
-<path d="M470 470.0 V420 L482 404 L494 420 V470.0 Z" stroke-width="0.9" fill="var(--paper)"/>
+<path d="M470 470.0 V420 L482 404 L494 420 V470.0 Z" stroke-width="0.9" fill="var(--f-bleu)"/>
 <path d="M475 470.0 V428 h14 V470.0 M482 404 V398" stroke-width="0.6"/>
+</g>
+<g data-p="mur">
 <path d="M-60.0 470.0 L700.0 470.0" stroke-width="1.3"/>
 <path d="M-60.0 478.0 L700.0 478.0" stroke-width="0.6"/>
-</svg>
-</div>
-    </div></div>
+</g>
+</svg></div><canvas id="palais"></canvas></div><i class="band b-blanc"></i><i class="band b-rouge"></i></div>
+        <canvas id="scene" aria-hidden="true"></canvas>
 
+        <div class="rail" role="group" aria-label="Aller directement à">
+          <button type="button" data-va="0" aria-current="true">L’Élysée</button>
+          <button type="button" data-va="1" aria-current="false">Le simulateur</button>
+          <button type="button" data-va="3" aria-current="false">Le jeu des penseurs</button>
+        </div>
 
-
-    <div class="duo">
-      <button class="duo-card duo-sim" type="button" data-start="manual">
-        <span class="duo-k">Le simulateur · 3 min</span>
-        <span class="duo-t">Faire mon pronostic</span>
-        <span class="duo-d">Votre scénario, de la primaire de la droite jusqu’au dépouillement du second tour.</span>
-        <span class="duo-go" aria-hidden="true">Commencer →</span>
-      </button>
-      <a class="duo-card duo-jeu" href="philosophie">
-        <span class="duo-k">Le jeu · 11 min</span>
-        <span class="duo-t">Quel penseur êtes-vous&nbsp;?</span>
-        <span class="duo-d">Vingt-quatre dilemmes. À la fin, votre penseur, votre économiste et le candidat le plus proche de vos idées.</span>
-        <span class="duo-go" aria-hidden="true">Jouer →</span>
-      </a>
-
-      <div class="duo-col col-sim">
-        <dl class="countdown" aria-label="Compte à rebours">
-          <div><dt id="cd1Label">Premier tour</dt><dd class="num" id="cd1">—</dd></div>
-          <div><dt id="cd2Label">Second tour</dt><dd class="num" id="cd2">—</dd></div>
-        </dl>
-        <section class="how reveal" aria-labelledby="h-how">
-          <h2 class="section-label" id="h-how">Le simulateur, en trois temps</h2>
-          <ol>
-            <li><span class="n">1</span><strong>Qui se présente</strong><span>Vous désignez le vainqueur de la primaire de la droite, choisissez les candidats en lice et réglez la participation.</span></li>
-            <li><span class="n">2</span><strong>Le premier tour</strong><span>Vous donnez son score à chaque candidat. Les deux premiers passent au second tour.</span></li>
-            <li><span class="n">3</span><strong>Le second tour</strong><span>Vous décidez vers qui vont les voix des éliminés, puis le dépouillement révèle le vainqueur. À la fin, une carte à partager.</span></li>
-          </ol>
+        <section class="panel p-hero" data-scene="0">
+          <div class="hero-copy">
+            <h1 id="h-accueil">Qui entrera à l’Élysée en avril&nbsp;2027&nbsp;?</h1>
+            <p class="lede">Deux jeux pour se faire une idée de 2027&nbsp;: votre pronostic des deux tours, et le penseur, puis le candidat, dont vos idées sont les plus proches.</p>
+            <p class="silence" id="silence" hidden>Silence électoral : la loi interdit toute simulation la veille et le jour du vote. Le simulateur reprend dimanche à 20&nbsp;h.</p>
+          </div>
+          <div class="hero-go">
+            <button class="cta" type="button" data-start="manual">Faire mon pronostic<small>Le simulateur, 3 min</small></button>
+            <a class="cta cta-2" href="philosophie">Trouver mon penseur<small>Le jeu, 11 min</small></a>
+          </div>
         </section>
-        <button class="btn btn-ghost btn-xp" type="button" data-start="express">Pas le temps&nbsp;? Simulation express en 20 secondes</button>
-      </div>
 
-      <div class="duo-col col-jeu">
-        <dl class="countdown" aria-label="Le jeu en chiffres">
-          <div><dt>Le jeu · environ 11 min</dt><dd class="num">24<small>questions</small></dd></div>
-          <div><dt>Les fiches · de Socrate à Piketty</dt><dd class="num">51<small>penseurs</small></dd></div>
-        </dl>
-        <section class="how reveal" aria-labelledby="h-game">
-          <h2 class="section-label" id="h-game">Le jeu, en trois parties</h2>
-          <ol>
-            <li><span class="n">1</span><strong>Philosophie</strong><span>Sécurité ou liberté, les juges ou les élus, l’Europe, la fin de vie… Après chaque réponse, l’objection la plus forte.</span></li>
-            <li><span class="n">2</span><strong>Économie</strong><span>La dette, la taxe Zucman, les retraites… Avec Keynes, Hayek, Piketty et des chiffres à l’appui.</span></li>
-            <li><span class="n">3</span><strong>Histoire</strong><span>Peine de mort, Maastricht, 35 heures, Irak… À vous de décider à la place des dirigeants.</span></li>
-          </ol>
+        <section class="panel p-t1" data-scene="1" aria-labelledby="h-t1">
+          <div class="copy">
+            <h2 id="h-t1">Au premier tour, vous réglez chaque pile</h2>
+            <p>Vous désignez le vainqueur de la primaire de la droite, choisissez les candidats en lice et la participation, puis donnez son score à chacun. Les deux premiers passent au second tour.</p>
+            <dl class="jours"><dt id="cd1Label">Premier tour</dt><dd class="num" id="cd1">—</dd></dl>
+          </div>
+          <ol class="piles" id="piles" aria-label="Valeurs de départ du simulateur, de la droite à la gauche"></ol>
+          <p class="source" id="pilesSource"></p>
         </section>
-        <a class="btn btn-ghost btn-xp" href="penseurs"><span class="mini-faces" aria-hidden="true"><img src="img/philo/socrate.jpg?v=3" alt="" loading="lazy"><img src="img/philo/rousseau.jpg?v=3" alt="" loading="lazy"><img src="img/philo/marx.jpg?v=3" alt="" loading="lazy"><img src="img/philo/keynes.jpg?v=3" alt="" loading="lazy"><img src="img/philo/hayek.jpg?v=3" alt="" loading="lazy"></span>Découvrir les 51 penseurs →</a>
+
+        <section class="panel p-t2" data-scene="2" aria-labelledby="h-t2">
+          <div class="copy">
+            <h2 id="h-t2">Au second tour, vous répartissez les voix des éliminés</h2>
+            <p>Vous décidez vers qui elles vont, puis le dépouillement révèle le vainqueur. À la fin, une carte à partager.</p>
+            <dl class="jours"><dt id="cd2Label">Second tour</dt><dd class="num" id="cd2">—</dd></dl>
+            <div class="go">
+              <button class="cta" type="button" data-start="manual">Faire mon pronostic<small>Le simulateur, 3 min</small></button>
+              <button class="lien" type="button" data-start="express">Simulation express en 20 secondes</button>
+            </div>
+          </div>
+          <div class="finalistes" aria-hidden="true"><b>?</b><b>?</b></div>
+        </section>
+
+        <section class="panel p-jeu" data-scene="3" aria-labelledby="h-jeu">
+          <div class="copy">
+            <h2 id="h-jeu">Quel penseur êtes-vous&nbsp;?</h2>
+            <p>Vingt-quatre dilemmes de philosophie, d’économie et d’histoire. Après chaque réponse, l’objection la plus forte. À la fin, votre penseur, votre économiste et le candidat le plus proche de vos idées.</p>
+            <div class="go">
+              <a class="cta" href="philosophie">Commencer le jeu<small>24 questions, 11 min</small></a>
+              <a class="lien" href="penseurs">Découvrir les 51 penseurs</a>
+            </div>
+          </div>
+          <p class="legende" aria-hidden="true"><span id="penseurNom">Socrate</span></p>
+        </section>
       </div>
     </div>
 
+    <section class="drapeau" aria-label="Nos engagements">
+      <div class="d-bleu"><h2>Non partisan</h2><p>Les mêmes règles pour tous. Candidats présentés de la droite à la gauche, comme dans les tableaux de sondages&nbsp;; ensuite, classés selon les scores.</p></div>
+      <div class="d-blanc"><h2>Sans compte ni cookie</h2><p>Aucun compte, aucun cookie, aucun identifiant enregistré. Détails dans les <a href="mentions-legales.html">mentions légales</a>.</p></div>
+      <div class="d-rouge"><h2>Pas un sondage</h2><p>Les valeurs de départ viennent du dernier sondage publié, détaillé dans la <a href="methode.html">méthode</a>.</p></div>
+    </section>
 
     <section class="hist-box" id="myHist" hidden></section>
-
-
-
-    <section class="trust reveal" aria-label="Nos engagements">
-      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg><span>Non partisan&nbsp;: les mêmes règles pour tous. Candidats présentés de la droite à la gauche, comme dans les tableaux de sondages&nbsp;; ensuite, classés selon les scores.</span></p>
-      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Aucun compte, aucun cookie, aucun identifiant enregistré. Détails dans les <a href="mentions-legales.html">mentions légales</a>.</span></p>
-      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><span>Ce simulateur n’est pas un sondage. Ses valeurs de départ viennent du dernier sondage publié, détaillé dans la <a href="methode.html">méthode</a>.</span></p>
-    </section>
 
     <footer class="site">
       <span>Simulateur 2027 · projet indépendant et non partisan</span>
       <span><a href="candidats.html">Candidats</a> · <a href="philosophie">Le jeu des penseurs</a> · <a href="penseurs">Les penseurs</a> · <a href="methode.html">Méthode</a> · <a href="mentions-legales.html">Mentions légales</a></span>
-  <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
-</footer>
+      <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
+    </footer>
   </section>
 
   <section class="screen" data-screen="flow">
@@ -591,9 +625,12 @@
 <div class="dock" id="dock"><div class="dock-inner"><button class="btn btn-primary" id="nextBtn" type="button">Continuer</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=25"></script>
-<script src="common.js?v=27"></script>
-<script src="app.js?v=32"></script>
+<script src="data.js?v=26"></script>
+<script src="common.js?v=28"></script>
+<script src="/scene3d.js?v=1"></script>
+<script src="app.js?v=33"></script>
+<script src="/palais3d.js?v=1"></script>
+<script src="/accueil.js?v=1"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

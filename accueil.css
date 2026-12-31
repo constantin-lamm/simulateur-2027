@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Page d'accueil 3D. Chargée seulement par index.html ; tout est limité à l'écran « accueil ».
+   Sans WebGL : les panneaux s'empilent, chacun sur sa couleur (règles de base).
+   Avec WebGL (.is-3d posé par accueil.js) : scène épinglée, bandes bleu / blanc / rouge.
+   ========================================================================== */
+:root {
+  /* Bleu nuit, blanc perle (froid, jamais crème), rouge vin */
+  --f-bleu: #060d45; --f-blanc: #edeff5; --f-rouge: #64101f;
+  --sur-bleu: #f3f5fb; --sur-bleu-2: #b9c0e6;
+  --sur-blanc: #070c36; --sur-blanc-2: #454a6b;
+  --sur-rouge: #f8f1f3; --sur-rouge-2: #e6bcc4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --f-bleu: #040931; --f-blanc: #d3d7e4; --f-rouge: #4b0b17; }
+}
+:root[data-theme="dark"] { --f-bleu: #040931; --f-blanc: #d3d7e4; --f-rouge: #4b0b17; }
+
+[data-screen="accueil"].active { animation: none; }
+body:has([data-screen="accueil"].active) main { max-width: none; }
+
+/* Barre du haut : plaque de verre flottante, lisible sur les trois couleurs */
+body:has([data-screen="accueil"].active) .topbar {
+  top: 10px; margin: 10px auto 0; width: min(1120px, calc(100% - 20px)); padding: 7px 8px 7px 18px;
+  border: 0; border-radius: 18px;
+  background: color-mix(in oklab, var(--card) 93%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 0 0 1px rgba(255, 255, 255, .16), 0 1px 2px rgba(6, 12, 40, .12), 0 6px 14px -4px rgba(6, 12, 40, .16), 0 18px 32px -16px rgba(6, 12, 40, .3);
+}
+body:has([data-screen="accueil"].active) .topbar::after { display: none; }
+body:has([data-screen="accueil"].active) .topbar .icon-btn { border-radius: 11px; }
+/* Le bandeau « Installer l'appli » passe en haut : il ne recouvre plus le bouton principal */
+body:has([data-screen="accueil"].active) .inst-bar { top: 124px; bottom: auto; }
+
+.stage { --pad: clamp(18px, 4vw, 64px); margin-top: -62px; }
+.stage, .drapeau { font-family: var(--sans); }
+.stage h1, .stage h2, .drapeau h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.024em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.stage h1 { font-size: clamp(36px, 4.9vw, 76px); }
+.stage h2 { font-size: clamp(30px, 3.7vw, 56px); }
+.stage p { margin: 0; font-size: clamp(15.5px, 1.15vw, 18px); line-height: 1.5; text-wrap: pretty; }
+.stage canvas, .bands { display: none; }
+
+.panel { position: relative; display: flex; flex-direction: column; gap: 28px; padding: 110px var(--pad) 72px; }
+.panel .copy { display: grid; gap: 18px; max-width: 31rem; }
+.p-hero { background: var(--f-bleu); color: var(--sur-bleu); }
+.p-hero .lede { color: var(--sur-bleu-2); max-width: 34rem; }
+.p-t1, .p-t2 { background: var(--f-blanc); color: var(--sur-blanc); }
+.p-t1 p, .p-t2 p { color: var(--sur-blanc-2); }
+.p-jeu { background: var(--f-rouge); color: var(--sur-rouge); }
+.p-jeu .copy p { color: var(--sur-rouge-2); }
+.hero-copy { display: grid; gap: 16px; }
+.stage h1, .p-hero .lede { animation: none; opacity: 1; transform: none; }
+.stage .silence { margin-top: 4px; font-weight: 600; color: #fff; }
+
+/* Boutons */
+.cta {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 3px;
+  min-height: 72px; padding: 12px 30px; border: 0; border-radius: 16px; cursor: pointer;
+  background: #fff; color: #070c36; text-decoration: none; text-align: left;
+  font: 600 clamp(17px, 1.35vw, 20px)/1.15 var(--sans); letter-spacing: -0.012em; -webkit-user-select: none; user-select: none;
+  box-shadow: 0 1px 1px rgba(5, 10, 40, .14), 0 4px 8px -2px rgba(5, 10, 40, .18), 0 16px 28px -14px rgba(5, 10, 40, .5);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s, background .2s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.cta small { font-size: 13.5px; font-weight: 450; letter-spacing: 0; opacity: .72; }
+.cta:active { transform: scale(.97); transition-duration: .08s; }
+.cta:disabled { opacity: .5; cursor: not-allowed; }
+.cta-2 { background: #2a3065; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.p-t2 .cta { background: var(--f-bleu); color: #fff; }
+.p-jeu .cta { color: #5a0d1b; }
+.stage :focus-visible, .drapeau :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 16px; }
+.lien { font: 600 16px/1.3 var(--sans); color: inherit; background: none; border: 0; padding: 12px 2px; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.lien:disabled { opacity: .5; }
+.go, .hero-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.hero-go { gap: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { transform: translateY(-2px); }
+  .cta-2:hover { background: rgba(255, 255, 255, .22); }
+  .lien:hover { text-decoration-thickness: 3px; }
+}
+
+.jours { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 0; }
+.jours dt { order: 2; font-size: 15px; color: var(--sur-blanc-2); }
+.jours dd { margin: 0; font: 500 40px/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.jours dd small { font: 500 15px/1 var(--sans); letter-spacing: 0; margin-left: 6px; }
+
+/* Piles du premier tour : en secours, de simples barres */
+.piles { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.piles li { display: grid; grid-template-columns: 38px 8.5rem 1fr; align-items: center; gap: 10px; font-size: 14px; }
+.piles .nom { font-weight: 600; line-height: 1.12; }
+.piles .pct { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.piles .pct::before { content: ""; display: inline-block; height: 12px; width: calc(var(--v) * 1.6%); margin-right: 8px; background: var(--c); border-radius: 2px; }
+.stage .source { font-size: 12.5px; line-height: 1.45; color: var(--sur-blanc-2); }
+.source a { color: inherit; }
+.finalistes, .legende { display: none; }
+
+/* Fin de page : le drapeau en entier */
+.drapeau { display: grid; grid-template-columns: repeat(3, 1fr); min-height: 56svh; }
+.drapeau > div { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(28px, 4vw, 60px) clamp(20px, 3vw, 48px); }
+.drapeau h2 { font-size: clamp(26px, 2.5vw, 38px); }
+.drapeau p { margin: 0; font-size: 16px; line-height: 1.5; max-width: 27rem; }
+.drapeau a { color: inherit; text-underline-offset: 3px; }
+.d-bleu { background: var(--f-bleu); color: #fff; } .d-bleu p { color: var(--sur-bleu-2); }
+.d-blanc { background: var(--f-blanc); color: var(--sur-blanc); } .d-blanc p { color: var(--sur-blanc-2); }
+.d-rouge { background: var(--f-rouge); color: #fff; } .d-rouge p { color: var(--sur-rouge-2); }
+[data-screen="accueil"] .hist-box { margin-top: 44px; }
+[data-screen="accueil"] footer.site { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+
+/* ------------------------------------------------------------- Scène 3D */
+.is-3d .stage { height: calc(100svh + 480vh); }
+.is-3d .stage-pin { position: sticky; top: 0; height: 100svh; overflow: clip; contain: layout paint; }
+.is-3d .bands { display: block; position: absolute; inset: 0; }
+.is-3d .band { position: absolute; inset: 0; will-change: transform; }
+.b-bleu { background: var(--f-bleu); }
+.b-blanc { background: var(--f-blanc); transform: translate3d(100%, 0, 0); }
+.b-rouge { background: var(--f-rouge); transform: translate3d(100%, 0, 0); }
+.is-3d .stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.is-3d .stage canvas.pret { opacity: 1; }
+/* La gravure : le SVG d'origine s'affiche d'abord, la version en volume prend sa place au même endroit */
+.trait { position: absolute; right: var(--pad); top: 116px; height: 70svh; aspect-ratio: 640 / 452; color: #edf1ff; -webkit-mask: linear-gradient(to bottom, #000 55%, transparent), linear-gradient(to left, transparent, #000 10%, #000 62%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to bottom, #000 55%, transparent), linear-gradient(to left, transparent, #000 10%, #000 62%, transparent); mask-composite: intersect; }
+.trait svg { width: 100%; height: 100%; display: block; }
+.trait.vu { visibility: hidden; }
+.is-3d .stage #palais { transition: none; }
+
+.is-3d .panel { position: absolute; inset: 0; background: none; pointer-events: none; }
+.is-3d .panel.on a, .is-3d .panel.on button { pointer-events: auto; }
+/* Avant la première image de la scène, seul le titre est affiché */
+.is-3d .stage:not(.pose) .panel:not(.p-hero) { visibility: hidden; }
+.is-3d .stage:not(.pose) .p-hero a, .is-3d .stage:not(.pose) .p-hero button { pointer-events: auto; }
+.is-3d .p-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 0 var(--pad) clamp(28px, 5vh, 56px); gap: 24px 48px; }
+.is-3d .p-hero h1 { max-width: 13em; }
+.is-3d .p-t1, .is-3d .p-t2 { justify-content: center; padding: 96px var(--pad) 40px; }
+.is-3d .p-t1 .copy, .is-3d .p-t2 .copy { width: min(33vw, 31rem); }
+.is-3d .p-jeu { align-items: flex-end; justify-content: center; padding: 96px var(--pad) 40px; }
+.is-3d .p-jeu .copy { width: min(42vw, 33rem); max-width: none; }
+
+.is-3d .piles { position: absolute; inset: 0; display: block; }
+.is-3d .piles li { position: absolute; left: 0; top: 0; width: 0; height: 0; display: block; will-change: transform; }
+.is-3d .piles .pct, .is-3d .piles .qui { position: absolute; left: 0; transform: translateX(-50%); text-align: center; }
+.is-3d .piles .pct { bottom: 6px; font-size: clamp(14px, 1.35vw, 20px); letter-spacing: -0.02em; }
+.is-3d .piles .pct::before { display: none; }
+.is-3d .piles .qui { top: 0; width: var(--col, 64px); display: grid; justify-items: center; gap: 5px; }
+.is-3d .piles .nom { font-size: clamp(9.5px, calc(var(--col, 64px) * .168), 13px); }
+.is-3d .piles .face { width: clamp(28px, 2.6vw, 38px); height: clamp(28px, 2.6vw, 38px); }
+.is-3d .source { position: absolute; right: var(--pad); bottom: 16px; width: min(56vw, 52rem); text-align: right; }
+.is-3d .finalistes { display: block; }
+.is-3d .finalistes b { position: absolute; left: 0; top: 0; font-size: clamp(38px, 4.6vw, 72px); font-family: var(--serif); font-weight: 500; line-height: 1; color: var(--sur-blanc); will-change: transform; }
+.is-3d .legende { display: block; position: absolute; left: 0; top: 0; }
+.legende span { display: block; transform: translateX(-50%); font: 500 21px/1.2 var(--serif); color: #fff; white-space: nowrap; transition: opacity .3s, filter .3s; }
+.legende.change span { opacity: 0; filter: blur(5px); }
+
+/* Sélecteur : chaque jeu à un clic, sans faire défiler les autres scènes */
+.rail { display: none; }
+.is-3d .rail { display: flex; gap: 2px; position: absolute; z-index: 5; top: 76px; left: 50%; transform: translateX(-50%); padding: 4px; border-radius: 15px; background: color-mix(in oklab, var(--card) 93%, transparent); box-shadow: 0 1px 2px rgba(0, 0, 40, .14), 0 8px 18px -8px rgba(0, 0, 40, .3); }
+.rail button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 11px; background: none; color: var(--ink-2); font: 500 14.5px/1 var(--sans); white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; transition: background .25s, color .25s, transform .12s; }
+.rail button[aria-current="true"] { background: #0a1460; color: #fff; }
+.rail button:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .rail button[aria-current="false"]:hover { background: rgba(10, 20, 96, .08); } }
+
+/* Téléphone et fenêtres en hauteur : la 3D en haut, le texte en bas */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .is-3d .p-hero { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 20px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .is-3d .p-hero .lede { font-size: 15px; }
+  .is-3d .hero-go { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .is-3d .rail { top: 60px; }
+  .trait { right: auto; left: -17vw; width: 134vw; height: auto; top: 128px; }
+  .rail button { padding: 0 12px; font-size: 13.5px; min-height: 40px; }
+  .is-3d .p-t1, .is-3d .p-t2 { justify-content: flex-start; padding: 126px 20px 20px; }
+  .is-3d .p-t1 .copy, .is-3d .p-t2 .copy, .is-3d .p-jeu .copy { width: auto; max-width: 34rem; gap: 12px; }
+  .is-3d .p-jeu { align-items: stretch; justify-content: flex-end; padding: 88px 20px max(24px, env(safe-area-inset-bottom)); }
+  .stage p { font-size: 15px; line-height: 1.45; }
+  .jours dd { font-size: 34px; } .jours dt { font-size: 14px; }
+  .is-3d .source { left: 20px; right: 20px; bottom: 12px; width: auto; text-align: left; font-size: 10.5px; line-height: 1.35; }
+  .is-3d .piles .pct { font-size: 13px; bottom: 3px; }
+  .is-3d .piles .nom { letter-spacing: -0.035em; font-size: 9px; font-weight: 500; }
+  .is-3d .piles .face { width: 26px; height: 26px; }
+  .is-3d .piles .qui { gap: 3px; }
+  .cta { min-height: 64px; padding: 10px 18px; font-size: 17px; }
+  .cta small { font-size: 12.5px; }
+  .drapeau { grid-template-columns: 1fr; }
+  .drapeau > div { padding: 44px 20px; }
+}
+@media (max-width: 520px) {
+  body:has([data-screen="accueil"].active) .topbar { width: calc(100% - 12px); top: 6px; margin-top: 6px; padding: 5px 6px 5px 12px; gap: 2px; }
+  body:has([data-screen="accueil"].active) .topbar .navlink { padding: 8px 5px; font-size: 13px; color: var(--ink-2); }
+}
+@media (max-width: 380px) { .cta { padding-inline: 13px; font-size: 15.5px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .is-3d .p-hero .lede { display: none; } }
+@media (prefers-reduced-transparency: reduce) { body:has([data-screen="accueil"].active) .topbar { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }

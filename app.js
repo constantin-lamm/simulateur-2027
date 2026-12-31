@@ -821,7 +821,7 @@
       var k = l.getAttribute("data-l"), v = seg[k];
       l.textContent = v >= 6 ? Math.round(v) + " %" : "";
       l.classList.remove("narrow");
-      if (k !== "n") l.style.color = light(U.col(k === "a" ? a : b)) ? "#16150f" : "#fff";
+      if (k !== "n") l.style.color = light(U.col(k === "a" ? a : b)) ? "#0b0d24" : "#fff";
       if (k === "n") l.style.left = (seg.a + seg.n / 2) + "%";
     });
     $("[data-o=vote]", el).textContent = t.vote + " %";
@@ -924,6 +924,7 @@
     h += '<div class="again reveal">' + (sharedView ? "" : '<button class="linklike" type="button" id="againBtn">Modifier mon scénario</button> · ') + '<button class="linklike" type="button" id="resetBtn">Recommencer à zéro</button></div>';
     h += "</div>";
     resultHost.innerHTML = h;
+    var sc3 = window.P27Monte ? P27Monte.resultat(resultHost, r.a, r.b) : null;
 
     playCount(r, win, function () {
       $("#count").hidden = true;
@@ -936,7 +937,8 @@
         rc.innerHTML = U.chart(ids, { proj: proj, width: rc.clientWidth || 340 });
       }
       observeReveals();
-      if (!reduceMotion && !sharedView) burst();
+      if (sc3) sc3.fin(tie ? null : win);
+      else if (!reduceMotion && !sharedView) burst();
       $$(".final-side").forEach(function (s) { if (s.getAttribute("data-id") === win && !tie) s.classList.add("won"); });
       try { $("#h-result").focus({ preventScroll: true }); } catch (e) { /* */ }
     });
@@ -984,6 +986,7 @@
     function ease(k) { return seg === pts.length - 2 ? 1 - Math.pow(1 - k, 4) : (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2); }
     function show(v) {
       if (needle) needle.style.left = v + "%";
+      if (window.P27Scene) P27Scene.score(v);
       $("#nA").textContent = pct1(v); $("#nB").textContent = pct1(100 - v);
       $(".ga").style.width = v + "%"; $(".gb").style.width = (100 - v) + "%";
     }
@@ -1048,7 +1051,7 @@
     /* Carte longue : toute la page résultat (1er tour complet, reports, participation) */
     var rows2 = (r.rows || []).filter(function (x) { return x.fin || x.abst || x.share >= 2; });
     var W = 1080, H = 900 + 110 + rk.length * 62 + 130 + rows2.length * 60 + 300 + 170, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var g = cv.getContext("2d"), ink = "#16150f", muted = "#68645b", paper = "#f4f1ea";
+    var g = cv.getContext("2d"), ink = "#0b0d24", muted = "#5a5e7a", paper = "#f1f3f8";
     g.fillStyle = paper; g.fillRect(0, 0, W, H);
     g.fillStyle = "#e5402f"; g.fillRect(0, 0, W, 14);
     g.fillStyle = ink; g.font = "700 40px 'Schibsted Grotesk', Arial"; g.fillText("Pronostic", 80, 110);
@@ -1072,7 +1075,7 @@
     fit(l1); g.fillText(l1, 80, y0 + 100); fit(l2); g.fillText(l2, 80, y0 + 200);
     g.font = "italic 400 60px Newsreader, Georgia"; g.fillStyle = muted; g.fillText(fem(win, "est élu", "est élue"), 80, y0 + 280);
     var y = 620, wa = r.pa / 100 * (W - 160);
-    g.fillStyle = "#ece8de"; g.fillRect(80, y, W - 160, 34);
+    g.fillStyle = "#e2e6f0"; g.fillRect(80, y, W - 160, 34);
     g.fillStyle = C[r.a].color; g.fillRect(80, y, wa, 34); g.fillStyle = C[r.b].color; g.fillRect(80 + wa, y, W - 160 - wa, 34);
     g.fillStyle = ink; g.fillRect(W / 2 - 2, y - 10, 4, 54);
     g.font = "600 86px 'Schibsted Grotesk', Arial"; g.textAlign = "left"; g.fillText(pct1(r.pa) + " %", 80, y + 135);
@@ -1086,7 +1089,7 @@
       var yy = y + 56 + i * 62, q = id === r.a || id === r.b;
       g.fillStyle = q ? ink : muted; g.font = (q ? "600" : "500") + " 30px 'Schibsted Grotesk', Arial"; g.fillText(C[id].name, 80, yy);
       g.textAlign = "right"; g.font = "600 30px 'Schibsted Grotesk', Arial"; g.fillText(pct1(S.r1[id]) + " %", W - 80, yy); g.textAlign = "left";
-      g.fillStyle = "#ece8de"; g.fillRect(80, yy + 14, W - 160, 9); g.fillStyle = C[id].color; g.fillRect(80, yy + 14, (W - 160) * S.r1[id] / mx, 9);
+      g.fillStyle = "#e2e6f0"; g.fillRect(80, yy + 14, W - 160, 9); g.fillStyle = C[id].color; g.fillRect(80, yy + 14, (W - 160) * S.r1[id] / mx, 9);
     });
     y += 56 + rk.length * 62 + 80; section("REPORTS DE VOIX AU SECOND TOUR", y);
     g.font = "600 24px 'Schibsted Grotesk', Arial"; g.fillStyle = muted; g.textAlign = "right";

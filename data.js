@@ -3,18 +3,18 @@
    ========================================================================== */
 globalThis.P27 = {
   updated: "2026-12-21",
-  assetVersion: "20261215a",
-  // Dates officialisées en Conseil des ministres le 1er juillet 2026 (décret attendu au plus tard le 7 février 2027)
+  assetVersion: "20261231a",
+  // Dates annoncées par l'Élysée le 23 décembre 2026 (décret attendu au plus tard le 31 janvier 2027)
   countdown: [
-    { label: "Premier tour · 18 avril", date: "2027-04-18" },
-    { label: "Second tour · 2 mai", date: "2027-05-02" }
+    { label: "Premier tour · 11 avril", date: "2027-04-11" },
+    { label: "Second tour · 25 avril", date: "2027-04-25" }
   ],
-  electionDay: "2027-04-18",
+  electionDay: "2027-04-11",
   primaryWindow: "2027-01-24",
   // Loi n° 77-808, art. 11 : aucune publication de sondage ni de simulation la veille et le jour du scrutin
   silence: [
-    { from: "2027-04-17T00:00:00+02:00", to: "2027-04-18T20:00:00+02:00" },
-    { from: "2027-05-01T00:00:00+02:00", to: "2027-05-02T20:00:00+02:00" }
+    { from: "2027-04-10T00:00:00+02:00", to: "2027-04-11T20:00:00+02:00" },
+    { from: "2027-04-24T00:00:00+02:00", to: "2027-04-25T20:00:00+02:00" }
   ],
   inscrits: 48747876,
   exprimesRatio: 0.978,

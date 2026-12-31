@@ -70,7 +70,7 @@
     g += '<line class="mark soft" x1="' + X(tp) + '" x2="' + X(tp) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
     g += '<text class="ax" x="' + (X(tp) + 4) + '" y="' + (T + 24) + '">Primaire ?</text>';
     g += '<line class="mark" x1="' + X(x1) + '" x2="' + X(x1) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
-    g += '<text class="ax strong" x="' + (X(x1) - 4) + '" y="' + (T + 10) + '" text-anchor="end">18 avril</text>';
+    g += '<text class="ax strong" x="' + (X(x1) - 4) + '" y="' + (T + 10) + '" text-anchor="end">11 avril</text>';
     var labels = [];
     series.forEach(function (o) {
       var id = o.id, c = col(id), dim = opts.hl && opts.hl !== id;
@@ -220,7 +220,7 @@
     themeBound = true;
     function sync() {
       var dark = isDark();
-      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", dark ? "#12110e" : "#f4f1ea"); m.removeAttribute("media"); });
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", dark ? "#0b0c18" : "#f1f3f8"); m.removeAttribute("media"); });
       btn.setAttribute("aria-label", dark ? "Passer en thème clair" : "Passer en thème sombre");
     }
     function changed() { sync(); themeCbs.forEach(function (fn) { fn(); }); }

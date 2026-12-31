@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Philo et économie : quel penseur êtes-vous ? · Simulateur 2027</title>
   <meta name="description" content="24 questions sur les débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#f1f3f8">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" type="image/png" href="/img/favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -17,7 +17,8 @@
   <script>try{var t=localStorage.getItem("p27-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="/scene3d.css?v=1">
   <style>
     .ph-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); box-sizing: border-box; }
     .ph-intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.025em; margin: 18px 0 16px; }
@@ -292,7 +293,7 @@
     @keyframes drop { from { transform: translate(-50%, -26px) scale(.5); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
     /* Blague Durif : l'espace pendant l'animation, puis retour au crème du site au moment du « Nn, je déconne » */
     .cosmos { transition: background-color .7s ease, color .7s ease; }
-    .cosmos.calm { --ink: #16150f; --ink-2: #3a3832; --card: #fbfaf6; --line: rgba(22,21,15,.12); --accent: #17309a; background: #f4f1ea; color: var(--ink); }
+    .cosmos.calm { --ink: #0b0d24; --ink-2: #343855; --card: #fafbfe; --line: rgba(11, 13, 36,.12); --accent: #0a1460; background: #f1f3f8; color: var(--ink); }
     .cosmos .cz-sky, .cosmos .cz-stage, .cosmos .rk, .cosmos .cz-top, .cosmos .cz-count { transition: opacity .6s ease; }
     .cosmos.calm .cz-sky, .cosmos.calm .cz-stage, .cosmos.calm .rk, .cosmos.calm .cz-count, .cosmos.calm .puff { opacity: 0; }
     .cosmos.calm .cz-top { opacity: .35; }
@@ -300,11 +301,11 @@
     .cosmos.calm .cz-name { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); -webkit-text-fill-color: currentColor; }
     .cosmos.calm .cz-sub { color: var(--accent); }
     .cosmos.calm .cz-pct { background: var(--accent); color: #fff; }
-    .cosmos.calm .cz-skip { border-color: rgba(22,21,15,.22); background: var(--card); color: var(--ink-2); }
-    .cosmos.calm .cz-joke { background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(22,21,15,.18); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .cosmos.calm .cz-skip { border-color: rgba(11, 13, 36,.22); background: var(--card); color: var(--ink-2); }
+    .cosmos.calm .cz-joke { background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(11, 13, 36,.18); backdrop-filter: none; -webkit-backdrop-filter: none; }
     .cosmos.calm .cz-joke b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); -webkit-text-fill-color: currentColor; }
     .cosmos.calm .cz-joke span { color: var(--ink-2); }
-    .cosmos.calm .cz-joke .btn { background: var(--ink); color: #f4f1ea; }
+    .cosmos.calm .cz-joke .btn { background: var(--ink); color: #f1f3f8; }
     @media (prefers-reduced-motion: reduce) {
       .ph-opt, .ph-card .ph-title, .ph-card .ph-ctx, .ph-head .ph-face, .ph-sec.vis .force, .ph-sec.vis .ph-rrow, .ph-sec.vis .ph-chip, .ph-sec.vis .spec-lanes .cf, .ph-sec.vis .ph-rtop { animation: none !important; opacity: 1 !important; }
     }
@@ -345,11 +346,11 @@
   <meta property="og:title" content="Philo et économie : quel penseur êtes-vous ?">
   <meta property="og:description" content="24 questions sur les débats de 2027 et les grandes décisions de l’histoire : sécurité, Europe, immigration, croissance, dette, retraites, Maastricht, 35 heures… Découvrez votre penseur, votre économiste et les candidats dont vous êtes le plus proche.">
   <meta property="og:url" content="https://simulateur2027.fr/philosophie">
-  <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=4">
+  <meta property="og:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=4">
+  <meta name="twitter:image" content="https://simulateur2027.fr/img/og-philo.jpg?v=5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Quel penseur êtes-vous ?","url":"https://simulateur2027.fr/philosophie","inLanguage":"fr-FR","isAccessibleForFree":true,"educationalLevel":"Tout public","about":["Philosophie politique","Économie","Histoire"],"description":"24 questions de philosophie politique, d’économie et d’histoire, reliées aux débats de la présidentielle 2027, pour découvrir votre penseur et le candidat qui vous ressemble le plus."}</script>
 </head>
 <body>
@@ -369,8 +370,10 @@
   <span><a href="./">Simulateur</a> · <a href="methode.html">Méthode</a> · <a href="penseurs">Les penseurs</a> · <a href="mentions-legales.html">Mentions légales</a></span>
   <button class="install-btn" type="button" data-install hidden>Installer l’appli</button>
 </footer>
-<script src="data.js?v=25"></script>
-<script src="common.js?v=27"></script>
+<script src="data.js?v=26"></script>
+<script src="common.js?v=28"></script>
+<script src="/scene3d.js?v=1"></script>
+<script src="/cosmos3d.js?v=1"></script>
 <script src="philo-data.js?v=7"></script>
 <script src="eco-data.js?v=4"></script>
 <script>
@@ -415,7 +418,7 @@
       var n = partQs(pt).length, d = partDone(pt);
       h += '<button class="part" type="button" data-p="' + pt + '" style="--c:' + PARTS[pt].color + '"><span class="k">' + PARTS[pt].k + " · " + n + " questions · " + MIN[pt] + ' min</span><b>' + PARTS[pt].name + "</b><small>" + esc(PARTS[pt].sub) + (d ? ' <span class="done">· déjà faite</span>' : "") + '</small><span class="go">→</span></button>';
     });
-    h += '<button class="part both" type="button" data-p="both" style="--c:#16150f"><span class="k">Les trois · ' + NQ + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
+    h += '<button class="part both" type="button" data-p="both" style="--c:#0b0d24"><span class="k">Les trois · ' + NQ + ' questions · 11 min</span><b>Le grand jeu</b><small>Le résultat le plus précis : votre penseur, votre économiste et votre place sur sept axes.</small><span class="go">→</span></button></div>';
     var HJ = U && U.hist ? U.hist.get("jeu").filter(function (x) { return x.v === 4 && PH[x.k]; }) : [];
     if (HJ.length) h += '<div class="hist-box ph-hist"><p class="section-label">Mes résultats</p><ul class="hist-list">' + HJ.slice(0, 6).map(function (x, i) {
       return '<li><a href="#" data-h="' + i + '">' + face(x.k) + "<span><b>" + esc(PH[x.k].name) + "</b><small>" + (x.c && C[x.c] ? "Plus proche : " + esc(C[x.c].name) + " (" + x.pct + " %) · " : "") + x.n + " questions · " + esc(U.hist.when(x.t)) + '</small></span><i aria-hidden="true">→</i></a></li>';
@@ -698,6 +701,7 @@
     h += bridge(s) + '<div class="reveal"><p class="warn">Le placement des candidats sur ces sept axes est le même pour tous, établi d’après leurs programmes et leurs déclarations. Ce sont des idées, pas des mesures : le résultat est un jeu, pas une consigne de vote.</p>' +
       '<div class="ph-btns"><button class="btn btn-primary" id="share" type="button">Partager mon résultat</button><button class="btn btn-ghost" id="again" type="button">Recommencer</button></div></div></div>';
     app.innerHTML = h;
+    if (window.P27Monte) P27Monte.penseur(app.querySelector(".ph-res .ph-head .ph-face"));
     revealSections();
     app.querySelectorAll(".ph-rrow[data-c]").forEach(function (row) {
       var go = function () {
@@ -738,10 +742,10 @@
     var il = top && C[top.id].feminine ? "elle" : "il";
     if (mine && C[mine.win] && top) line = mine.win === top.id ? "Dans votre pronostic, " + C[mine.win].name + " gagne. Et ce sont aussi ses idées qui ressemblent le plus aux vôtres. Essayez d’autres scénarios&nbsp;: tient-" + il + " à tous les coups&nbsp;?" : "Dans votre pronostic, " + C[mine.win].name + " gagne. Mais vos idées ressemblent plus à celles de " + C[top.id].name + ". Dans quel scénario peut-" + il + " gagner&nbsp;?";
     else if (top) line = "Vous savez maintenant de qui vos idées sont les plus proches. Voyez dans quel scénario " + C[top.id].name + " peut gagner&nbsp;: premier tour, reports de voix, second tour.";
-    else line = "Premier tour, reports de voix, second tour&nbsp;: faites votre pronostic pour mai 2027.";
+    else line = "Premier tour, reports de voix, second tour&nbsp;: faites votre pronostic pour avril 2027.";
     var ids = (top ? [top.id] : []).concat(s.cands.filter(function (c) { return c.id !== "durif" && (!top || c.id !== top.id); }).slice(0, 2).map(function (c) { return c.id; }));
     return '<a class="bridge big blue reveal" href="/"><span class="br-top"><span class="gt-faces" aria-hidden="true">' + ids.map(function (id) { return C[id].photo ? '<img src="' + esc(C[id].photo.src) + "?v=" + (U.D.assetVersion || "1") + '" alt="">' : ""; }).join("") + "</span>" +
-      '<span><small>' + (mine ? "Votre pronostic" : "Et maintenant") + "</small><b>Qui sera élu en mai 2027&nbsp;?</b></span></span><span class=\"d\">" + line + '</span><span class="br-go">' + (mine ? "Refaire mon pronostic" : "Faire mon pronostic") + ' <span aria-hidden="true">→</span></span></a>';
+      '<span><small>' + (mine ? "Votre pronostic" : "Et maintenant") + "</small><b>Qui sera élu en avril 2027&nbsp;?</b></span></span><span class=\"d\">" + line + '</span><span class="br-go">' + (mine ? "Refaire mon pronostic" : "Faire mon pronostic") + ' <span aria-hidden="true">→</span></span></a>';
   }
   /* Carte à partager (image 1080 × 1350) */
   function makeCard(s, k, mainPart) {
@@ -750,12 +754,12 @@
     var img = new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = "img/philo/" + k + ".jpg?v=3"; setTimeout(function () { res(null); }, 4000); });
     return Promise.all([fonts, img]).then(function (v) {
       var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-      var g = cv.getContext("2d"), ink = "#16150f", muted = "#68645b", col = p.color || "#17309a";
+      var g = cv.getContext("2d"), ink = "#0b0d24", muted = "#5a5e7a", col = p.color || "#0a1460";
       function lines(t, maxW, font) { g.font = font; var out = [], line = ""; t.split(" ").forEach(function (w) { var test = line ? line + " " + w : w; if (g.measureText(test).width > maxW && line) { out.push(line); line = w; } else line = test; }); out.push(line); return out; }
       var nameL = lines(p.name, 520, "400 82px Newsreader, Georgia"), tagL = lines("« " + p.tag + " »", 520, "italic 400 36px Newsreader, Georgia");
       var headH = Math.max(540, 290 + nameL.length * 88 + tagL.length * 44 + 50);
       H = Math.max(1350, headH + 80 + (mainPart === "philo" && s.eco.length ? 140 : 0) + 90 + 50 + cands.length * 104 + 230); cv.height = H; g = cv.getContext("2d");
-      g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, W, H); g.fillStyle = col; g.fillRect(0, 0, W, headH);
+      g.fillStyle = "#f1f3f8"; g.fillRect(0, 0, W, H); g.fillStyle = col; g.fillRect(0, 0, W, headH);
       g.fillStyle = "#fff"; g.font = "700 38px 'Schibsted Grotesk', Arial"; g.fillText("Pronostic", 80, 100);
       var w1 = g.measureText("Pronostic ").width; g.font = "italic 400 44px Newsreader, Georgia"; g.fillText("2027", 80 + w1, 100);
       g.font = "700 26px 'Schibsted Grotesk', Arial"; g.fillStyle = "rgba(255,255,255,.75)"; g.fillText((mainPart === "philo" ? "MON PENSEUR" : "MON ÉCONOMISTE"), 80, 190);
@@ -771,7 +775,7 @@
         var yy = y + 50 + i * 104, cc = C[c.id].color || ink;
         g.font = (i ? "500 38px" : "700 46px") + " 'Schibsted Grotesk', Arial"; g.fillStyle = ink; g.fillText(C[c.id].name, 80, yy + 20);
         g.textAlign = "right"; g.fillText(c.pct + " %", W - 80, yy + 20); g.textAlign = "left";
-        g.fillStyle = "#ece8de"; g.fillRect(80, yy + 44, W - 160, 14); g.fillStyle = cc; g.fillRect(80, yy + 44, (W - 160) * c.pct / 100, 14);
+        g.fillStyle = "#e2e6f0"; g.fillRect(80, yy + 44, W - 160, 14); g.fillStyle = cc; g.fillRect(80, yy + 44, (W - 160) * c.pct / 100, 14);
       });
       g.fillStyle = "#e5402f"; g.fillRect(0, H - 14, W, 14);
       g.fillStyle = ink; g.font = "400 46px Newsreader, Georgia"; g.fillText("Et vous, quel penseur êtes-vous ?", 80, H - 120);
@@ -814,18 +818,19 @@
     var slot = document.getElementById("slot"), stepEl = document.getElementById("cstep"), t0 = Date.now(), delay = 70, i = 0, si = 0;
     setTimeout(function () { var b = document.getElementById("cbar"); if (b) b.style.width = "100%"; }, 30);
     var stepT = setInterval(function () { si++; if (si < steps.length) stepEl.textContent = steps[si]; }, 640);
+    var tir = !!window.P27Monte && P27Monte.tirage(slot, ids, target);
     (function tick() {
       if (!document.body.contains(slot)) { clearInterval(stepT); return; }
       var el = Date.now() - t0;
       if (el > 2700) {
         clearInterval(stepT);
-        slot.innerHTML = U.face(target, "hero").replace(' loading="lazy"', ""); slot.classList.add("land"); if (prank) slot.classList.add("spin");
+        if (!tir) slot.innerHTML = U.face(target, "hero").replace(' loading="lazy"', ""); slot.classList.add("land"); if (prank) slot.classList.add("spin");
         stepEl.textContent = "Vous êtes le plus proche de…";
         if (!prank) setTimeout(function () { var w = document.getElementById("cwho"); if (w) w.textContent = C[target].name; }, 450);
         setTimeout(done, prank ? 1100 : 1500);
         return;
       }
-      slot.innerHTML = U.face(ids[i++ % ids.length], "hero").replace(' loading="lazy"', "");
+      if (!tir) slot.innerHTML = U.face(ids[i++ % ids.length], "hero").replace(' loading="lazy"', "");
       if (el > 1200) delay *= 1.14;
       setTimeout(tick, delay);
     })();
@@ -833,6 +838,7 @@
 
   function cosmic() {
     var src = C.durif && C.durif.photo ? C.durif.photo.src + "?v=" + (U.D.assetVersion || "1") : "img/durif.jpg";
+    if (window.P27Cosmos && P27Cosmos(src, function () { result(true); })) return;
     var ship = function (cls, a, b) { return '<svg class="' + cls + '" viewBox="0 0 80 40"><ellipse cx="40" cy="26" rx="38" ry="9" fill="' + a + '"/><ellipse cx="40" cy="22" rx="18" ry="12" fill="' + b + '" opacity=".85"/><circle cx="16" cy="28" r="2.5" fill="#ffd36e"/><circle cx="40" cy="31" r="2.5" fill="#ff4dd8"/><circle cx="64" cy="28" r="2.5" fill="#ffd36e"/></svg>'; };
     var o = document.createElement("div");
     o.className = "cosmos"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Votre résultat");

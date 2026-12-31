@@ -93,6 +93,7 @@
     }).join("") + '</ul><p><a href="/sondages-presidentielle-2027">Le dernier sondage de la présidentielle 2027 →</a></p></section>';
     h += faq(id);
     page.innerHTML = h;
+    if (window.P27Monte) P27Monte.candidat(page, id);
   }
 
   /* ------------------------------------------- Compléments des pages candidats */
@@ -231,7 +232,7 @@
     var bref = "Dans le dernier sondage publié (" + esc(LP.org) + ", terrain du " + esc(LP.field).replace(/^(\d+)-(\d+)/, "$1 au $2") + "), <b>" + esc(C[top[0].id].name) + "</b> arrive en tête du premier tour avec <b>" + pp(top[0].v) + " %</b>, devant " + nm(top[1]) + ". " +
       "Suivent " + top.slice(2).map(nm).join(", ").replace(/, ([^,]*)$/, " et $1") + "." +
       (r2a ? " Au second tour, l’institut mesure " + esc(C[r2a.a].name) + " à " + pp(r2a.pa) + " % face à " + esc(C[r2a.b].name) + " (" + pp(r2a.pb) + " %)." : "") +
-      " Le premier tour aura lieu le 18 avril 2027, le second le 2 mai.";
+      " Le premier tour aura lieu le 11 avril 2027, le second le 25 avril.";
     var h = '<p class="section-label">Publié le ' + esc(LP.published) + " · mis à jour le " + esc(dateMaj) + '</p><h1 class="seo-h1">Le dernier sondage de la présidentielle 2027</h1>' +
       '<section class="seo-sec"><h2>En bref</h2><p>' + bref + "</p></section>" +
       '<p class="seo-lead">' + esc(LP.org) + " pour " + esc(LP.for) + ", terrain : " + esc(LP.field) + ", " + esc(LP.n) + ". Intentions de vote au premier tour, en % des exprimés. C’est ce sondage qui donne les scores de départ du simulateur.</p>" +
@@ -253,7 +254,7 @@
     var qa = [
       ["Qui est en tête des sondages pour la présidentielle 2027 ?", esc(C[top[0].id].name) + " (" + esc(C[top[0].id].party) + ") est en tête du dernier sondage publié avec " + pp(top[0].v) + " % des intentions de vote au premier tour, devant " + nm(top[1]) + " et " + nm(top[2]) + "."],
       ["Quel est le dernier sondage de la présidentielle 2027 ?", "Le dernier sondage publié est celui de " + esc(LP.org) + " pour " + esc(LP.for) + ", réalisé du " + esc(LP.field).replace(/^(\d+)-(\d+)/, "$1 au $2") + " auprès de " + esc(LP.n) + " et publié le " + esc(LP.published) + "."],
-      ["Quand a lieu l’élection présidentielle 2027 ?", "Le premier tour est prévu le 18 avril 2027 et le second tour le 2 mai 2027."],
+      ["Quand a lieu l’élection présidentielle 2027 ?", "Le premier tour est prévu le 11 avril 2027 et le second tour le 25 avril 2027."],
       ["Les sondages sont-ils fiables ?", "Un sondage mesure un rapport de force à un moment donné, avec une marge d’erreur (ici " + esc(LP.margin) + "). Il ne prédit pas le résultat, surtout plusieurs mois avant le vote."]
     ];
     h += faqHTML(qa);

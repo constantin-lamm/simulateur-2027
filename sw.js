@@ -1,5 +1,5 @@
 /* Simulateur 2027 : service worker. Réseau d'abord pour le contenu (toujours à jour), copie locale d'abord pour les images versionnées ; la copie sert aussi hors connexion. */
-var CACHE = "p27-v3";
+var CACHE = "p27-v4";
 var CORE = ["/", "/philosophie", "/candidats", "/sondages-presidentielle-2027", "/site.webmanifest", "/img/icon-192.png?v=2"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); })); }));
