@@ -66,9 +66,6 @@
     });
     g += '<line class="mark" x1="' + X(tToday) + '" x2="' + X(tToday) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
     g += '<text class="ax strong" x="' + (X(tToday) + 4) + '" y="' + (T + 10) + '">Aujourd’hui</text>';
-    var tp = t(D.primaryWindow);
-    g += '<line class="mark soft" x1="' + X(tp) + '" x2="' + X(tp) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
-    g += '<text class="ax" x="' + (X(tp) + 4) + '" y="' + (T + 24) + '">Primaire ?</text>';
     g += '<line class="mark" x1="' + X(x1) + '" x2="' + X(x1) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
     g += '<text class="ax strong" x="' + (X(x1) - 4) + '" y="' + (T + 10) + '" text-anchor="end">11 avril</text>';
     var labels = [];
