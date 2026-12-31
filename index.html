@@ -19,7 +19,7 @@
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=47">
   <link rel="stylesheet" href="/scene3d.css?v=1">
-  <link rel="stylesheet" href="/accueil.css?v=1">
+  <link rel="stylesheet" href="/accueil.css?v=2">
   <link rel="canonical" href="https://simulateur2027.fr/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Simulateur 2027">
@@ -533,16 +533,11 @@
 </svg></div><canvas id="palais"></canvas></div><i class="band b-blanc"></i><i class="band b-rouge"></i></div>
         <canvas id="scene" aria-hidden="true"></canvas>
 
-        <div class="rail" role="group" aria-label="Aller directement à">
-          <button type="button" data-va="0" aria-current="true">L’Élysée</button>
-          <button type="button" data-va="1" aria-current="false">Le simulateur</button>
-          <button type="button" data-va="3" aria-current="false">Le jeu des penseurs</button>
-        </div>
-
         <section class="panel p-hero" data-scene="0">
           <div class="hero-copy">
             <h1 id="h-accueil">Qui entrera à l’Élysée en avril&nbsp;2027&nbsp;?</h1>
             <p class="lede">Deux jeux pour se faire une idée de 2027&nbsp;: votre pronostic des deux tours, et le penseur, puis le candidat, dont vos idées sont les plus proches.</p>
+            <dl class="jours"><div><dt id="cd1Label">Premier tour</dt><dd class="num" id="cd1">—</dd></div><div><dt id="cd2Label">Second tour</dt><dd class="num" id="cd2">—</dd></div></dl>
             <p class="silence" id="silence" hidden>Silence électoral : la loi interdit toute simulation la veille et le jour du vote. Le simulateur reprend dimanche à 20&nbsp;h.</p>
           </div>
           <div class="hero-go">
@@ -551,39 +546,49 @@
           </div>
         </section>
 
-        <section class="panel p-t1" data-scene="1" aria-labelledby="h-t1">
-          <div class="copy">
-            <h2 id="h-t1">Au premier tour, vous réglez chaque pile</h2>
-            <p>Vous choisissez les candidats en lice et la participation, puis donnez son score à chacun. Les deux premiers passent au second tour.</p>
-            <dl class="jours"><dt id="cd1Label">Premier tour</dt><dd class="num" id="cd1">—</dd></dl>
-          </div>
-          <ol class="piles" id="piles" aria-label="Valeurs de départ du simulateur, de la droite à la gauche"></ol>
-          <p class="source" id="pilesSource"></p>
-        </section>
-
-        <section class="panel p-t2" data-scene="2" aria-labelledby="h-t2">
-          <div class="copy">
-            <h2 id="h-t2">Au second tour, vous répartissez les voix des éliminés</h2>
-            <p>Vous décidez vers qui elles vont, puis le dépouillement révèle le vainqueur. À la fin, une carte à partager.</p>
-            <dl class="jours"><dt id="cd2Label">Second tour</dt><dd class="num" id="cd2">—</dd></dl>
-            <div class="go">
-              <button class="cta" type="button" data-start="manual">Faire mon pronostic<small>Le simulateur, 3 min</small></button>
-              <button class="lien" type="button" data-start="express">Simulation express en 20 secondes</button>
+        <section class="panel p-duo" data-scene="1" aria-labelledby="h-duo">
+          <p class="duo-titre" id="h-duo">Sur ce site, retrouvez</p>
+          <div class="moitie m-sim">
+            <div class="copy">
+              <h2 id="h-t1">Le simulateur</h2>
+              <p>Vous choisissez les candidats, leur score au premier tour et les reports de voix. Il vous dit qui gagne.</p>
+            </div>
+            <ol class="piles" id="piles" aria-label="Valeurs de départ du simulateur, de la droite à la gauche"></ol>
+            <div class="bas">
+              <p class="source" id="pilesSource"></p>
+              <div class="go">
+                <button class="cta" type="button" data-start="manual">Faire mon pronostic<small>Le simulateur, 3 min</small></button>
+                <button class="lien" type="button" data-start="express">Version express, 20 secondes</button>
+              </div>
             </div>
           </div>
-          <div class="finalistes" aria-hidden="true"><b>?</b><b>?</b></div>
-        </section>
-
-        <section class="panel p-jeu" data-scene="3" aria-labelledby="h-jeu">
-          <div class="copy">
-            <h2 id="h-jeu">Quel penseur êtes-vous&nbsp;?</h2>
-            <p>Vingt-quatre dilemmes de philosophie, d’économie et d’histoire. Après chaque réponse, l’objection la plus forte. À la fin, votre penseur, votre économiste et le candidat le plus proche de vos idées.</p>
-            <div class="go">
-              <a class="cta" href="philosophie">Commencer le jeu<small>24 questions, 11 min</small></a>
-              <a class="lien" href="penseurs">Découvrir les 51 penseurs</a>
+          <div class="moitie m-jeu">
+            <div class="copy">
+              <h2 id="h-jeu">Le jeu des penseurs</h2>
+              <p>Vous répondez à vingt-quatre dilemmes. Il vous dit quel penseur, puis quel candidat, est le plus proche de vos idées.</p>
+            </div>
+            <div class="dilemme">
+              <p class="question">Un million de personnes donnent chacune 1&nbsp;€ pour voir jouer Mbappé. Est-ce juste qu’il garde tout&nbsp;?</p>
+              <div class="lampes" role="group" aria-label="Quatre penseurs, quatre réponses">
+                <button type="button" class="lampe" aria-pressed="true" data-l="0"><img src="/img/philo/nozick.jpg?v=3" alt="" width="300" height="300"><span>Robert Nozick</span></button>
+                <button type="button" class="lampe" aria-pressed="false" data-l="1"><img src="/img/philo/rawls.jpg?v=3" alt="" width="300" height="300"><span>John Rawls</span></button>
+                <button type="button" class="lampe" aria-pressed="false" data-l="2"><img src="/img/philo/mill.jpg?v=3" alt="" width="300" height="300"><span>John Stuart Mill</span></button>
+                <button type="button" class="lampe" aria-pressed="false" data-l="3"><img src="/img/philo/marx.jpg?v=3" alt="" width="300" height="300"><span>Karl Marx</span></button>
+              </div>
+              <div class="reponse" id="reponse">
+                <p class="on"><span class="sr">Robert Nozick : </span>Oui : personne n’a été volé, l’État n’a pas à y toucher.</p>
+                <p aria-hidden="true"><span class="sr">John Rawls : </span>Non : il faut en reprendre une partie par l’impôt pour ceux qui ont moins.</p>
+                <p aria-hidden="true"><span class="sr">John Stuart Mill : </span>Oui pour son salaire, mais il faut taxer bien plus l’héritage de ces fortunes.</p>
+                <p aria-hidden="true"><span class="sr">Karl Marx : </span>Non : gagner en un mois ce qu’une infirmière gagne en une vie, c’est absurde. Il faut plafonner les revenus.</p>
+              </div>
+            </div>
+            <div class="bas">
+              <div class="go">
+                <a class="cta" href="philosophie">Trouver mon penseur<small>24 questions, 11 min</small></a>
+                <a class="lien" href="penseurs">Découvrir les 51 penseurs</a>
+              </div>
             </div>
           </div>
-          <p class="legende" aria-hidden="true"><span id="penseurNom">Socrate</span></p>
         </section>
       </div>
     </div>
@@ -630,7 +635,7 @@
 <script src="/scene3d.js?v=1"></script>
 <script src="app.js?v=34"></script>
 <script src="/palais3d.js?v=1"></script>
-<script src="/accueil.js?v=1"></script>
+<script src="/accueil.js?v=2"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

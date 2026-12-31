@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Page d'accueil 3D (WebGL 2 sans bibliothèque).
-   Une seule masse de bulletins change de forme au défilement :
-   0 « 2027 »  ->  1 piles du premier tour (dernier sondage de data.js)
-   ->  2 les deux finalistes  ->  3 portrait d'un penseur.
+   Page d'accueil (WebGL 2 sans bibliothèque).
+   0 : l'Élysée, dont la grille s'ouvre au défilement (palais3d.js)
+   1 : les deux jeux côte à côte. À gauche, les bulletins tombent en piles (dernier sondage de data.js) ;
+       à droite, quatre penseurs répondent au même dilemme et s'allument tour à tour.
    Sans WebGL 2, la page reste lisible : panneaux empilés (voir accueil.css).
    ========================================================================== */
 (function () {
@@ -25,7 +25,18 @@
     return '<li style="--c:' + U.col(id) + ";--v:" + (silence ? 6 : hyp.scores[id]) + '"><span class="qui">' + U.face(id, "sm") + '<span class="nom">' + U.esc(c.short || c.name).replace(/-/g, "-<wbr>") + '</span></span><span class="pct">' + (silence ? "" : f.format(hyp.scores[id]) + "&nbsp;%") + "</span></li>";
   }).join("");
   $("#pilesSource").innerHTML = silence ? "" : "Au départ, les piles suivent le dernier sondage publié : " + U.esc(poll.org) + " pour " + U.esc(poll.for) + ", " + U.esc(poll.field) + ", " + U.esc(poll.n) + ", marge d’erreur de " + U.esc(poll.margin) + ". " + U.esc(hyp.label) + '. <a href="' + U.esc(poll.url) + '" target="_blank" rel="noopener">Notice</a>';
-  var lis = $$("#piles li"), finB = $$(".finalistes b"), legende = $(".legende"), nomP = $("#penseurNom");
+  var lis = $$("#piles li");
+
+  /* ----------------------------------------------- Quatre penseurs, une question */
+  (function () {
+    var l = $$(".lampe"), t = $$("#reponse p"), ici = 0, choisi = false;
+    function allume(i) {
+      ici = i; l.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      t.forEach(function (p, k) { p.classList.toggle("on", k === i); if (k === i) p.removeAttribute("aria-hidden"); else p.setAttribute("aria-hidden", "true"); });
+    }
+    l.forEach(function (b, i) { b.addEventListener("click", function () { choisi = true; allume(i); }); });
+    if (!calme.matches) setInterval(function () { if (!choisi && !document.hidden && ecran.classList.contains("active") && panels[1].classList.contains("on")) allume((ici + 1) % l.length); }, 4200);
+  })();
 
   var gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" });
   if (!gl) { document.documentElement.classList.remove("is-3d"); return; }
@@ -194,8 +205,6 @@ void main(){ float k = (1.-ombre(vW, .002))*uForce*(1.-smoothstep(uRayon*.75, uR
     var self = this; ["p", "r", "c"].forEach(function (k) { gl.bindBuffer(gl.ARRAY_BUFFER, self.b[k]); gl.bufferData(gl.ARRAY_BUFFER, self[k], gl.STATIC_DRAW); });
     return this;
   };
-  var ordreM = []; for (i = 0; i < N; i++) ordreM.push(i);
-  for (i = N - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = ordreM[i]; ordreM[i] = ordreM[j]; ordreM[j] = tmp; }
 
   /* ---------------------------------------------------------------- Formes */
   var portrait = false, scenes = [], pluie, L = 1, H = 1;
@@ -219,41 +228,6 @@ void main(){ float k = (1.-ombre(vW, .002))*uForce*(1.-smoothstep(uRayon*.75, uR
     var ht = (rangs - 1) * pas + HM; o.boite = { c: [0, ht / 2, 0], d: [par / 2, ht / 2, 0.4] }; o.rangs = rangs;
     return o.envoie();
   }
-  function formeFinalistes(piles) {
-    var o = new Forme(), n = [0, 0], moitie = N / 2, HT = 4.6;
-    for (var k = 0; k < N; k++) {
-      var i = ordreM[k], c = i % 2, h = (n[c] + 1) / moitie; n[c]++;
-      var y = 0.01 + HT * h, q = i * 4;
-      o.met(i, (c ? 1.55 : -1.55) + Math.sin(y * 1.1 + c * 2) * 0.05 + rs() * 0.05, y, rs() * 0.05, 2.1, qMul(qAxe(0, 1, 0, rs() * 0.07 + (c ? -0.12 : 0.12)), qAxe(1, 0, 0, -Math.PI / 2)), h > 1 - 24 / moitie ? [255, 255, 255] : [piles.c[q], piles.c[q + 1], piles.c[q + 2]], h); /* dessus blanc : aucune couleur de candidat en vue */
-    }
-    o.boite = { c: [0, HT / 2 + 0.25, 0], d: [2.75, HT / 2 + 0.35, 0.8] }; o.ht = HT;
-    return o.envoie();
-  }
-  var PENSEURS = [["socrate", "Socrate"], ["montesquieu", "Montesquieu"], ["rousseau", "Jean-Jacques Rousseau"], ["smith", "Adam Smith"], ["marx", "Karl Marx"], ["tocqueville", "Alexis de Tocqueville"], ["keynes", "John Maynard Keynes"], ["hayek", "Friedrich Hayek"], ["arendt", "Hannah Arendt"]];
-  var images = {}, iP = 0;
-  function charge(i) {
-    var id = PENSEURS[i % PENSEURS.length][0];
-    return images[id] || (images[id] = new Promise(function (ok, non) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = non; im.src = "/img/philo/" + id + ".jpg?v=3"; }));
-  }
-  function formePortrait(im) {
-    var o = new Forme(), R = 3, k = 0, nb = Math.floor(N * 0.97), G = 160, c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
-    c.width = c.height = G; if (im) g.drawImage(im, 0, 0, G, G);
-    var px = g.getImageData(0, 0, G, G).data, lum = new Float32Array(G * G), tri = [];
-    for (var i = 0; i < G * G; i++) { lum[i] = im ? (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) / 255 : 0.6; if (i % 5 === 0) tri.push(lum[i]); }
-    tri.sort(function (a, b) { return a - b; }); var bas = tri[Math.floor(tri.length * 0.04)], hau = tri[Math.floor(tri.length * 0.96)];
-    var lit = function (x, y) { x = clamp(x | 0, 0, G - 1); y = clamp(y | 0, 0, G - 1); return clamp((lum[y * G + x] - bas) / (hau - bas || 1), 0, 1); };
-    var aire = Math.PI * R * R / nb, dx = Math.sqrt(aire * 1.3), dy = aire / dx, pts = [];
-    for (var y = -R, l = 0; y <= R; y += dy, l++) for (var x = -R + (l % 2) * dx / 2; x <= R; x += dx) if (Math.hypot(x, y) < R - rnd() * 0.12) pts.push([x, y]);
-    for (i = 0; i < pts.length && k < N; i++) {
-      var X = pts[i][0], Y = pts[i][1], u = (X / R * 0.5 + 0.5) * G, v = (0.5 - Y / R * 0.5) * G, L0 = lit(u, v), L1 = Math.pow(L0, 1.15);
-      var gx = lit(u + 2, v) - lit(u - 2, v), gy = lit(u, v - 2) - lit(u, v + 2), t = 0.1 + 0.9 * L1;
-      o.met(ordreM[k++], X, Y + 3.4, L1 * 0.42 + (1 - (X * X + Y * Y) / (R * R)) * 0.35, dx * (0.55 + 1.05 * L1), qVers(-gx * 1.1 + rs() * 0.07, -gy * 1.1 + 0.1 + rs() * 0.07, 1, rs() * 0.1), [mix(70, 255, t), mix(10, 252, t), mix(20, 248, t)], (X + R) / (2 * R));
-    }
-    while (k < N) { var a = rnd() * 6.283, r = R * (1.06 + rnd() * 0.32); o.met(ordreM[k++], Math.cos(a) * r, 3.4 + Math.sin(a) * r, rs() * 0.9, 0.16 + rnd() * 0.1, qAxe(rs(), rs(), rs(), rnd() * 6), [255, 250, 246], rnd()); }
-    o.boite = { c: [0, 3.4, 0.2], d: [R, R, 0.3] };
-    return o.envoie();
-  }
-
   /* --------------------------------------------- Caméra : cadrage sur la page */
   function boiteTexte(sel) { var e = $(sel), t = 0, l = 0, n = e; while (n && n !== pin) { t += n.offsetTop; l += n.offsetLeft; n = n.offsetParent; } return { h: t, b: t + e.offsetHeight, g: l, d: l + e.offsetWidth }; }
   function cadre(bo, yaw, tang, fov, z) {
@@ -273,26 +247,20 @@ void main(){ float k = (1.-ombre(vW, .002))*uForce*(1.-smoothstep(uRayon*.75, uR
   function projette(m, p) { var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, w]; }
   function px(m, x, y, z) { var q = projette(m, [x, y, z]); return [(q[0] * 0.5 + 0.5) * L, (0.5 - q[1] * 0.5) * H]; }
 
-  var couleurs = [], alt = null, saut = null;
+  var couleurs = [];
   function construit() {
     L = pin.clientWidth; H = pin.clientHeight; if (!L || !H) return false;
     portrait = L / H <= 1 || L <= 760;
     var cs = getComputedStyle(document.documentElement), lit = function (n) { var c = rgb(cs.getPropertyValue(n).trim()); return [c[0] / 255, c[1] / 255, c[2] / 255]; };
-    couleurs = [lit("--f-bleu"), lit("--f-blanc"), lit("--f-blanc"), lit("--f-rouge")];
+    couleurs = [lit("--f-bleu"), lit("--f-blanc")];
     lis.forEach(function (li, i) { li.style.setProperty("--c", U.col(ids[i])); });
-    var pad = portrait ? 20 : clamp(L * 0.04, 18, 64), zones, t0 = boiteTexte(".hero-copy"), t1 = boiteTexte(".p-t1 .copy"), t2 = boiteTexte(".p-t2 .copy"), t3 = boiteTexte(".p-jeu .copy"), src = boiteTexte("#pilesSource");
-    if (portrait) zones = [{ g: 14, d: L - 14, h: 116, b: t0.h - 30 }, { g: 14, d: L - 14, h: t1.b + 34, b: src.h - 62 }, { g: 40, d: L - 40, h: t2.b + 60, b: H - 44 }, { g: 30, d: L - 30, h: 124, b: t3.h - 92 }];
-    else zones = [{ g: pad * 0.4, d: L - pad * 0.4, h: 150, b: mix(t0.h, boiteTexte(".hero-go").h, 0.34) }, { g: t1.d + 56, d: L - pad, h: 162, b: src.h - 96 }, { g: t2.d + 90, d: L - pad * 1.6, h: 170, b: H - 90 }, { g: pad * 1.4, d: t3.g - 70, h: 138, b: H - 118 }];
-    var z1 = zones[1], rangs = (z1.d - z1.g) / ids.length < 50 ? 2 : 1;
-    alt = saut = null; [1, 2].forEach(function (i) { if (scenes[i]) ["p", "r", "c"].forEach(function (k) { gl.deleteBuffer(scenes[i].f.b[k]); }); });
+    var t0 = boiteTexte(".hero-copy"), t1 = boiteTexte(".m-sim .copy"), bas = boiteTexte(".m-sim .bas");
+    var z = portrait ? H <= 760 ? { g: 12, d: L - 12, h: t1.b + 14, b: bas.h - 28 } : { g: 12, d: L - 12, h: t1.b + 26, b: bas.h - 44 } : { g: 26, d: L / 2 - 26, h: t1.b + 44, b: bas.h - 92 };
+    $("#piles").classList.toggle("serre", (z.d - z.g) / ids.length < 42);
+    if (scenes[1]) ["p", "r", "c"].forEach(function (k) { gl.deleteBuffer(scenes[1].f.b[k]); });
     if (!pluie) pluie = formePluie();
-    var b = formePiles(rangs, (z1.b - z1.h) / (z1.d - z1.g)), c = formeFinalistes(b), cp = cadre(b.boite, 0.1, 0.17, 0.5, zones[1]), d = scenes[3] ? scenes[3].f : formePortrait(null);
-    scenes = [
-      { f: pluie, cam: cp, plat: 0, encre: 0, plans: [0, -1.7], r: 9.5, ombre: 0 },
-      { f: b, cam: cp, plat: 1, encre: 0, plans: [0, -1.7], r: 9.5, ombre: rangs > 1 ? 0.15 : 0.3 },
-      { f: c, cam: cadre(c.boite, 0.32, 0.24, 0.6, zones[2]), plat: 1, encre: 0, plans: [0, -3.4], r: 6.5, ombre: 0.32 },
-      { f: d, cam: cadre(d.boite, 0.24, -0.02, 0.6, zones[3]), plat: 0, encre: 0, plans: [-3, -0.75], r: 5.5, ombre: 0.5 }
-    ];
+    var b = formePiles(1, (z.b - z.h) / (z.d - z.g)), cp = cadre(b.boite, portrait ? 0 : 0.03, 0.17, 0.5, z);
+    scenes = [{ f: pluie, cam: cp, plat: 0, encre: 0, plans: [0, -1.7], r: 9.5, ombre: 0 }, { f: b, cam: cp, plat: 1, encre: 0, plans: [0, -1.7], r: 9.5, ombre: 0.3 }];
     if (voile) { var tr = document.getElementById("trait"); voile.taille(L, H, Math.min(window.devicePixelRatio || 1, 2), { x: tr.offsetLeft, y: tr.offsetTop, l: tr.offsetWidth }, portrait ? { g: -30, d: L + 30, h: 128, b: t0.h - 26 } : { g: L * 0.16, d: L * 0.84, h: 132, b: t0.h + 34 }, [t0.g, t0.h, t0.d, t0.b]); }
     return true;
   }
@@ -340,94 +308,53 @@ void main(){ float k = (1.-ombre(vW, .002))*uForce*(1.-smoothstep(uRayon*.75, uR
   }
 
   /* ------------------------------------------------ Page : bandes et textes */
-  var bandes = $$(".band"), vus = {}, rail = $$(".rail button");
+  var bandes = $$(".band"), vus = {}, moities = $$(".moitie"), titre = $(".duo-titre"), copie = $(".m-sim .copy"), basS = $(".m-sim .bas");
   function pose(cle, el, prop, val) { if (vus[cle] !== val) { vus[cle] = val; el.style[prop] = val; } }
   function texte(i, clip, op, dy) {
     pose("c" + i, panels[i], "clipPath", clip); pose("o" + i, panels[i], "opacity", op.toFixed(3));
     pose("t" + i, panels[i], "transform", dy ? "translate3d(0," + dy.toFixed(1) + "px,0)" : "none");
   }
-  function habille(ici, w1, w3, s1, s2, a1, a2, a3, VP) {
-    pose("b1", bandes[1], "transform", "translate3d(" + ((1 - w1) * 100).toFixed(3) + "%,0,0)");
-    pose("b2", bandes[2], "transform", "translate3d(" + ((1 - w3) * 100).toFixed(3) + "%,0,0)");
-    var pc = function (x) { return (x * 100).toFixed(3) + "%"; }, plein = "inset(0)", vide = "inset(0 0 0 100%)";
-    texte(0, w1 >= 1 ? vide : w1 <= 0 ? plein : "inset(0 " + pc(w1) + " 0 0)", 1, 0);
-    texte(1, w1 <= 0 ? vide : w1 >= 1 ? plein : "inset(0 0 0 " + pc(1 - w1) + ")", s1, (1 - s1) * -26);
-    texte(2, w3 >= 1 ? vide : w3 <= 0 ? plein : "inset(0 " + pc(w3) + " 0 0)", s2, (1 - s2) * 26);
-    texte(3, w3 <= 0 ? vide : w3 >= 1 ? plein : "inset(0 0 0 " + pc(1 - w3) + ")", 1, 0);
-    if (vus.rail !== ici) { vus.rail = ici; rail.forEach(function (b) { var r = +b.dataset.va; b.setAttribute("aria-current", ici === r || (r === 1 && ici === 2) ? "true" : "false"); }); }
+  /* w : les deux moitiés se referment sur l'Élysée, comme un drapeau qu'on déploie (haut et bas sur téléphone) */
+  function habille(ici, w, a1, a2, VP) {
+    var x = ((1 - w) * 100).toFixed(3) + "%", g = portrait ? "translate3d(0,-" + x + ",0)" : "translate3d(-" + x + ",0,0)", d = portrait ? "translate3d(0," + x + ",0)" : "translate3d(" + x + ",0,0)";
+    pose("b1", bandes[1], "transform", g); pose("m1", moities[0], "transform", g); pose("b2", bandes[2], "transform", d); pose("m2", moities[1], "transform", d);
+    pose("vis", panels[1], "visibility", w > 0 ? "visible" : "hidden"); pose("hv", panels[0], "visibility", w < 1 ? "visible" : "hidden");
+    pose("cl", canvas, "clipPath", portrait ? "inset(0 0 " + (100 - 50 * w).toFixed(3) + "% 0)" : "inset(0 " + (100 - 50 * w).toFixed(3) + "% 0 0)");
+    pose("tt", titre, "transform", "translate3d(-50%,0,0) scale(" + mix(0.96, 1, lisse((w - 0.8) / 0.2)).toFixed(4) + ")"); pose("to", titre, "opacity", lisse((w - 0.8) / 0.2).toFixed(3));
+    var bord = portrait ? (50 * w).toFixed(3) + "% 0 " + (50 * w).toFixed(3) + "% 0" : "0 " + (50 * w).toFixed(3) + "%"; pose("hc", panels[0], "clipPath", w > 0 ? "inset(" + bord + ")" : "none"); pose("sc", copie, "opacity", a2.toFixed(3)); pose("sb", basS, "opacity", a2.toFixed(3));
     panels.forEach(function (e, i) { if (vus["on" + i] !== (i === ici)) { vus["on" + i] = i === ici; e.classList.toggle("on", i === ici); } });
-    pose("piles", $("#piles"), "opacity", a1.toFixed(3));
-    if (a1 > 0) {
-      var F = scenes[1].f, e0 = px(VP, 0, 0, 0.3), e1 = px(VP, 1, 0, 0.3); pose("col", $("#piles"), "cssText", "opacity:" + a1.toFixed(3) + ";--col:" + Math.round((e1[0] - e0[0]) * 1.06) + "px");
-      F.piles.forEach(function (b, i) { var u = px(VP, b.x, b.y, b.z + 0.32), v = px(VP, b.x, b.y + b.h, b.z); lis[i].style.transform = "translate3d(" + u[0].toFixed(1) + "px," + (u[1] + 7).toFixed(1) + "px,0)"; lis[i].lastChild.style.transform = "translate(-50%," + (v[1] - u[1] - 9).toFixed(1) + "px)"; });
-    }
-    pose("fin", finB[0].parentNode, "opacity", a2.toFixed(3));
-    if (a2 > 0) finB.forEach(function (b, i) { var u = px(VP, i ? 1.55 : -1.55, scenes[2].f.ht, 0); b.style.transform = "translate(-50%,-100%) translate3d(" + u[0].toFixed(1) + "px," + (u[1] - 22).toFixed(1) + "px,0)"; });
-    pose("leg", legende, "opacity", a3.toFixed(3));
-    if (a3 > 0) { var u = px(VP, 0, -0.42, 0.2); legende.style.transform = "translate3d(" + u[0].toFixed(1) + "px," + (u[1] + 12).toFixed(1) + "px,0)"; }
+    var e0 = px(VP, 0, 0, 0.3), e1 = px(VP, 1, 0, 0.3); pose("piles", $("#piles"), "cssText", "opacity:" + a1.toFixed(3) + ";--col:" + Math.round((e1[0] - e0[0]) * 1.06) + "px");
+    if (a1 > 0) scenes[1].f.piles.forEach(function (b, i) { var u = px(VP, b.x, b.y, b.z + 0.32), v = px(VP, b.x, b.y + b.h, b.z); lis[i].style.transform = "translate3d(" + u[0].toFixed(1) + "px," + (u[1] + 7).toFixed(1) + "px,0)"; lis[i].lastChild.style.transform = "translate(-50%," + (v[1] - u[1] - 9).toFixed(1) + "px)"; });
   }
 
   /* ---------------------------------------------------------------- Boucle */
   var essai = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get("p3d") : null;
-  var palais = document.getElementById("palais"), voile = null, vide = false, essaiV = null, essaiQ = null; if (essai != null) { canvas.style.transition = "none"; var pe = new URLSearchParams(location.search); if (pe.get("voile")) essaiV = +pe.get("voile"); if (pe.get("saut")) essaiQ = +pe.get("saut").split("-")[2]; }
+  var palais = document.getElementById("palais"), voile = null, vide = false, essaiV = null; if (essai != null) { canvas.style.transition = "none"; var pe = new URLSearchParams(location.search); if (pe.get("voile")) essaiV = +pe.get("voile"); }
   var souris = [9, 9], cible = [0, 0], par = [0, 0], vent = 0, elan = 0, p = 0, avant = 0, t0 = 0, intro = 1, pretes = false, visible = true, tourne = false;
-  var dernierP = 0, mesures = [], barre = document.getElementById("topbar");
-  /* Le premier tiers du défilement ouvre la grille et fait entrer dans la cour ; ensuite viennent les trois scènes */
-  var PV = 0.32;
+  var mesures = [], barre = document.getElementById("topbar");
+  /* Le premier tiers du défilement ouvre la grille et fait entrer dans la cour ; ensuite viennent les deux jeux */
+  var PV = 0.46, FIN = 0.9;
   function brute() { var r = stage.getBoundingClientRect(), k = r.height - H; return k > 0 ? clamp(-r.top / k, 0, 1) : 0; }
-  function progression() { return Math.max(0, (brute() - PV) / (1 - PV)) * 3; }
+  function progression() { return clamp((brute() - PV) / (FIN - PV), 0, 1); }
   function levee() { return clamp(brute() / (PV * 0.86), 0, 1); }
-  function yScene(i) { return stage.getBoundingClientRect().top + window.scrollY + (stage.offsetHeight - H) * (i ? PV + (1 - PV) * i / 3 : 0); }
-  function finitAlt() { var a = alt; if (!a) return; alt = null; scenes[a.k].f = a.B.f; scenes[a.k].cam = a.B.cam; a.fin(); }
-  /* Aller droit à une scène, sans repasser par les autres */
-  function saute(i) {
-    var y = yScene(i), a = saut ? saut.b : Math.round(p);
-    if (tourne && !calme.matches && a !== i) { finitAlt(); intro = 1; saut = { a: a, b: i, q: 0 }; }
-    window.scrollTo({ top: y, behavior: "instant" });
-  }
-  function suivant(now) {
-    var n = (iP + 1) % PENSEURS.length; dernierP = now;
-    charge(n).then(function (im) { if (p < 2.97 || alt) return; var vieux = scenes[3].f; alt = { k: 3, A: { f: vieux, cam: scenes[3].cam }, B: { f: formePortrait(im), cam: scenes[3].cam }, q: 0, dur: 1.7, arc: 0.22, n: n, fin: function () { iP = n; nomP.textContent = PENSEURS[n][1]; legende.classList.remove("change"); ["p", "r", "c"].forEach(function (k) { gl.deleteBuffer(vieux.b[k]); }); charge(n + 1); } }; legende.classList.add("change"); }, function () { iP = n; });
-  }
+  function yScene(i) { return stage.getBoundingClientRect().top + window.scrollY + (stage.offsetHeight - H) * (i ? (FIN + 1) / 2 : 0); }
   function image(now) {
     if (!tourne) return;
     requestAnimationFrame(image);
     var dt = clamp((now - avant) / 1000, 0, 0.05); avant = now; if (!t0) t0 = now;
     var but = essai != null ? +essai : progression();
-    p = calme.matches ? Math.round(but) : essai != null ? but : p + (but - p) * (1 - Math.exp(-dt * 8)); if (Math.abs(but - p) < 0.0004) p = but; p = clamp(p, 0, 3);
-    if (saut) p = saut.b; else if (alt) p = alt.k ? Math.max(p, 2.999) : Math.min(p, 0.001);
+    p = calme.matches ? Math.round(but) : essai != null ? but : p + (but - p) * (1 - Math.exp(-dt * 8)); if (Math.abs(but - p) < 0.0004) p = but; p = clamp(p, 0, 1);
     elan *= Math.exp(-dt * 3.2); vent += (Math.min(elan, 1) - vent) * (1 - Math.exp(-dt * 7));
     par[0] += (cible[0] - par[0]) * (1 - Math.exp(-dt * 4)); par[1] += (cible[1] - par[1]) * (1 - Math.exp(-dt * 4));
-    var seg = Math.min(Math.floor(p), 2), q = clamp((p - seg - 0.16) / 0.72, 0, 1), A = scenes[seg], B = scenes[seg + 1], e = lisse2(q), s = melange(A, B, e), t = (now - t0) / 1000;
-    s.fond = couleurs[seg].map(function (x, i) { return mix(x, couleurs[seg + 1][i], e); });
-    var FA = A.f, FB = B.f, Q = q, arc = 1, plat = [A.plat, B.plat];
-    if (saut) {
-      saut.q = Math.min(1, saut.q + dt / 1.7 * (Math.abs(but - saut.b) > 0.3 ? 4 : 1)); Q = essaiQ != null ? essaiQ : saut.q;
-      A = scenes[saut.a]; B = scenes[saut.b]; e = lisse2(Q); s = melange(A, B, e); s.fond = couleurs[saut.a].map(function (x, i) { return mix(x, couleurs[saut.b][i], e); });
-      FA = A.f; FB = B.f; arc = 1; plat = [A.plat, B.plat];
-    } else if (alt) {
-      alt.q = Math.min(1, alt.q + dt / alt.dur * (Math.abs(but - alt.k) > 0.04 ? 4 : 1)); Q = alt.q; FA = alt.A.f; FB = alt.B.f; arc = alt.arc; plat = [0, 0];
-      s.cam = melange({ cam: alt.A.cam, plans: [], encre: 0, r: 0, ombre: 0 }, { cam: alt.B.cam, plans: [], encre: 0, r: 0, ombre: 0 }, lisse2(Q)).cam;
-      if (alt.k === 3 && Q > 0.5 && nomP.textContent !== PENSEURS[alt.n][1]) { nomP.textContent = PENSEURS[alt.n][1]; legende.classList.remove("change"); }
-      if (Q >= 1) { finitAlt(); dernierP = now; }
-    } else if (p >= 2.97 && !calme.matches && essai == null) { if (!dernierP) dernierP = now; if (now - dernierP > 3200) suivant(now); }
-    else dernierP = 0;
+    var q = clamp((p - 0.1) / 0.86, 0, 1), A = scenes[0], B = scenes[1], e = lisse2(q), s = melange(A, B, e), t = (now - t0) / 1000;
+    s.fond = couleurs[0].map(function (x, i) { return mix(x, couleurs[1][i], e); });
     if (!calme.matches) { s.cam.yaw += par[0] * 0.09 + Math.sin(t * 0.32) * 0.018; s.cam.tang = Math.max(-0.05, s.cam.tang + par[1] * 0.045 + Math.sin(t * 0.25) * 0.007); }
     /* Ouverture : le palais. Il n'est plus dessiné une fois la bande blanche passée. */
-    var cache = saut ? saut.b !== 0 && saut.a !== 0 : p >= 0.96;
-    if (voile && !cache && voile.rend(essaiV != null ? essaiV : saut && saut.b !== 0 ? voile.etat() : levee(), dt, t, par, calme.matches || essaiV != null) && !palais.classList.contains("pret")) { palais.classList.add("pret"); document.getElementById("trait").classList.add("vu"); }
-    var VP = null; if (p > 0 || saut) { VP = dessine(FA, FB, Q, calme.matches ? 0 : arc, plat, s, t); vide = false; } else if (!vide) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); vide = true; }
-    if (saut) {
-      var sa = saut.a, sb = saut.b, W1 = [0, 1, 1, 1], W3 = [0, 0, 0, 1], monte = sb > sa, sort = 1 - lisse(Q * 7), entre = lisse((Q - 0.86) / 0.14);
-      habille(Q < 0.5 ? sa : sb, mix(W1[sa], W1[sb], lisse2(monte ? Q / 0.68 : (Q - 0.3) / 0.68)), mix(W3[sa], W3[sb], lisse2(monte ? (Q - 0.3) / 0.68 : Q / 0.68)),
-        sb === 1 ? lisse((Q - 0.55) / 0.35) : sa === 1 ? 1 - lisse(Q * 4) : 0, sb === 2 ? lisse((Q - 0.55) / 0.35) : sa === 2 ? 1 - lisse(Q * 4) : 0,
-        sb === 1 ? entre : sa === 1 ? sort : 0, sb === 2 ? entre : sa === 2 ? sort : 0, sb === 3 ? entre : sa === 3 ? sort : 0, VP);
-      if (saut.q >= 1 && essaiQ == null) { saut = null; dernierP = 0; }
-    } else {
-      var w = lisse2((q - 0.06) / 0.8), t2 = seg < 1 ? 0 : seg > 1 ? 1 : q;
-      habille(Math.round(p), seg > 0 ? 1 : w, seg < 2 ? 0 : w, 1 - lisse(t2 * 3.2), lisse((t2 - 0.62) / 0.34),
-        seg === 0 ? lisse((q - 0.78) / 0.2) : seg === 1 ? 1 - lisse(q * 7) : 0, seg === 1 ? lisse((q - 0.84) / 0.16) : seg === 2 ? 1 - lisse(q * 7) : 0, seg === 2 ? lisse((q - 0.84) / 0.16) : 0, VP);
-    }
+    var cache = p >= 0.96;
+    if (voile && !cache && voile.rend(essaiV != null ? essaiV : levee(), dt, t, par, calme.matches || essaiV != null) && !palais.classList.contains("pret")) { palais.classList.add("pret"); document.getElementById("trait").classList.add("vu"); }
+    var VP = null; if (p > 0) { VP = dessine(A.f, B.f, q, calme.matches ? 0 : 1, [A.plat, B.plat], s, t); vide = false; }
+    else { if (!vide) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); vide = true; } VP = m4mul(perspective(s.cam.fov, L / H, 0.5, 120, s.cam.dx, s.cam.dy), vueDe(s.cam.c, s.cam.yaw, s.cam.tang, s.cam.d)); }
+    habille(Math.round(p), lisse2(q / 0.62), lisse((q - 0.78) / 0.2), lisse((q - 0.6) / 0.26), VP);
     if (!canvas.classList.contains("pret")) { canvas.classList.add("pret"); stage.classList.add("pose"); }
     /* Appareil lent : moins de pixels d'abord, puis plus d'ombres */
     if (essai == null && dt > 0) { mesures.push(dt); if (mesures.length >= 50) { mesures.sort(function (a, b) { return a - b; }); if (mesures[25] > 0.024) { if (dpr > 1) dpr = Math.max(1, dpr * 0.75); else ombres = false; } mesures = []; } }
@@ -451,12 +378,10 @@ void main(){ float k = (1.-ombre(vW, .002))*uForce*(1.-smoothstep(uRayon*.75, uR
     var i = +s.getAttribute("data-scene"); if (i ? Math.abs(progression() - i) < 0.2 : progression() < 0.2) return;
     window.scrollTo({ top: yScene(i), behavior: calme.matches ? "auto" : "smooth" });
   });
-  rail.forEach(function (b) { b.addEventListener("click", function () { saute(+b.dataset.va); }); });
   /* Pages suivantes préparées au survol */
   $$('a[href="philosophie"], a[href="penseurs"]').forEach(function (a) { a.addEventListener("pointerenter", function () { if (a.dataset.vu) return; a.dataset.vu = 1; var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.href; document.head.appendChild(l); }, { once: true }); });
 
-  var attente = null;
-  function refait() { vus = {}; if (construit()) { if (attente) { scenes[3].f = formePortrait(attente); attente = null; } pretes = true; if (essaiQ != null) { var x = pe.get("saut").split("-"); saut = { a: +x[0], b: +x[1], q: 0 }; } anime(); } }
+  function refait() { vus = {}; if (construit()) { pretes = true; anime(); } }
   var minuterie, tL = 0, tH = 0;
   new ResizeObserver(function () { if (pin.clientWidth === tL && pin.clientHeight === tH) return; tL = pin.clientWidth; tH = pin.clientHeight; if (!pretes) return; clearTimeout(minuterie); minuterie = setTimeout(refait, 140); }).observe(pin);
   U.initTheme(function () { if (pretes) refait(); });
@@ -471,6 +396,5 @@ void main(){ float k = (1.-ombre(vW, .002))*uForce*(1.-smoothstep(uRayon*.75, uR
   function ouvre() { try { voile = window.Entree ? Entree(palais, document.querySelector("#trait svg")) : null; } catch (e) { voile = null; if (window.console) console.warn("palais", e.message); } if (voile) { if (essaiV != null) voile.fixe(essaiV); } }
   police.then(function () {
     ouvre(); refait();
-    charge(essai != null ? +(new URLSearchParams(location.search).get("qui") || 0) : 0).then(function (im) { if (scenes[3]) scenes[3].f = formePortrait(im); else attente = im; charge(1); }, function () { /* portrait absent : disque de bulletins */ });
   });
 })();
