@@ -1033,6 +1033,7 @@ footer.site { border-top: 2px solid var(--red); }
 .fiche-hero .face.ring { box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
 .fiche-hero .fiche-party { color: rgba(255,255,255,.85); }
 .fiche .fiche-hero .fiche-name { color: #fff; }
+.fiche .fiche-hero .fiche-poll { color: rgba(255,255,255,.92); }
 .fiche-poll { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.9); }
 .fiche-poll b { font-size: 18px; }
 .fiche-sec { padding: 14px 0; border-top: 1px solid var(--line); }

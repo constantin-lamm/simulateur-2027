@@ -93,7 +93,6 @@
     }).join("") + '</ul><p><a href="/sondages-presidentielle-2027">Le dernier sondage de la présidentielle 2027 →</a></p></section>';
     h += faq(id);
     page.innerHTML = h;
-    if (window.P27Monte) P27Monte.candidat(page, id);
   }
 
   /* ------------------------------------------- Compléments des pages candidats */
